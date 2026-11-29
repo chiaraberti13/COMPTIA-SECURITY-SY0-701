@@ -21,7 +21,7 @@
 
 ## Quick Navigation
 
-- [Architecture Diagram](#-architecture-diagram)
+- [Architecture Diagram](#architecture-diagram)
 - **Synthetic evidence datasets** — logs, PCAP, alerts, timelines and fictional IOCs with bilingual exercises and an explicit license: [catalog](datasets/README.md).
 - **[What this is](#what-this-is)** — The idea behind the trainer and how it's put together.
 - **[Features](#features)** — Checklists, glossary, exam simulator, AI trainer.
@@ -271,7 +271,7 @@ never bake them into the image.
 | `npm run e2e:offline` | After `npm run build`: checks offline reloads, both languages, saved quiz progress and explicit updates in Chromium at desktop and phone width. Included in the full CI end-to-end suite. |
 | `npm run clean` | Removes build artifacts (`dist`, `server.js`). |
 
-## 🗺️ Architecture Diagram
+## Architecture Diagram
 
 ```mermaid
 flowchart TD

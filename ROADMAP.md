@@ -115,6 +115,18 @@ e validati in CI.
   `tests/glossarySearch.test.tsx` (8 test: termini stretti, fallback IT, esclusione dei
   match solo-`details`). Verdi typecheck, eslint sui file toccati, unit di glossario.
 
+- **Gate di qualità preesistenti ripristinati a verde — fatto.** Il pacchetto di
+  protocollo caricato (`CLAUDE.md`/`AGENTS.md`/`docs/COMPETENZE.md`) aveva rotto tre
+  controlli non legati ai contenuti: `tests/conventions.test.ts` (il nome maiuscolo
+  `COMPETENZE.md` violava la regola kebab-case) e `npm run lint:md` (`MD022`/`MD058`
+  in `COMPETENZE.md`, `MD022`/`MD032`/`MD034` in `AGENTS.md`, `MD051` link-fragment
+  nei due README verso l'heading con emoji del diagramma). Risolti senza toccare i
+  contenuti: il test consente esplicitamente il file di protocollo (documentato in
+  CONTRIBUTING.md); formattazione markdown normalizzata (righe vuote attorno a
+  heading/liste/tabelle, URL di `AGENTS.md` tra `<>`); l'ancora del diagramma resa
+  canonica togliendo l'emoji dall'heading nei due README. Ora verdi `conventions`
+  (7/7), `lint:md` (86 file), typecheck, eslint, spellcheck e l'intera suite **1034/1034**.
+
 ## Errori di contenuto noti (tracciati)
 
 Nessuno aperto. Le attività di accuratezza della revisione (#102, #103 Fasi A+B) sono
