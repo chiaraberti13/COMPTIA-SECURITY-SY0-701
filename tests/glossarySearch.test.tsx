@@ -104,4 +104,51 @@ describe("glossary search", () => {
     search(input, "zzzznotaterm");
     expect(countCards()).toBe(0);
   });
+
+  it("a word that names a term stays tight instead of flooding via definitions", async () => {
+    const input = await renderGlossary();
+    const total = countCards();
+
+    // "firewall", "server", "backup" are term names. Before the name-priority
+    // fix, matching the word inside every definition and the long `details`
+    // body kept dozens-to-hundreds of loosely related cards on screen
+    // ("server" alone kept ~250 of 850). The search must now return only the
+    // handful of entries actually named with the word.
+    for (const [word, max] of [["firewall", 20], ["server", 25], ["backup", 20]] as const) {
+      search(input, word);
+      const n = countCards();
+      expect(n).toBeGreaterThan(0);
+      expect(n).toBeLessThan(max);
+      expect(n).toBeLessThan(total / 10);
+      // The best match — the entry whose name is/starts with the word — leads.
+      const first = document.querySelector('[id^="glossary_card_"] h3')?.textContent ?? "";
+      expect(first.toLowerCase()).toContain(word);
+    }
+  });
+
+  it("falls back to definitions for an Italian word that names no term", async () => {
+    const input = await renderGlossary();
+
+    // Term names are English (with the Italian in parentheses), so an Italian
+    // learner finds a concept like availability only through the definition.
+    // The fallback must still return it — and rank the on-topic entry first.
+    search(input, "disponibilità");
+    expect(countCards()).toBeGreaterThan(0);
+    const first = document.querySelector('[id^="glossary_card_"] h3')?.textContent ?? "";
+    expect(first.toLowerCase()).toContain("availability");
+  });
+
+  it("does not match a word buried only in the long details body", async () => {
+    const input = await renderGlossary();
+
+    // A word present in a definition matches; the same search must drop the
+    // entries where it appears only deep in the expandable `details` prose,
+    // which was the main source of the unfiltered feel.
+    search(input, "sicurezza");
+    const shown = countCards();
+    // Reproduced from the real IT dataset: ~123 definitions vs ~197 details
+    // bodies word-start with "sicurezza". Searching details as well kept 277.
+    expect(shown).toBeGreaterThan(0);
+    expect(shown).toBeLessThan(200);
+  });
 });

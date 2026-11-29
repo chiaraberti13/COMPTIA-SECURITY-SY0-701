@@ -97,6 +97,23 @@ e validati in CI.
   governativi, giurisdizioni locale/regionale, attestazione e riconoscimento, impatti
   contrattuali, monitoraggio interno ed esterno). Risultato: **654/654 (100%) bilingui**,
   guard shrink-only a zero (`tests/fixtures/inventory-not-bilingual.json` = `[]`).
+- **Ricerca del glossario a priorità sul nome — fatto.** La ricerca
+  (`src/components/GlossarySection.tsx`) combaciava la query anche nel corpo lungo
+  `details` e nel titolo di gruppo: nel dataset IT le parole comuni di un glossario di
+  sicurezza iniziano una parola in un terzo delle definizioni/dettagli, così cercando
+  **un termine restavano visibili quasi tutti gli altri**. Misura sul dataset reale
+  (850 voci): `sicurezza` 277→171, `sistema` 197→109, `server` **247→8**, `dati`
+  **230→1**, `rete` **225→1**, `si` **803→33**, `firewall` 80→8, `phishing` 41→3,
+  `zero trust` 14→1, `rto` filtra e mostra «RTO» per primo. La ricerca ora combacia su
+  **nome + definizione concisa + exam tip** (il corpo `details` e il `groupTitle` non
+  sono più cercati), con strategia a due livelli: se un nome combacia si mostrano solo
+  quelli (ricerca del termine stretta), altrimenti si ripiega sul contenuto così una
+  parola italiana che non è nome di voce (es. «disponibilità» → «Availability») resta
+  comunque trovabile. Ordinamento a livelli con tie-break per posizione: nome esatto →
+  nome che inizia con la query → query a inizio parola nel nome → definizione (prima
+  occorrenza più in testa = più pertinente). Regressione pinnata in
+  `tests/glossarySearch.test.tsx` (8 test: termini stretti, fallback IT, esclusione dei
+  match solo-`details`). Verdi typecheck, eslint sui file toccati, unit di glossario.
 
 ## Errori di contenuto noti (tracciati)
 
