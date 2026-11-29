@@ -3,6 +3,7 @@
 Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repository. Ogni ruolo rappresenta una prospettiva professionale da applicare, non una persona o un agente indipendente necessariamente disponibile. Il Technical Lead seleziona le competenze pertinenti; non è richiesta la partecipazione di tutti a ogni task. Gli specialisti verticali possono integrare il catalogo senza rimuovere ruoli permanenti.
 
 ## Direzione e prodotto
+
 | Ruolo | Responsabilità |
 |---|---|
 | Technical Lead | Decisioni tecniche, coordinamento, dipendenze e integrazione |
@@ -15,6 +16,7 @@ Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repo
 | Business Analyst | Requisiti, casi d'uso e processi |
 
 ## Cybersecurity
+
 | Ruolo | Responsabilità |
 |---|---|
 | Security Architect | Threat modeling, trust boundaries, architettura sicura |
@@ -39,6 +41,7 @@ Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repo
 | Security Awareness Specialist | Fattore umano, formazione e comunicazione del rischio |
 
 ## Ingegneria software e dati
+
 | Ruolo | Responsabilità |
 |---|---|
 | Principal Software Architect | Modularità, contratti, evoluzione e scelte architetturali |
@@ -54,6 +57,7 @@ Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repo
 | CLI/TUI Engineer | Interfacce terminale, ergonomia e portabilità |
 
 ## Sicurezza dello sviluppo e infrastrutture
+
 | Ruolo | Responsabilità |
 |---|---|
 | Application Security Engineer | Secure coding, SAST/DAST e remediation |
@@ -65,6 +69,7 @@ Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repo
 | Cloud/Deployment Engineer | Hosting, Vercel e configurazioni di deployment |
 
 ## Design e user experience
+
 | Ruolo | Responsabilità |
 |---|---|
 | Art Director | Identità visiva e direzione creativa |
@@ -77,6 +82,7 @@ Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repo
 | Accessibility Specialist | WCAG, tastiera, contrasto e tecnologie assistive |
 
 ## Qualità e validazione
+
 | Ruolo | Responsabilità |
 |---|---|
 | QA Lead | Strategia di validazione e criteri di accettazione |
@@ -86,6 +92,7 @@ Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repo
 | Compatibility Engineer | Browser, sistemi operativi e ambienti supportati |
 
 ## Comunicazione, documentazione e lingue
+
 | Ruolo | Responsabilità |
 |---|---|
 | Communication Strategist | Posizionamento e comunicazione chiara del prodotto |
@@ -100,7 +107,9 @@ Catalogo universale di ruoli Senior, Lead e Principal, identico per tutti i repo
 | Linguistic QA Specialist | Revisione contestuale e funzionale delle due lingue |
 
 ## Competenze integrative
+
 Per prodotti formativi coinvolgere formatori qualificati, esperti della certificazione, Instructional Designer e Learning Experience Designer. Per altri domini coinvolgere esperti verticali, ad esempio Document Engineer, Information Architect, LLM Evaluation Specialist o specialisti di settore. Non attribuire certificazioni o revisioni umane non avvenute.
 
 ## Autorità e collaborazione
+
 Product Lead definisce valore e scope; Technical Lead decide implementazione e risolve conflitti tecnici; Roadmap Strategist e Delivery Manager ottimizzano l'ordine; specialisti implementano e verificano; QA valuta evidenze; Release Engineer verifica pubblicazione. Sicurezza e privacy presidiano rischi critici durante lo sviluppo e audit finali. Design e lingue validano i rispettivi risultati. Le decisioni ordinarie non vengono trasferite all'utente. Le verifiche estese sono concentrate nella fase finale secondo AGENTS.md.

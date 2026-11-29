@@ -21,7 +21,7 @@
 
 ## Navigazione rapida
 
-- [Diagramma dell’architettura](#-diagramma-dellarchitettura)
+- [Diagramma dell’architettura](#diagramma-dellarchitettura)
 - **Dataset di evidenze sintetiche** — log, PCAP, alert, timeline e IOC fittizi con esercizi bilingui e licenza esplicita: [catalogo](datasets/README.md).
 - **[Cos'è](#cosè)** — L'idea dietro il trainer e come è strutturato.
 - **[Funzionalità](#funzionalità)** — Checklist, glossario, simulatore d'esame, trainer AI.
@@ -271,7 +271,7 @@ mai dentro l'immagine.
 | `npm run e2e:offline` | Dopo `npm run build`: verifica ricaricamento senza rete, entrambe le lingue, progressi dei quiz salvati e aggiornamenti espliciti in Chromium su desktop e telefono. Incluso nella suite end-to-end completa della CI. |
 | `npm run clean` | Rimuove gli artefatti di build (`dist`, `server.js`). |
 
-## 🗺️ Diagramma dell’architettura
+## Diagramma dell’architettura
 
 ```mermaid
 flowchart TD

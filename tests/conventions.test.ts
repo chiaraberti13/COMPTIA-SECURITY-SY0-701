@@ -67,7 +67,11 @@ describe("repository layout", () => {
 
 describe("naming conventions", () => {
   it("names documents in kebab-case, ADRs with their number", () => {
-    const docs = files("docs", /\.md$/).map((f) => basename(f, ".md"));
+    // The agent-protocol catalog is imported by CLAUDE.md as `docs/COMPETENZE.md`,
+    // so its upper-case name is fixed outside this repository's convention and
+    // is exempt from the kebab-case rule (documented in CONTRIBUTING.md).
+    const PROTOCOL_DOCS = new Set(["COMPETENZE"]);
+    const docs = files("docs", /\.md$/).map((f) => basename(f, ".md")).filter((name) => !PROTOCOL_DOCS.has(name));
     for (const name of docs) expect(name, name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     const adrs = files("docs/adr", /\.md$/).filter((f) => f !== "README.md");
     for (const name of adrs) expect(name, name).toMatch(/^\d{4}-[a-z0-9]+(-[a-z0-9]+)*\.md$/);
