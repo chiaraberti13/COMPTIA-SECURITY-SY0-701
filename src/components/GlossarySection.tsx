@@ -53,36 +53,76 @@ const foldText = (value: string): string =>
   value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /**
- * True when `query` occurs in `text` at the START of a word (after a space,
- * slash, bracket, hyphen...). A plain substring test made short queries match
- * almost everything: "rto" is inside "supporto", "report", "importante", so
- * searching "RTO" kept ~150 of 850 entries. Both arguments must be folded.
+ * Index of the first place `query` occurs in `text` at the START of a word
+ * (after a space, slash, bracket, hyphen...), or -1. A plain substring test
+ * made short queries match almost everything: "rto" is inside "supporto",
+ * "report", "importante", so searching "RTO" kept ~150 of 850 entries. The
+ * position is used to rank an earlier mention above a later one. Both
+ * arguments must be folded.
  */
-const hasWordStart = (text: string, query: string): boolean => {
+const wordStartIndex = (text: string, query: string): number => {
   let from = 0;
   for (;;) {
     const at = text.indexOf(query, from);
-    if (at === -1) return false;
-    if (at === 0 || !/[a-z0-9]/.test(text[at - 1])) return true;
+    if (at === -1) return -1;
+    if (at === 0 || !/[a-z0-9]/.test(text[at - 1])) return at;
     from = at + 1;
   }
 };
 
-/** A term matches when the query starts a word in its name, definition, details, group or exam tip. */
-const matchesQuery = (item: GlossaryTerm, query: string): boolean =>
-  hasWordStart(foldText(item.term), query) ||
+/** True when `query` starts a word in `text`. */
+const hasWordStart = (text: string, query: string): boolean => wordStartIndex(text, query) !== -1;
+
+/**
+ * A term matches by NAME when the query starts a word in the term itself.
+ * This is the primary, predictable match a glossary user expects — like a
+ * dictionary index — and the one that keeps results tight.
+ */
+const matchesName = (item: GlossaryTerm, query: string): boolean =>
+  hasWordStart(foldText(item.term), query);
+
+/**
+ * A term matches by CONTENT when the query starts a word in its concise
+ * definition or its exam tip. Glossary term names are mostly English (with the
+ * Italian translation in parentheses), so an Italian learner who searches a
+ * generic word ("integrità", "disponibilità") finds the concept only through
+ * this field. A content match is used only as a FALLBACK — when no term name
+ * matches at all (see `filteredTerms`) — so searching for a word that IS a
+ * term stays tight.
+ *
+ * The long `details` body and the section `groupTitle` are deliberately NOT
+ * searched: a word mentioned deep in a paragraph ("sicurezza" appears in ~200
+ * `details` bodies, vs ~120 definitions) made the search feel unfiltered — a
+ * single query kept a third of the 850 entries on screen. A term is "about"
+ * the query when it names it or summarises it, not when it merely mentions it.
+ */
+const matchesContent = (item: GlossaryTerm, query: string): boolean =>
   hasWordStart(foldText(item.definition), query) ||
-  hasWordStart(foldText(item.details), query) ||
-  hasWordStart(foldText(item.groupTitle), query) ||
   (item.examTip ? hasWordStart(foldText(item.examTip), query) : false);
 
-/** Lower is better: 0 exact term, 1 term starts with query, 2 query starts a word in the term, 3 elsewhere. */
-const relevance = (item: GlossaryTerm, query: string): number => {
+/**
+ * Sort key for a query match: `[tier, position]`, compared left to right so a
+ * lower tier always wins and, within a tier, an earlier mention ranks first.
+ * Tiers (lower is stronger): 0 exact term name, 1 name starts with the query,
+ * 2 query starts a word inside the name, 3 query starts a word in the concise
+ * definition, 4 elsewhere (exam tip only). The position tie-break lifts a term
+ * whose definition LEADS with the query above one that mentions it in passing,
+ * so a broad word surfaces the entries that are really about it first.
+ */
+const relevanceKey = (item: GlossaryTerm, query: string): [number, number] => {
   const name = foldText(item.term);
-  if (name === query) return 0;
-  if (name.startsWith(query)) return 1;
-  return hasWordStart(name, query) ? 2 : 3;
+  if (name === query) return [0, 0];
+  if (name.startsWith(query)) return [1, 0];
+  const inName = wordStartIndex(name, query);
+  if (inName !== -1) return [2, inName];
+  const inDef = wordStartIndex(foldText(item.definition), query);
+  if (inDef !== -1) return [3, inDef];
+  return [4, 0];
 };
+
+/** Compares two sort keys: tier first, then position. */
+const byRelevance = (a: [number, number], b: [number, number]): number =>
+  a[0] - b[0] || a[1] - b[1];
 
 /**
  * Per-domain accent colours for badges and filter pills.
@@ -367,31 +407,33 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
   // Filtered dataset
   const query = useMemo(() => foldText(searchTerm.trim()), [searchTerm]);
   const filteredTerms = useMemo(() => {
-    const filtered = allTerms.filter((item) => {
-      // Domain filter
+    // Everything that passes the non-search filters (domain, category, letter,
+    // toggles). The text query is applied afterwards, in tiers.
+    const base = allTerms.filter((item) => {
       if (selectedDomain !== "ALL" && !inDomain(item, selectedDomain)) return false;
-
-      // Category filter
       if (selectedCategory !== "ALL" && item.category !== selectedCategory) return false;
-
-      // Letter filter
       if (selectedLetter !== "ALL" && item.firstLetter !== selectedLetter) return false;
-
-      // Toggle filters
       if (onlyExamTips && !item.examTip) return false;
       if (onlyAcronyms && !item.isAcronym) return false;
       if (onlyBookmarks && !bookmarkedIds.includes(item.id)) return false;
-
-      // Search term (accent-insensitive, word-start match: see matchesQuery)
-      if (query && !matchesQuery(item, query)) return false;
-
       return true;
     });
 
-    // With a query, the most relevant entries come first (exact term, then
-    // term starting with it, then term containing it, then the rest). Array
-    // sort is stable, so the alphabetical order is kept within each rank.
-    return query ? [...filtered].sort((a, b) => relevance(a, query) - relevance(b, query)) : filtered;
+    if (!query) return base;
+
+    // Tiered search (accent-insensitive, word-start — see matchesName/Content):
+    //   1. Terms whose NAME matches — precise, the behaviour a user expects.
+    //   2. Only when NO name matches, fall back to content matches so a query
+    //      that names no term still finds something instead of "no results".
+    // This stops a common word that is also a term (e.g. "sicurezza") from
+    // leaving a third of the glossary on screen through definition matches.
+    const byName = base.filter((item) => matchesName(item, query));
+    const pool = byName.length > 0 ? byName : base.filter((item) => matchesContent(item, query));
+
+    // Most relevant first (exact term, then term starting with the query, then
+    // term containing it, then definition matches led by the earliest mention).
+    // Stable sort keeps the alphabetical order within each rank and position.
+    return [...pool].sort((a, b) => byRelevance(relevanceKey(a, query), relevanceKey(b, query)));
   }, [allTerms, selectedDomain, selectedCategory, selectedLetter, onlyExamTips, onlyAcronyms, onlyBookmarks, bookmarkedIds, query]);
 
   return (
