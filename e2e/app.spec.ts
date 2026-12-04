@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openTab } from "./helpers";
 
 /** WCAG 2.x level A and AA rules, including the 2.2 additions (target size). */
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -73,22 +74,22 @@ test.describe("layout", () => {
     await page.setViewportSize({ width: 640, height: 900 });
     await openApp(page);
     for (const [tab, marker] of [
-      ["#tab_btn_studio", "#study_panel_wrapper"],
-      ["#tab_btn_glossary", "#glossary_root"],
-      ["#tab_btn_quiz", "#start_quiz_btn"],
+      ["studio", "#study_panel_wrapper"],
+      ["glossary", "#glossary_root"],
+      ["quiz", "#start_quiz_btn"],
     ] as const) {
-      await page.locator(tab).click();
+      await openTab(page, tab);
       await expect(page.locator(marker)).toBeVisible();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(overflow, `${tab} overflows at 200% zoom`).toBe(false);
     }
     // The acronym drill now lives inside the Glossary, behind its view switcher.
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await page.locator("#glossary_view_acronyms").click();
     await expect(page.locator("#flash_start_all")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), "acronym view overflows at 200% zoom").toBe(false);
     // The PBQ practice drill now lives inside the Simulator, behind its mode switcher.
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#sim_mode_practice").click();
     await expect(page.locator("#pbq_start_all")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), "PBQ practice view overflows at 200% zoom").toBe(false);
@@ -108,13 +109,22 @@ test.describe("layout", () => {
 test.describe("layout: main menu", () => {
   test("every section of the menu is visible at once, without scrolling it sideways", async ({ page }) => {
     await openApp(page);
-    const nav = page.locator("#navigation_tabs");
-    expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
-    for (const id of ["#tab_btn_studio", "#tab_btn_glossary", "#tab_btn_quiz", "#toggle_sidebar_btn", "#lang_btn_en"]) {
-      await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
+    // Design-system contract: tabs inline from 1024px; below it they live in the hamburger drawer.
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+    if (wide) {
+      const nav = page.locator("#app_header .ds-header-nav");
+      expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+      for (const id of ["#tab_btn_studio", "#tab_btn_glossary", "#tab_btn_quiz", "#toggle_sidebar_btn", "#lang_btn_en"]) {
+        await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
+      }
+      await expect(page.getByRole("tab", { name: /Glossario/ })).toBeVisible();
+    } else {
+      for (const id of ['[data-ds="menu-button"]', "#toggle_sidebar_btn", "#lang_btn_en"]) {
+        await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
+      }
+      await page.locator('[data-ds="menu-button"]').click();
+      await expect(page.getByRole("dialog").getByRole("button", { name: /Glossario/ })).toBeVisible();
     }
-    // Each tab keeps a readable name, short on phones and full on desktop.
-    await expect(page.getByRole("tab", { name: /Glossario/ })).toBeVisible();
   });
 
   test("the icons for browsers and phones are served", async ({ page, request }) => {
@@ -133,7 +143,7 @@ test.describe("layout: main menu", () => {
 test.describe("layout: simulator", () => {
   test("the top of the quiz panel can always be reached by scrolling", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await expect(page.locator("#start_quiz_btn")).toBeAttached();
     // Regression guard: a centred flex scroller once cut off the top of the
     // set-up on phones, above the scroll origin where no scrolling reaches.
@@ -161,21 +171,21 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
     // the 30 s default. slow() triples the budget instead of hiding the check.
     test.slow();
     await openApp(page);
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await expect(page.locator("#glossary_root")).toBeVisible();
     expect(await seriousViolations(page)).toEqual([]);
   });
 
   test("exam simulator setup", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await expect(page.locator("#start_quiz_btn")).toBeVisible();
     expect(await seriousViolations(page)).toEqual([]);
   });
 
   test("acronym flashcards, chooser and a revealed card", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await page.locator("#glossary_view_acronyms").click();
     await expect(page.locator("#flash_start_all")).toBeVisible();
     expect(await seriousViolations(page)).toEqual([]);
@@ -190,8 +200,13 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
 test.describe("keyboard", () => {
   test("a question can be answered and the verdict is announced without a mouse", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_quiz").focus();
-    await page.keyboard.press("Enter");
+    const quizTab = page.locator("#tab_btn_quiz");
+    if (await quizTab.isVisible()) {
+      await quizTab.focus();
+      await page.keyboard.press("Enter");
+    } else {
+      await openTab(page, "quiz");
+    }
     await page.locator("#start_quiz_btn").focus();
     await page.keyboard.press("Enter");
 
@@ -221,7 +236,7 @@ test.describe("keyboard", () => {
 test.describe("your data (export, import, delete)", () => {
   async function openSimulator(page: Page) {
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await expect(page.locator("#data_controls")).toBeVisible();
   }
 
@@ -310,9 +325,9 @@ test.describe("Content-Security-Policy", () => {
 
     await openApp(page);
     await page.locator("#domain_guide_1 > summary").click();
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await expect(page.locator("#glossary_root")).toBeVisible();
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#start_quiz_btn").click();
     await expect(page.locator("#quiz_options_list")).toBeVisible();
     await page.keyboard.press("1");
@@ -331,7 +346,7 @@ test.describe("Content-Security-Policy", () => {
 test.describe("quiz by objective", () => {
   test("drills every question of one official objective, chosen with the keyboard", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     const select = page.locator("#objective_select");
     await expect(page.locator("#objective_start_btn")).toBeDisabled();
     expect(await select.locator("option[value]:not([value=''])").count()).toBe(28);
@@ -351,7 +366,7 @@ test.describe("quiz by objective", () => {
   test("at the end, points back to the guide section on that objective", async ({ page }) => {
     test.slow();
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#objective_select").selectOption("1.1");
     await page.locator("#objective_start_btn").click();
 
@@ -376,7 +391,7 @@ test.describe("quiz by objective", () => {
 test.describe("exam simulation (configurable blueprint)", () => {
   test("a length button splits the exam by the official weights and turns the timer on", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
 
     await page.locator("#blueprint_btn_20").click();
     await expect(page.locator("#blueprint_btn_20")).toHaveAttribute("aria-pressed", "true");
@@ -388,7 +403,7 @@ test.describe("exam simulation (configurable blueprint)", () => {
   test("the results break down the run by objective and link each to its guide", async ({ page }) => {
     test.slow();
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#blueprint_btn_20").click();
     await page.locator("#start_quiz_btn").click();
 
@@ -480,7 +495,7 @@ test.describe("glossary terms in context", () => {
   test("after an answer, a glossary acronym shows its definition in place", async ({ page }) => {
     test.slow();
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#objective_select").selectOption("4.4"); // alerting and monitoring: SIEM, SOAR, ...
     await page.locator("#objective_start_btn").click();
 
@@ -505,7 +520,7 @@ test.describe("glossary terms in context", () => {
 
   test("a concept studied in two domains is one glossary entry, with the other domain named", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await page.locator("#glossary_search_input").fill("CVSS");
     // CVSS is defined in Domain 4 (canonical) and studied again in Domain 2.
     await expect(page.locator("#glossary_card_CVSS")).toHaveCount(1);
@@ -586,7 +601,7 @@ test.describe("adaptive remediation", () => {
       route.fulfill({ status: 200, json: { questions: [0, 1, 2].map(aiQuestion) } })
     );
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.getByRole("button", { name: /Mini/ }).first().click();
     await page.locator("#start_quiz_btn").click();
 
@@ -678,11 +693,11 @@ test.describe("heading structure", () => {
     await page.locator("#domain_guide_1 > summary").click();
     expect(await headingProblems(page), "study").toEqual([]);
 
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await expect(page.locator("#glossary_root")).toBeVisible();
     expect(await headingProblems(page), "glossary").toEqual([]);
 
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     expect(await headingProblems(page), "quiz set-up").toEqual([]);
 
     await page.getByRole("button", { name: /Mini/ }).first().click();
@@ -725,7 +740,7 @@ test.describe("exam readiness", () => {
 
   test("before any answer it says so; after a run it shows progress and trains the weakest objective", async ({ page }) => {
     await openApp(page);
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     const panel = page.locator("#readiness_panel");
     await expect(panel).not.toHaveAttribute("open", "");
     await panel.locator(":scope > summary").click();
@@ -739,7 +754,7 @@ test.describe("exam readiness", () => {
 
     // Progress is read back from this browser's storage.
     await page.reload();
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await expect(panel).toHaveAttribute("open", "");
     await expect(page.locator("#readiness_accuracy")).toContainText("%");
     // Domain 1 now has answers, in the table (desktop) or the cards (phone).
@@ -773,7 +788,7 @@ test.describe("performance-based scenarios (PBQ)", () => {
   async function openPbq(page: Page) {
     await openApp(page);
     // PBQ practice now lives inside the Simulator, behind its mode switcher.
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#sim_mode_practice").click();
     await expect(page.locator("#pbq_setup")).toBeVisible();
   }
@@ -836,7 +851,7 @@ test.describe("performance-based scenarios (PBQ)", () => {
 test.describe("acronym flashcards", () => {
   async function openFlash(page: Page) {
     await openApp(page);
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await page.locator("#glossary_view_acronyms").click();
     await expect(page.locator("#flash_setup")).toBeVisible();
   }

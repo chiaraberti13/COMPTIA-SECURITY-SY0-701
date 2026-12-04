@@ -152,7 +152,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
                             onClick={() => handleToggleGroupCheck(unit.subtopics.map(s => s.checklistKey))}
                             className="w-6 h-6 flex items-center justify-center shrink-0 rounded focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-500"
                           >
-                            <span className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${isAllChecked ? "bg-cyan-500 border-cyan-500 text-slate-950" : isSomeChecked ? "border-cyan-600 bg-cyan-950/40 text-cyan-400" : "border-slate-700 hover:border-slate-500 bg-slate-950"}`}>
+                            <span className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${isAllChecked ? "bg-cyan-500 border-cyan-500 text-(color:--on-accent)" : isSomeChecked ? "border-cyan-600 bg-cyan-950/40 text-cyan-400" : "border-slate-700 hover:border-slate-500 bg-slate-950"}`}>
                               {isAllChecked ? (
                                 <Check className="w-3 h-3 stroke-[3]" />
                               ) : isSomeChecked ? (

@@ -1,6 +1,7 @@
 import { PBQ_SCENARIOS } from "../src/pbqData";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openTab } from "./helpers";
 
 const domainPbqCount = PBQ_SCENARIOS.filter(p => p.domain === 4).length;
 
@@ -37,7 +38,7 @@ for (const lang of ["it", "en"] as const) {
   test(`${lang}: NAC posture task can be answered and reset using the keyboard`, async ({ page }) => {
     await open(page);
     await page.locator(`#lang_btn_${lang}`).click();
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#sim_mode_practice").click();
     await page.locator("#pbq_start_503").focus();
     await page.locator("#pbq_start_503").press("Enter");
@@ -60,7 +61,7 @@ for (const lang of ["it", "en"] as const) {
 
 test("NAC posture answer survives exam navigation and language changes; result persists after reload", async ({ page }) => {
   await open(page);
-  await page.locator("#tab_btn_quiz").click();
+  await openTab(page, "quiz");
   for (let d = 1; d <= 5; d++) {
     const slider = page.locator('input[type="range"]').nth(d - 1);
     await slider.focus(); await slider.press("Home");
@@ -88,6 +89,6 @@ test("NAC posture answer survives exam navigation and language changes; result p
   expect(saved).toHaveLength(1);
   expect(saved[0]).toMatchObject({ score: 1, total: domainPbqCount, domains: [4] });
   await page.reload();
-  await page.locator("#tab_btn_quiz").click();
+  await openTab(page, "quiz");
   await expect(page.locator("#quiz_history_box")).toContainText(`/${domainPbqCount}`);
 });

@@ -1,10 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openTab } from "./helpers";
 
 async function configure(page: Page, total = 2) {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.locator("#tab_btn_quiz").click();
+  await openTab(page, "quiz");
   for (let d = 1; d <= 5; d++) {
     const slider = page.locator('input[type="range"]').nth(d - 1);
     await slider.focus();
@@ -86,7 +87,7 @@ test("mixed exam keeps answers when skipping, reveals feedback only on submissio
   await page.locator("#exam_configure").click();
   await expect(page.locator("#quiz_history_box")).toContainText("/2");
   await page.reload();
-  await page.locator("#tab_btn_quiz").click();
+  await openTab(page, "quiz");
   await expect(page.locator("#quiz_history_box")).toContainText("/2");
 });
 

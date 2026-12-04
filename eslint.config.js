@@ -4,12 +4,16 @@ import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
-  { ignores: [".vercel/**", "dist/**", "node_modules/**", "src/data.ts", "src/data.en.ts"] },
+  { ignores: [".vercel/**", "dist/**", "node_modules/**", "src/data.ts", "src/data.en.ts", "public/ds-theme-init.js"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
     files: ["src/offline/service-worker.js"],
     languageOptions: { globals: { ...globals.serviceworker, __OFFLINE_REVISION__: "readonly", __OFFLINE_FILES__: "readonly" } },
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { ecmaVersion: 2022, globals: { ...globals.node } },
   },
   {
     files: ["**/*.{ts,tsx}"],

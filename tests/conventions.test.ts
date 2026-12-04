@@ -57,7 +57,7 @@ describe("repository layout", () => {
   it("keeps the community and governance files of the reference structure", () => {
     const required = [
       "README.md", "README.it.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
-      "SECURITY.md", "ROADMAP.md", ".github/CODEOWNERS", ".github/pull_request_template.md",
+      "SECURITY.md", "docs/ROADMAP.md", "docs/DESIGN_SYSTEM.md", ".github/CODEOWNERS", ".github/pull_request_template.md",
       ".github/ISSUE_TEMPLATE", "docs/adr", "docs/threat-model.md",
       "docs/coverage-matrix.md", "docs/framework-mapping.md", "docs/content-templates.md", "docs/style-guide.md", "docs/gap-analysis.md", "docs/quality-baseline.md", "labs/TEMPLATE.md",
     ];
@@ -67,10 +67,12 @@ describe("repository layout", () => {
 
 describe("naming conventions", () => {
   it("names documents in kebab-case, ADRs with their number", () => {
-    // The agent-protocol catalog is imported by CLAUDE.md as `docs/COMPETENZE.md`,
-    // so its upper-case name is fixed outside this repository's convention and
-    // is exempt from the kebab-case rule (documented in CONTRIBUTING.md).
-    const PROTOCOL_DOCS = new Set(["COMPETENZE"]);
+    // The agent-protocol documents are named by CLAUDE.md / AGENTS.md
+    // (`docs/COMPETENZE.md`, `docs/ROADMAP.md`) and the ecosystem design standard is
+    // `docs/DESIGN_SYSTEM.md`: their upper-case names are fixed outside this
+    // repository's convention and are exempt from the kebab-case rule
+    // (documented in CONTRIBUTING.md).
+    const PROTOCOL_DOCS = new Set(["COMPETENZE", "ROADMAP", "DESIGN_SYSTEM"]);
     const docs = files("docs", /\.md$/).map((f) => basename(f, ".md")).filter((name) => !PROTOCOL_DOCS.has(name));
     for (const name of docs) expect(name, name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     const adrs = files("docs/adr", /\.md$/).filter((f) => f !== "README.md");

@@ -454,7 +454,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
                 id={`glossary_view_${id}`}
                 aria-selected={view === id}
                 onClick={() => setView(id)}
-                className={`min-h-11 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${view === id ? "bg-cyan-700 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}
+                className={`min-h-11 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${view === id ? "bg-cyan-700 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}
               >
                 <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{label}</span>
@@ -489,7 +489,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
                   {t("gloss.termsCount", { n: allTerms.length })}
                 </span>
               </div>
-              <h2 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+              <h2 className="text-xl md:text-2xl font-extrabold text-slate-50 tracking-tight">
                 {t("gloss.heroTitle")}
               </h2>
               <p className="text-xs md:text-sm text-slate-400 mt-1 max-w-3xl">
@@ -504,7 +504,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
               </div>
               <div>
                 <div className="text-xs text-slate-400">{t("gloss.savedTerms")}</div>
-                <div className="text-base font-bold text-white">{bookmarkedIds.length} <span className="text-xs font-normal text-slate-400">{t("gloss.inBookmarks")}</span></div>
+                <div className="text-base font-bold text-slate-50">{bookmarkedIds.length} <span className="text-xs font-normal text-slate-400">{t("gloss.inBookmarks")}</span></div>
               </div>
             </div>
           </div>
@@ -526,7 +526,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3.5 p-1 text-slate-400 hover:text-white rounded-md hover:bg-slate-800 transition-colors"
+                  className="absolute right-3.5 p-1 text-slate-400 hover:text-slate-50 rounded-md hover:bg-slate-800 transition-colors"
                   title={t("gloss.clearSearch")}
                 >
                   <X className="w-4 h-4" />
@@ -564,7 +564,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   selectedDomain === "ALL" 
                     ? "bg-cyan-700 text-white font-bold shadow-md shadow-cyan-500/20" 
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/50"
+                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-slate-50 border border-slate-700/50"
                 }`}
               >
                 {t("gloss.allDomains", { n: allTerms.length })}
@@ -648,8 +648,8 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
                     onClick={() => setSelectedLetter(isSelected ? "ALL" : letter)}
                     className={`w-7 h-7 rounded text-xs font-bold shrink-0 transition-all ${
                       isSelected
-                        ? "bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30"
-                        : "bg-slate-800/60 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800"
+                        ? "bg-cyan-500 text-(color:--on-accent) shadow-md shadow-cyan-500/30"
+                        : "bg-slate-800/60 text-slate-400 hover:bg-slate-800 hover:text-slate-50 border border-slate-800"
                     }`}
                   >
                     {letter === "ALL" ? "*" : letter}
@@ -774,7 +774,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
                     </div>
 
                     {/* TERM TITLE */}
-                    <h3 className="text-lg font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-slate-50 tracking-tight group-hover:text-cyan-400 transition-colors flex items-center gap-2">
                       <span>{item.term}</span>
                     </h3>
 
@@ -849,7 +849,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({ onAskAI, flash
                     <div className="flex items-center gap-2">
                       <button
                         onClick={(e) => handleCopyTerm(item, e)}
-                        className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors flex items-center gap-1 text-[11px]"
+                        className="p-1.5 rounded text-slate-400 hover:text-slate-50 hover:bg-slate-800 transition-colors flex items-center gap-1 text-[11px]"
                         title={t("gloss.copyDefinition")}
                       >
                         {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}

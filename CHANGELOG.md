@@ -166,6 +166,7 @@ History before 2026-09-24 is reconstructed from the git log and grouped by theme
 
 ### Changed
 
+- Adopted the ecosystem design system v2.0.0: Light and Dark themes (persisted, follows the system preference), a single header with a right-hand hamburger drawer, IT|EN and sun|moon selectors, shared tokens in `src/ds/`; the planning register moved to `docs/ROADMAP.md` and the design standard is `docs/DESIGN_SYSTEM.md`.
 - All six callouts are now used: the common traps of the domain guides are "common mistake" callouts, and explanations that go back to first principles are "deep dive" callouts. The English warning "no replication is a backup" was a plain note while the Italian was a warning callout; both are warnings now.
 - Style guide (`docs/style-guide.md`): tone, the terminology of the SY0-701 objectives, acronyms, capitalisation, numbers and approved translations. The content now says *allow list* and *deny list* instead of whitelist and blacklist, "sanitizzazione" instead of "sanificazione", and the English study content uses American spelling as the CompTIA objectives do (*behavior*, *organization*, *defense*). `tests/styleGuide.test.ts` applies the guide's tables to both languages.
 - Descriptive links and image alternatives: the ADR index links each decision by its title instead of its number, the lab list says "versione inglese" instead of "EN", and the banner and badges of the READMEs say what they show in the file's language. `tests/linkText.test.ts` checks link texts, image alternatives, SVG names and a text version under any future diagram.

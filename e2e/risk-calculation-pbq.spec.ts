@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { openTab } from "./helpers";
 
 const solution = [
   ["ef_before", "ef_025"], ["sle_before", "sle_200k"], ["ale_before", "ale_80k"],
@@ -19,7 +20,7 @@ for (const lang of ["it", "en"] as const) {
   test(`${lang}: quantitative risk task works by keyboard without serious accessibility violations`, async ({ page }) => {
     await page.goto("/");
     await page.locator(`#lang_btn_${lang}`).click();
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.locator("#sim_mode_practice").click();
     await page.locator("#pbq_start_308").focus();
     await page.locator("#pbq_start_308").press("Enter");

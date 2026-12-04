@@ -325,6 +325,8 @@ Integrated **full-stack** layout — one Express server serves the frontend and 
 ├── docs/maturity-dashboard.md # Generated: project health across six dimensions
 ├── docs/errata.md            # Content errors already fixed
 ├── docs/quality-baseline.md  # Measured baseline: questions, tests, audit, Lighthouse
+├── docs/DESIGN_SYSTEM.md     # Ecosystem design standard: tokens, header, Light/Dark themes
+├── docs/ROADMAP.md           # Single planning register
 ├── docs/content-templates.md # How each kind of content is written, and its test
 ├── docs/style-guide.md       # Tone, terminology, acronyms and approved translations
 ├── docs/gap-analysis.md      # Concepts without an example, figures without a source

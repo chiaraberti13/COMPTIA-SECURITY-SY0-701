@@ -217,7 +217,7 @@ export default function StudyContent({ study, domainTopics, domainGuide, glossar
                           aria-checked={isChecked}
                           aria-label={t("a11y.toggleCheck", { name: sub.name })}
                           onClick={() => handleToggleCheck(sub.checklistKey)}
-                          className={`w-5 h-5 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? "bg-cyan-500 border-cyan-500 text-slate-950" : "border-slate-700 hover:border-slate-500 bg-slate-950"}`}
+                          className={`w-5 h-5 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? "bg-cyan-500 border-cyan-500 text-(color:--on-accent)" : "border-slate-700 hover:border-slate-500 bg-slate-950"}`}
                         >
                           {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                         </button>
@@ -335,7 +335,7 @@ export default function StudyContent({ study, domainTopics, domainGuide, glossar
                       </div>
                       <button
                         onClick={() => onAskTrainer(t("study.askPrompt", { name: sub.name }))}
-                        className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold px-3 py-1.5 rounded transition-colors flex items-center gap-1 border border-slate-700"
+                        className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-slate-50 font-bold px-3 py-1.5 rounded transition-colors flex items-center gap-1 border border-slate-700"
                       >
                         {t("study.askExplanation")}
                         <ArrowRight className="w-3.5 h-3.5" />

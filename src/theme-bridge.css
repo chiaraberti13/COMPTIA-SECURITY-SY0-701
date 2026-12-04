@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Tailwind ⇄ Design System bridge (CompTIA Security+ studio only).
+
+   This application is written with Tailwind palette utilities (bg-slate-900,
+   text-cyan-400 …). Instead of forking ~6,500 lines of markup per theme, the
+   palette variables Tailwind reads are re-pointed per theme:
+
+   - Dark: Tailwind's own slate/cyan ramp already IS the reference identity
+     (the DS Dark tokens were derived from it), so only two corrections apply.
+   - Light: the ramp is re-mapped to the Light tokens — text ramp inverted to
+     navy ink, surfaces to paper/white, accent text to deep cyan, semantic hues
+     to their dark-on-light variants. Every value keeps WCAG 2.2 AA on the
+     surfaces it is used on (see docs/DESIGN_SYSTEM.md, section "Tailwind bridge").
+
+   Unlayered on purpose: it must win over Tailwind's `@layer theme` defaults.
+   ========================================================================== */
+
+:root,
+:root[data-theme='dark'] {
+  /* White on cyan-600 was 3.7:1; hover:bg-cyan-600 now stays AA with white text. */
+  --color-cyan-600: #0b809f;
+  --on-accent: #020617; /* text on a bright cyan-500 fill */
+}
+
+:root[data-theme='light'] {
+  /* Text ramp (was light-on-dark): navy ink down to AA-safe muted grey. */
+  --color-slate-50: #050b16;
+  --color-slate-100: var(--ds-ink);
+  --color-slate-200: #162238;
+  --color-slate-300: var(--ds-ink-2);
+  --color-slate-400: var(--ds-ink-muted);
+  --color-slate-500: #52647c;
+  --color-slate-600: #5b6c84;
+
+  /* Surfaces and lines. */
+  --color-slate-950: #edf2f8; /* recessed panel / input well */
+  --color-slate-900: var(--ds-surface);
+  --color-slate-800: #d9e1ec; /* hairline borders, hover wash, track */
+  --color-slate-700: #aab7c9; /* control borders (inputs use --ds-stroke-strong, see below) */
+
+  /* Accent: cyan text darkens, tints become light washes. */
+  --color-cyan-50: #0a4a60;
+  --color-cyan-100: #08516a;
+  --color-cyan-200: #08516a;
+  --color-cyan-300: #0a5f78;
+  --color-cyan-400: #0a6a86;
+  --color-cyan-500: #0e7490; /* fills and selection borders; white text on it is 5.4:1 */
+  --on-accent: #ffffff;
+  --color-cyan-600: #0b5f77; /* hover of bg-cyan-700 */
+  --color-cyan-800: #7cc3d3;
+  --color-cyan-900: #a3d6e2;
+  --color-cyan-950: #e0f4f8;
+
+  /* Semantic hues: dark-on-light text, light washes for 950 fills. */
+  --color-rose-200: #881337;
+  --color-rose-300: #9f1239;
+  --color-rose-400: #be123c;
+  --color-rose-950: #ffe4e6;
+  --color-emerald-200: #064e3b;
+  --color-emerald-300: #065f46;
+  --color-emerald-400: #047352;
+  --color-emerald-950: #d1fae5;
+  --color-amber-200: #78350f;
+  --color-amber-300: #92400e;
+  --color-amber-400: #9a4d06;
+  --color-amber-950: #fef3c7;
+  --color-purple-300: #5b21b6;
+  --color-purple-400: #6d28d9;
+  --color-violet-300: #5b21b6;
+  --color-violet-400: #6d28d9;
+  --color-blue-400: #1d4ed8;
+  --color-sky-300: #0369a1;
+  --color-sky-800: #7dc4ea;
+  --color-sky-950: #e0f2fe;
+  --color-violet-800: #c4b5fd;
+  --color-violet-950: #ede9fe;
+  --color-purple-800: #c4b5fd;
+  --color-purple-950: #ede9fe;
+  --color-rose-800: #fda4af;
+  --color-emerald-800: #86e0b9;
+  --color-amber-800: #f3c76b;
+  --color-amber-900: #f6d58b;
+}
+
+/* Functional borders of form fields must reach 3:1 (WCAG 1.4.11) in Light. */
+:root[data-theme='light'] :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  border-color: var(--ds-stroke-strong);
+}

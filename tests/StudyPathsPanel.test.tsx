@@ -24,7 +24,7 @@ it("keeps the selected ethical path across languages and opens its objective gui
     expect(onAction).toHaveBeenLastCalledWith({ kind: "guide", domain: 5, objective: "5.5" });
     expect(screen.getByRole("link", { name: "Apri laboratori e criteri di verifica" }).getAttribute("href")).toContain("#italiano");
   }
-  fireEvent.click(screen.getByRole("button", { name: "EN" }));
+  fireEvent.click(screen.getByRole("button", { name: /^EN · English/ }));
   await waitFor(() => expect(screen.getByRole("link", { name: "Open labs and verification criteria" }).getAttribute("href")).toContain("#english"), { timeout: 15000 });
   expect(screen.getByRole("button", { name: "Red Team" }).getAttribute("aria-pressed")).toBe("true");
   expect(screen.getByText(/Define written authorization/)).toBeTruthy();

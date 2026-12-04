@@ -560,7 +560,7 @@ export default function App() {
                       id={`sim_mode_${id}`}
                       aria-selected={simMode === id}
                       onClick={() => setSimMode(id)}
-                      className={`min-h-11 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${simMode === id ? "bg-cyan-700 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}
+                      className={`min-h-11 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${simMode === id ? "bg-cyan-700 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}
                     >
                       <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{label}</span>

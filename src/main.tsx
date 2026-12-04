@@ -4,9 +4,12 @@ import App from './App.tsx';
 import {LanguageProvider} from './i18n';
 import './index.css';
 import {migrateStorage} from './storage';
+import {initTheme} from './ds';
 
 // Upgrade progress saved by an older version before any component reads it.
 migrateStorage();
+// Theme: saved choice, else the system preference (public/ds-theme-init.js already did the first paint).
+initTheme();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

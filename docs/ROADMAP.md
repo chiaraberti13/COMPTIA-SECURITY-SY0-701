@@ -2,16 +2,16 @@
 
 > Registro unico e operativo dello stato e delle priorità del progetto. Viene
 > ricostruito a ogni revisione mensile: le voci completate, obsolete o duplicate
-> sono rimosse e la cronologia resta in Git, nel [CHANGELOG](CHANGELOG.md) e nelle
+> sono rimosse e la cronologia resta in Git, nel [CHANGELOG](../CHANGELOG.md) e nelle
 > issue. Niente storico cumulativo qui.
 >
 > **English summary.** Single operational register of project status and
 > priorities, rebuilt each monthly review; completed items are dropped (history
 > lives in Git, the CHANGELOG and the issues).
 
-## Stato della revisione — 2026-10-17
+## Stato della revisione — 2026-10-17 (aggiornata il 2026-12-04 con la sezione DS)
 
-**Esito complessivo: ✅.** Tutti i gate automatici sono stati rieseguiti verdi
+**Esito complessivo: OK.** Tutti i gate automatici sono stati rieseguiti verdi
 sulla baseline corrente, dopo l'atterraggio su `main` degli aggiornamenti
 Dependabot raggruppati settimanali (PR
 [#107](https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701/pull/107)–[#111](https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701/pull/111):
@@ -49,12 +49,12 @@ e validati in CI.
 
 | Lente | Esito | Note |
 |---|---|---|
-| Contenuti e didattica (Security+ / instructional / traduttore) | ✅ | Copertura obiettivi **249/249 provata in entrambe le lingue** (#103) e acronimi 329/329 al 100%; parità IT/EN verde. Appendice sigle corretta (objective code per voce + definizioni funzionali, #102). |
-| Codice ed efficienza (dev / performance) | ✅ | `typecheck`, `lint`, `lint:md` verdi; nessun errore rilevato. Bundle dataset grande ma lazy-split e precompresso (Brotli). |
-| Sicurezza e supply-chain (DevSecOps / privacy) | ✅ | `npm audit` prod+dev: **0 vulnerabilità** (corrette in sessione 3 segnalazioni transitive — `body-parser`, `undici`, `ip-address` — via `npm audit fix`, sola `package-lock.json`). Nessun segreto nel codice. Nessun `</script>` pericoloso in template literal. L'audit delle dipendenze è ora prodotto mensilmente dal workflow `maintenance.yml` (Dependabot e i workflow CI/security sono stati rimossi dal manutentore). |
-| Accessibilità, UX e visual (a11y / UX / visual) | ✅ | Controlli axe nei test E2E (`@axe-core/playwright`) verdi; navigazione da tastiera testata su desktop e mobile. |
-| CI/CD e qualità (QA / DevSecOps) | ✅ | Unit **1026** passati (114 file), build verde, smoke verde (9 controlli). Corretti 2 test obsoleti (`workflows.test.ts`, `conventions.test.ts`) che referenziavano file rimossi (`security.yml`, `dependabot.yml`), senza disabilitarne la logica valida sui workflow residui. |
-| Documentazione e roadmap (technical writer / PM) | ✅ | README bilingui con banner SVG terminale e firma `@chiaraberti13`; CHANGELOG `[Unreleased]` allineato; artefatti `docs/` generati e aggiornati. |
+| Contenuti e didattica (Security+ / instructional / traduttore) | OK | Copertura obiettivi **249/249 provata in entrambe le lingue** (#103) e acronimi 329/329 al 100%; parità IT/EN verde. Appendice sigle corretta (objective code per voce + definizioni funzionali, #102). |
+| Codice ed efficienza (dev / performance) | OK | `typecheck`, `lint`, `lint:md` verdi; nessun errore rilevato. Bundle dataset grande ma lazy-split e precompresso (Brotli). |
+| Sicurezza e supply-chain (DevSecOps / privacy) | OK | `npm audit` prod+dev: **0 vulnerabilità** (corrette in sessione 3 segnalazioni transitive — `body-parser`, `undici`, `ip-address` — via `npm audit fix`, sola `package-lock.json`). Nessun segreto nel codice. Nessun `</script>` pericoloso in template literal. L'audit delle dipendenze è ora prodotto mensilmente dal workflow `maintenance.yml` (Dependabot e i workflow CI/security sono stati rimossi dal manutentore). |
+| Accessibilità, UX e visual (a11y / UX / visual) | OK | Controlli axe nei test E2E (`@axe-core/playwright`) verdi; navigazione da tastiera testata su desktop e mobile. |
+| CI/CD e qualità (QA / DevSecOps) | OK | Unit **1026** passati (114 file), build verde, smoke verde (9 controlli). Corretti 2 test obsoleti (`workflows.test.ts`, `conventions.test.ts`) che referenziavano file rimossi (`security.yml`, `dependabot.yml`), senza disabilitarne la logica valida sui workflow residui. |
+| Documentazione e roadmap (technical writer / PM) | OK | README bilingui con banner SVG terminale e firma `@chiaraberti13`; CHANGELOG `[Unreleased]` allineato; artefatti `docs/` generati e aggiornati. |
 
 ## Correzioni e attività del mese
 
@@ -126,6 +126,30 @@ e validati in CI.
   heading/liste/tabelle, URL di `AGENTS.md` tra `<>`); l'ancora del diagramma resa
   canonica togliendo l'emoji dall'heading nei due README. Ora verdi `conventions`
   (7/7), `lint:md` (86 file), typecheck, eslint, spellcheck e l'intera suite **1034/1034**.
+
+## Uniformazione Design System, UI/UX e Visual Identity (DS)
+
+Obiettivo: stessa identità visiva, stessi token, stesso header/hamburger e stesso
+selettore di tema (Light/Dark) nei cinque repository dell'ecosistema. Questo repository
+è la **fonte canonica** del kit (`src/ds/`, `public/ds-theme-init.js`); gli altri quattro
+lo copiano verbatim con `npm run ds:sync` e lo verificano con `npm run ds:check`
+(`src/ds/MANIFEST.json`, v2.0.0). Standard: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+Competenze: [COMPETENZE.md](COMPETENZE.md) (Design System Specialist, Accessibility
+Specialist, Frontend Engineer, QA Lead, Localization Engineer).
+
+| ID | Attività | Stato | Priorità | Dipendenze | Criteri di chiusura | Evidenza reale |
+|---|---|---|---|---|---|---|
+| DS-01 | Kit condiviso (token Light/Dark, componenti, `AppHeader` con drawer hamburger, selettore tema + IT/EN, icone Lucide) adottato in COMPTIA | FEATURE_DONE | P0 | — | Header identico per ordine e comportamento; tema persistente (`ds-theme`) con preferenza di sistema; navigazione a tab invariata; nessuna emoji funzionale | `tests/AppHeader.test.tsx`; `e2e/header.spec.ts` (26 casi: 10 larghezze 320–1920 in IT/EN, drawer con focus trap, tema, tastiera) |
+| DS-02 | Verifica del deploy Vercel pubblico dei 5 repository | BLOCKED | P1 | push su `main` | Le URL pubbliche servono il nuovo header/tema e superano uno smoke test | Le URL `*.vercel.app` non sono raggiungibili da questo ambiente (proxy in uscita); sblocco: eseguire lo smoke da una rete con accesso o verificare dalla dashboard Vercel |
+| DS-03 | Ponte Tailwind → token (`src/theme-bridge.css`) per Light completo senza forkare il markup | FEATURE_DONE | P0 | DS-01 | Coppie testo/sfondo AA in entrambi i temi; axe senza violazioni serious/critical | `npm run ds:contrast`; E2E axe (desktop + mobile) verdi dopo le correzioni elencate sotto |
+| DS-04 | Matrice responsive/zoom/landscape estesa (320/375/390/430/768/1024/1440/1920, zoom 200%, text scaling) | PARTIAL | P1 | DS-01 | Nessun overflow orizzontale né sovrapposizione header; target ≥ 44 px | Header provato a 320, 390, 768, 1023, 1024, 1280, 1366, 1440, 1536, 1920 (IT/EN). Mancano 375/430, landscape, zoom e text scaling su tutte le viste |
+| DS-05 | Regressione visiva (screenshot baseline Light/Dark × IT/EN) | TODO | P2 | DS-04 | Baseline versionate e confronto automatico | Non eseguita: nessuna baseline di screenshot nel repository |
+| DS-06 | Audit finale cross-browser (Firefox/WebKit) e performance (Lighthouse) | TODO | P2 | DS-04 | Report senza regressioni rispetto alla baseline | Solo Chromium eseguito in questo ambiente |
+
+Correzioni emerse dalla validazione in Light (tutte con test): h1 della pagina riportato
+nel brand dell'header (`titleAs="h1"`, richiesto dal test sulla gerarchia dei titoli);
+rimossa la transizione colore su tab e selettore lingua (axe misurava il contrasto a
+metà dissolvenza); timestamp delle bolle utente della chat in `text-white` su `bg-cyan-700`.
 
 ## Errori di contenuto noti (tracciati)
 

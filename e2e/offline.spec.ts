@@ -7,6 +7,7 @@ import { offlineFiles } from "../scripts/offline-build";
 import { createApp } from "../server/app";
 import { createDailyBudget } from "../server/aiGuard";
 import { STORAGE_KEYS } from "../src/storage";
+import { openTab } from "./helpers";
 
 // The offline-study flag now lives inside the AI Trainer panel, which starts
 // closed on phones. Open it to read the flag, then restore the previous state
@@ -60,12 +61,12 @@ for (const initial of ["it", "en"] as const) {
     const other = initial === "it" ? "en" : "it";
     await page.locator(`#lang_btn_${other}`).click();
     await expect(page.locator("html")).toHaveAttribute("lang", other);
-    await page.locator("#tab_btn_glossary").click();
+    await openTab(page, "glossary");
     await page.locator("#glossary_search_input").fill("SIEM");
     await expect(page.locator("#glossary_grid")).toContainText("SIEM");
 
     // The MCQ quiz and PBQ practice now both live in the Simulator tab.
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.getByRole("button", { name: /Mini/ }).first().click();
     await page.locator("#start_quiz_btn").click();
     for (let i = 0; i < 10; i++) {
@@ -126,7 +127,7 @@ test("a completed update waits for the learner and preserves the running quiz un
     await page.goto(origin);
     await ready(page);
     await expect(page.locator("#offline_update_btn")).toBeHidden();
-    await page.locator("#tab_btn_quiz").click();
+    await openTab(page, "quiz");
     await page.getByRole("button", { name: /Mini/ }).first().click();
     await page.locator("#start_quiz_btn").click();
     const before = await page.locator("#main_quiz_question_screen").textContent();

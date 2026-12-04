@@ -22,7 +22,7 @@ function renderHeader(onTabChange = vi.fn()) {
       <AppHeader activeTab="studio" onTabChange={onTabChange} sidebarOpen={false} onToggleSidebar={vi.fn()} />
     </LanguageProvider>
   );
-  return { it: screen.getByRole("button", { name: "IT" }), en: screen.getByRole("button", { name: "EN" }) };
+  return { it: screen.getByRole("button", { name: /^IT · Italiano/ }), en: screen.getByRole("button", { name: /^EN · English/ }) };
 }
 
 describe("AppHeader language switch", () => {
@@ -66,8 +66,8 @@ describe("AppHeader navigation", () => {
     expect(tablist.querySelectorAll("button:not([role='tab'])")).toHaveLength(0);
     expect(screen.getByRole("button", { name: "AI Trainer" }).getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByRole("group", { name: "Lingua" })).toBeTruthy();
-    expect(screen.getByRole("tab", { name: "Checklist & Studio" }).tabIndex).toBe(0);
-    expect(screen.getByRole("tab", { name: "Esame simulato" }).tabIndex).toBe(-1);
+    expect(screen.getByRole("tab", { name: "Studio" }).tabIndex).toBe(0);
+    expect(screen.getByRole("tab", { name: "Esame" }).tabIndex).toBe(-1);
   });
 
   it("moves focus and activates adjacent or endpoint tabs from the keyboard", () => {

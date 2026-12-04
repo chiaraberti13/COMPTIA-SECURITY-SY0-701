@@ -15,7 +15,7 @@
 - [ ] No `innerHTML` / `dangerouslySetInnerHTML` on user or AI text · Nessun `innerHTML` / `dangerouslySetInnerHTML` su testo di utenti o AI
 - [ ] Saved progress stays compatible, or a tested migration is included · I progressi salvati restano compatibili, oppure è inclusa una migrazione testata
 - [ ] New interactions work with the keyboard and are labelled in both languages · Le nuove interazioni funzionano da tastiera e hanno etichette in entrambe le lingue
-- [ ] `CHANGELOG.md` updated under *Unreleased*; `ROADMAP.md` updated if an item changed state · `CHANGELOG.md` aggiornato in *Unreleased*; `ROADMAP.md` aggiornato se una voce ha cambiato stato
+- [ ] `CHANGELOG.md` updated under *Unreleased*; `docs/ROADMAP.md` updated if an item changed state · `CHANGELOG.md` aggiornato in *Unreleased*; `docs/ROADMAP.md` aggiornato se una voce ha cambiato stato
 
 ## Common checks
 

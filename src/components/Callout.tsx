@@ -8,13 +8,14 @@ import { AlertTriangle, BookOpen, FlaskConical, Info, Target, XCircle } from "lu
  */
 export type CalloutKind = "note" | "exam" | "practice" | "warning" | "mistake" | "deepDive";
 
-const STYLE: Record<CalloutKind, { icon: typeof Info; box: string; title: string }> = {
-  note: { icon: Info, box: "border-sky-800/60 bg-sky-950/20", title: "text-sky-300" },
-  exam: { icon: Target, box: "border-cyan-800/60 bg-cyan-950/20", title: "text-cyan-300" },
-  practice: { icon: FlaskConical, box: "border-emerald-800/60 bg-emerald-950/20", title: "text-emerald-300" },
-  warning: { icon: AlertTriangle, box: "border-amber-800/60 bg-amber-950/20", title: "text-amber-300" },
-  mistake: { icon: XCircle, box: "border-rose-800/60 bg-rose-950/20", title: "text-rose-300" },
-  deepDive: { icon: BookOpen, box: "border-violet-800/60 bg-violet-950/20", title: "text-violet-300" },
+/** Kind → design-system callout hue (the `ds-callout` role is shared by every app). */
+const STYLE: Record<CalloutKind, { icon: typeof Info; kind: "info" | "accent" | "success" | "warning" | "danger" | "depth" }> = {
+  note: { icon: Info, kind: "info" },
+  exam: { icon: Target, kind: "accent" },
+  practice: { icon: FlaskConical, kind: "success" },
+  warning: { icon: AlertTriangle, kind: "warning" },
+  mistake: { icon: XCircle, kind: "danger" },
+  deepDive: { icon: BookOpen, kind: "depth" },
 };
 
 export default function Callout({
@@ -31,15 +32,15 @@ export default function Callout({
   /** Makes the title a heading, where the callout is a section of its own. */
   heading?: "h3" | "h4";
 }) {
-  const { icon: Icon, box, title: titleColour } = STYLE[kind];
+  const { icon: Icon, kind: tone } = STYLE[kind];
   const Title = heading ?? "p";
   return (
-    <div role="note" id={id} data-callout={kind} className={`border-l-2 rounded-r-md px-3 py-2.5 ${box}`}>
-      <Title className={`flex items-center gap-1.5 text-xs font-bold ${titleColour}`}>
-        <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+    <div role="note" id={id} data-callout={kind} data-kind={tone} className="ds-callout">
+      <Title className="ds-callout-title flex items-center gap-1.5">
+        <Icon className="ds-icon ds-icon--sm" aria-hidden="true" />
         {title}
       </Title>
-      <div className="mt-1 text-sm leading-relaxed text-slate-300">{children}</div>
+      <div className="mt-1 text-sm leading-relaxed">{children}</div>
     </div>
   );
 }

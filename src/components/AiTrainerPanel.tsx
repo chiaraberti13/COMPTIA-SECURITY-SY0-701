@@ -114,7 +114,7 @@ export default function AiTrainerPanel({
                     ) : (
                       <p>{msg.text}</p>
                     )}
-                    <span className={`block text-[9px] mt-1 text-right font-mono select-none ${!isTrainer && !isSystem ? "text-cyan-100" : "text-slate-400"}`}>
+                    <span className={`block text-[9px] mt-1 text-right font-mono select-none ${!isTrainer && !isSystem ? "text-white" : "text-slate-400"}`}>
                       {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>

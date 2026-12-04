@@ -325,6 +325,8 @@ Struttura **full-stack** integrata — un unico server Express serve il frontend
 ├── docs/maturity-dashboard.md # Generato: salute del progetto in sei dimensioni
 ├── docs/errata.md            # Errori di contenuto già corretti
 ├── docs/quality-baseline.md  # Baseline misurata: domande, test, audit, Lighthouse
+├── docs/DESIGN_SYSTEM.md     # Standard di design dell'ecosistema: token, header, temi Light/Dark
+├── docs/ROADMAP.md           # Registro unico di pianificazione
 ├── docs/content-templates.md # Come si scrive ogni tipo di contenuto, e il suo test
 ├── docs/style-guide.md       # Tono, terminologia, sigle e traduzioni approvate
 ├── docs/gap-analysis.md      # Concetti senza esempio, cifre senza fonte
