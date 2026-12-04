@@ -86,7 +86,7 @@ export default function PbqScreen({ session, scenarios }: { session: PbqSession;
             id="pbq_submit"
             onClick={session.submit}
             disabled={!session.canSubmit}
-            className="w-full bg-slate-800 disabled:bg-slate-900 border border-slate-700 disabled:border-slate-800 text-slate-300 disabled:text-slate-600 font-bold py-3 rounded transition-all text-xs"
+            className="ds-btn w-full"
           >
             {t("pbq.submit")}
           </button>
@@ -118,7 +118,7 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
         id="pbq_start_all"
         onClick={() => onStart(scenarios)}
         disabled={scenarios.length === 0}
-        className="w-full bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-900 disabled:text-slate-600 text-white font-bold py-3 rounded transition-all text-xs flex items-center justify-center gap-1.5"
+        className="ds-btn ds-btn-primary w-full"
       >
         <span>{t("pbq.startAll", { n: scenarios.length })}</span>
         <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -141,7 +141,7 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
               <button
                 id={`pbq_start_${pbq.id}`}
                 onClick={() => onStart([pbq])}
-                className="shrink-0 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded border border-slate-700 transition-all"
+                className="ds-btn ds-btn--sm shrink-0"
               >
                 {t("pbq.startOne")}
               </button>
@@ -204,7 +204,7 @@ export function OrderingTask({ session, pbq }: { session: Pick<PbqSession, "grad
                     onClick={() => session.moveStepAt(i, -1)}
                     disabled={i === 0}
                     aria-label={t("pbq.moveUp", { item: step.text })}
-                    className="p-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent"
+                    className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                   >
                     <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -214,7 +214,7 @@ export function OrderingTask({ session, pbq }: { session: Pick<PbqSession, "grad
                     onClick={() => session.moveStepAt(i, 1)}
                     disabled={i === session.order.length - 1}
                     aria-label={t("pbq.moveDown", { item: step.text })}
-                    className="p-1 rounded border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent"
+                    className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                   >
                     <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -330,7 +330,7 @@ function Feedback({ session }: { session: PbqSession }) {
       <button
         id="pbq_next"
         onClick={session.next}
-        className="w-full bg-cyan-700 hover:bg-cyan-600 text-white font-bold py-3 rounded transition-all text-xs flex items-center justify-center gap-1"
+        className="ds-btn ds-btn-primary w-full"
       >
         <span>{last ? t("pbq.finish") : t("pbq.next")}</span>
         <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -381,17 +381,20 @@ function PbqSummary({ session, scenarios }: { session: PbqSession; scenarios: Pb
       <div className="space-y-2">
         <button
           id="pbq_restart"
-          onClick={() => session.begin(session.scenarios.map(p => scenarios.find(localized => localized.id === p.id) ?? p))}
-          className="w-full bg-cyan-700 hover:bg-cyan-600 text-white font-bold py-3 rounded transition-all text-xs flex items-center justify-center gap-1.5"
+          onClick={() =>
+            session.begin(
+              session.scenarios.map(
+                (p) =>
+                  scenarios.find((localized) => localized.id === p.id) ?? p,
+              ),
+            )
+          }
+          className="ds-btn ds-btn-primary w-full"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
           <span>{t("pbq.restart")}</span>
         </button>
-        <button
-          id="pbq_exit"
-          onClick={session.exit}
-          className="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold py-3 rounded transition-all text-xs"
-        >
+        <button id="pbq_exit" onClick={session.exit} className="ds-btn w-full">
           {t("pbq.backToList")}
         </button>
       </div>

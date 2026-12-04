@@ -112,7 +112,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
             id="smart_review_start_btn"
             onClick={handleStartSmartReview}
             disabled={dueReviewQuestions.length === 0}
-            className="w-full sm:w-auto shrink-0 bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-800 disabled:text-slate-600 text-white font-bold px-4 py-2 rounded text-[11px] transition-colors"
+            className="ds-btn ds-btn-primary w-full sm:w-auto shrink-0"
           >
             {t("quiz.smartReviewStart")}
           </button>
@@ -154,15 +154,21 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                       type="button"
                       id={`objective_review_start_${slug}`}
                       onClick={() => onReviewObjective(o.code)}
-                      className="min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded bg-cyan-700 hover:bg-cyan-600 text-white text-[11px] font-bold transition-colors"
+                      className="ds-btn ds-btn-primary ds-btn--sm"
                     >
                       {t("quiz.objReviewStart")}
                     </button>
                     <button
                       type="button"
                       id={`objective_review_reread_${slug}`}
-                      onClick={() => onStudyAction({ kind: "guide", domain: o.domain as 1 | 2 | 3 | 4 | 5, objective: o.code })}
-                      className="min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded border border-slate-700 bg-slate-900 text-[11px] font-semibold text-cyan-300 hover:bg-slate-800 transition-colors"
+                      onClick={() =>
+                        onStudyAction({
+                          kind: "guide",
+                          domain: o.domain as 1 | 2 | 3 | 4 | 5,
+                          objective: o.code,
+                        })
+                      }
+                      className="ds-btn ds-btn--sm"
                     >
                       {t("quiz.objReviewReread", { code: o.code })}
                       <ChevronRight className="w-3 h-3" aria-hidden="true" />
@@ -240,14 +246,14 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
             <button
               type="button"
               onClick={onStartNewQuestions}
-              className="flex-1 sm:flex-initial bg-cyan-700 hover:bg-cyan-600 text-white font-bold px-3 py-2 rounded text-[11px] transition-colors shadow-md shadow-cyan-600/10 text-center"
+              className="ds-btn ds-btn-primary flex-1"
             >
               {t("quiz.startTest10")}
             </button>
             <button
               type="button"
               onClick={onShowNewQuestions}
-              className="flex-1 sm:flex-initial border border-slate-800 hover:border-slate-700 hover:text-slate-200 text-slate-400 font-bold px-3 py-2 rounded text-[11px] bg-slate-900 transition-colors text-center"
+              className="ds-btn ds-btn--sm flex-1"
             >
               {t("quiz.readTexts")}
             </button>
@@ -260,30 +266,34 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono block mb-2">{t("quiz.selectPreset")}</label>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <button
+            aria-pressed={quizFocus === "mini"}
             type="button"
             onClick={() => applyPreset("mini")}
-            className={`px-3 py-2 rounded text-xs font-semibold border transition-all ${quizFocus === "mini" ? "border-cyan-500 bg-cyan-500/10 text-cyan-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("quiz.presetMini")}
           </button>
           <button
+            aria-pressed={quizFocus === "balanced"}
             type="button"
             onClick={() => applyPreset("balanced")}
-            className={`px-3 py-2 rounded text-xs font-semibold border transition-all ${quizFocus === "balanced" ? "border-cyan-500 bg-cyan-500/10 text-cyan-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("quiz.presetBalanced")}
           </button>
           <button
+            aria-pressed={quizFocus === "all"}
             type="button"
             onClick={() => applyPreset("all")}
-            className={`px-3 py-2 rounded text-xs font-semibold border transition-all ${quizFocus === "all" ? "border-cyan-500 bg-cyan-500/10 text-cyan-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("quiz.presetAll")}
           </button>
           <button
+            aria-pressed={quizFocus === "custom"}
             type="button"
             onClick={() => setQuizFocus("custom")}
-            className={`px-3 py-2 rounded text-xs font-semibold border transition-all ${quizFocus === "custom" ? "border-cyan-500 bg-cyan-500/10 text-cyan-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("quiz.presetCustom")}
           </button>
@@ -296,7 +306,8 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
               key={domNum}
               type="button"
               onClick={() => applyPreset(`domain${domNum}` as QuizPreset)}
-              className={`px-2 py-1 rounded text-[10px] font-mono border transition-all ${quizFocus === `domain${domNum}` ? "border-cyan-500 bg-cyan-500/10 text-cyan-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-300"}`}
+              aria-pressed={quizFocus === `domain${domNum}`}
+              className="ds-btn ds-btn--sm"
             >
               DOM {domNum}
             </button>
@@ -336,7 +347,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
               id="objective_start_btn"
               onClick={handleStartObjectiveQuiz}
               disabled={!objectiveChoice}
-              className="shrink-0 min-h-[36px] bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-800 disabled:text-slate-400 text-white font-bold px-3 py-1.5 rounded text-[11px] transition-colors"
+              className="ds-btn ds-btn-primary ds-btn--sm shrink-0"
             >
               {t("quiz.startObjective")}
             </button>
@@ -368,7 +379,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                 id={`blueprint_btn_${total}`}
                 aria-pressed={selected}
                 onClick={() => onApplyBlueprint(total)}
-                className={`px-3 py-2 rounded text-xs font-semibold border transition-all ${selected ? "border-cyan-500 bg-cyan-500/10 text-cyan-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-200"}`}
+                className="ds-btn ds-btn--sm"
               >
                 {t("quiz.blueprintQuestions", { n: total })}
               </button>
@@ -415,7 +426,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                     aria-label={t("a11y.decreaseDomainQuestions", { n: dom.id })}
                     onClick={handleDecrement}
                     disabled={currentVal <= 0}
-                    className="w-7 h-7 flex items-center justify-center bg-slate-900 border border-slate-800 rounded hover:bg-slate-800 hover:border-slate-700 disabled:opacity-30 disabled:pointer-events-none transition-colors text-slate-400 text-xs font-mono font-bold"
+                    className="ds-btn"
                   >
                     -
                   </button>
@@ -435,7 +446,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                     aria-label={t("a11y.increaseDomainQuestions", { n: dom.id })}
                     onClick={handleIncrement}
                     disabled={currentVal >= maxVal}
-                    className="w-7 h-7 flex items-center justify-center bg-slate-900 border border-slate-800 rounded hover:bg-slate-800 hover:border-slate-700 disabled:opacity-30 disabled:pointer-events-none transition-colors text-slate-400 text-xs font-mono font-bold"
+                    className="ds-btn"
                   >
                     +
                   </button>
@@ -475,9 +486,18 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         <p id="exam_pbq_available" className="text-xs text-slate-400">{t("exam.availability", { n: examPbqAvailable })}</p>
         <p className="text-xs text-slate-400">{t("exam.timing")}</p>
         <p className="text-xs text-slate-400">{t("exam.scoring")}</p>
-        {(totalQuestionsSelected < 1 || totalQuestionsSelected > 90) && <p className="text-xs text-amber-300">{t("exam.sizeHint")}</p>}
-        <button type="button" id="start_exam_btn" disabled={totalQuestionsSelected < 1 || totalQuestionsSelected > 90} onClick={onStartExam}
-          className="min-h-11 w-full rounded bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-800 disabled:text-slate-400 text-white font-bold px-3 py-2 text-sm">{t("exam.start")}</button>
+        {(totalQuestionsSelected < 1 || totalQuestionsSelected > 90) && (
+          <p className="text-xs text-amber-300">{t("exam.sizeHint")}</p>
+        )}
+        <button
+          type="button"
+          id="start_exam_btn"
+          disabled={totalQuestionsSelected < 1 || totalQuestionsSelected > 90}
+          onClick={onStartExam}
+          className="ds-btn ds-btn-primary w-full"
+        >
+          {t("exam.start")}
+        </button>
       </section>
 
       <div className="bg-cyan-950/20 border border-cyan-500/20 p-4 rounded-lg flex flex-col md:flex-row justify-between items-center gap-4" id="custom_quiz_summary_box">
@@ -495,7 +515,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
           id="start_quiz_btn"
           disabled={totalQuestionsSelected <= 0}
           onClick={handleStartQuiz}
-          className="w-full md:w-auto bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-800 disabled:text-slate-600 disabled:border-slate-800 disabled:shadow-none text-white font-bold px-6 py-3 rounded hover:shadow-lg hover:shadow-cyan-500/10 transition-all inline-flex items-center justify-center gap-2 border border-cyan-500/30"
+          className="ds-btn ds-btn-primary w-full md:w-auto"
         >
           {t("quiz.startSimulator")}
           <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -524,7 +544,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
               type="button"
               id="clear_history_btn"
               onClick={handleClearHistory}
-              className="text-[10px] text-slate-400 hover:text-rose-400 underline underline-offset-2 transition-colors"
+              className="ds-btn ds-btn-danger ds-btn--sm"
             >
               {t("quiz.historyClear")}
             </button>

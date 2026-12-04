@@ -51,7 +51,7 @@ export default function AiTrainerPanel({
         <motion.div 
           id="ai_sidebar"
           initial={{ width: 0, opacity: 0 }}
-          animate={{ width: typeof window !== "undefined" && window.innerWidth < 640 ? Math.min(380, window.innerWidth - 32) : 380, opacity: 1 }}
+          animate={{ width: typeof window !== "undefined" && window.innerWidth < 640 ? window.innerWidth : 380, opacity: 1 }}
           exit={{ width: 0, opacity: 0 }}
           transition={{ duration: 0.2, ease: "easeInOut" }}
           className="border-l border-slate-800 bg-slate-900/65 flex-shrink-0 flex flex-col overflow-hidden h-full z-10"
@@ -69,7 +69,7 @@ export default function AiTrainerPanel({
               type="button"
               aria-label={t("a11y.closeTrainer")}
               onClick={onClose}
-              className="p-1 text-slate-400 hover:text-slate-200 rounded hover:bg-slate-800 transition-colors"
+              className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
             >
               <X className="w-4 h-4" />
             </button>
@@ -140,7 +140,7 @@ export default function AiTrainerPanel({
                 id="chip_threats"
                 disabled={!online}
                 onClick={() => chat.send(t("chat.chipThreatsPrompt"))}
-                className="bg-slate-800 hover:bg-slate-700 hover:text-cyan-400 border border-slate-700 hover:border-cyan-900/30 rounded px-2 py-1 text-[10px] text-slate-300 transition-colors"
+                className="ds-btn ds-btn--sm"
               >
                 {t("chat.chipThreats")}
               </button>
@@ -148,7 +148,7 @@ export default function AiTrainerPanel({
                 id="chip_edr"
                 disabled={!online}
                 onClick={() => chat.send(t("chat.chipEdrPrompt"))}
-                className="bg-slate-800 hover:bg-slate-700 hover:text-cyan-400 border border-slate-700 hover:border-cyan-900/30 rounded px-2 py-1 text-[10px] text-slate-300 transition-colors"
+                className="ds-btn ds-btn--sm"
               >
                 {t("chat.chipEdr")}
               </button>
@@ -156,7 +156,7 @@ export default function AiTrainerPanel({
                 id="chip_rto"
                 disabled={!online}
                 onClick={() => chat.send(t("chat.chipRtoPrompt"))}
-                className="bg-slate-800 hover:bg-slate-700 hover:text-cyan-400 border border-slate-700 hover:border-cyan-900/30 rounded px-2 py-1 text-[10px] text-slate-300 transition-colors"
+                className="ds-btn ds-btn--sm"
               >
                 {t("chat.chipRto")}
               </button>
@@ -164,7 +164,7 @@ export default function AiTrainerPanel({
                 id="chip_sle"
                 disabled={!online}
                 onClick={() => chat.send(t("chat.chipSlePrompt"))}
-                className="bg-slate-800 hover:bg-slate-700 hover:text-cyan-400 border border-slate-700 hover:border-cyan-900/30 rounded px-2 py-1 text-[10px] text-slate-300 transition-colors"
+                className="ds-btn ds-btn--sm"
               >
                 {t("chat.chipSle")}
               </button>
@@ -172,7 +172,7 @@ export default function AiTrainerPanel({
                 id="chip_due"
                 disabled={!online}
                 onClick={() => chat.send(t("chat.chipDuePrompt"))}
-                className="bg-slate-800 hover:bg-slate-700 hover:text-cyan-400 border border-slate-700 hover:border-cyan-900/30 rounded px-2 py-1 text-[10px] text-slate-300 transition-colors"
+                className="ds-btn ds-btn--sm"
               >
                 {t("chat.chipDue")}
               </button>
@@ -180,7 +180,7 @@ export default function AiTrainerPanel({
                 id="chip_agreements"
                 disabled={!online}
                 onClick={() => chat.send(t("chat.chipAgreementsPrompt"))}
-                className="bg-slate-800 hover:bg-slate-700 hover:text-cyan-400 border border-slate-700 hover:border-cyan-900/30 rounded px-2 py-1 text-[10px] text-slate-300 transition-colors"
+                className="ds-btn ds-btn--sm"
               >
                 {t("chat.chipAgreements")}
               </button>
@@ -218,7 +218,7 @@ export default function AiTrainerPanel({
                 type="submit"
                 aria-label={t("a11y.sendMessage")}
                 disabled={!online || chat.isLoading || !input.trim()}
-                className="bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-800 text-white disabled:text-slate-600 font-bold p-2 rounded transition-colors"
+                className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
               >
                 <Send className="w-4 h-4 stroke-[2.5]" />
               </button>

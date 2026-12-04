@@ -55,32 +55,37 @@ export default function ChecklistSidebar({ study, domainTopics }: {
         <p className="text-[11px] text-slate-400 mt-1 mb-3">{t("sidebar.selectAndCheck")}</p>
         <div className="grid grid-cols-5 gap-1 p-1 bg-slate-950 rounded-lg border border-slate-800/80">
           <button
+            aria-pressed={activeDomain === 1}
             onClick={() => handleSwitchDomain(1)}
-            className={`py-1.5 text-[9px] font-bold rounded uppercase tracking-wider transition-all ${activeDomain === 1 ? "bg-cyan-700 text-white shadow-sm font-bold" : "text-slate-400 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("sidebar.domShort", { n: 1 })}
           </button>
           <button
+            aria-pressed={activeDomain === 2}
             onClick={() => handleSwitchDomain(2)}
-            className={`py-1.5 text-[9px] font-bold rounded uppercase tracking-wider transition-all ${activeDomain === 2 ? "bg-cyan-700 text-white shadow-sm font-bold" : "text-slate-400 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("sidebar.domShort", { n: 2 })}
           </button>
           <button
+            aria-pressed={activeDomain === 3}
             onClick={() => handleSwitchDomain(3)}
-            className={`py-1.5 text-[9px] font-bold rounded uppercase tracking-wider transition-all ${activeDomain === 3 ? "bg-cyan-700 text-white shadow-sm font-bold" : "text-slate-400 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("sidebar.domShort", { n: 3 })}
           </button>
           <button
+            aria-pressed={activeDomain === 4}
             onClick={() => handleSwitchDomain(4)}
-            className={`py-1.5 text-[9px] font-bold rounded uppercase tracking-wider transition-all ${activeDomain === 4 ? "bg-cyan-700 text-white shadow-sm font-bold" : "text-slate-400 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("sidebar.domShort", { n: 4 })}
           </button>
           <button
+            aria-pressed={activeDomain === 5}
             onClick={() => handleSwitchDomain(5)}
-            className={`py-1.5 text-[9px] font-bold rounded uppercase tracking-wider transition-all ${activeDomain === 5 ? "bg-cyan-700 text-white shadow-sm font-bold" : "text-slate-400 hover:text-slate-200"}`}
+            className="ds-btn ds-btn--sm"
           >
             {t("sidebar.domShort", { n: 5 })}
           </button>

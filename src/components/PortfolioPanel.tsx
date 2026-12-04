@@ -81,11 +81,7 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
                 setSelectedId(a.id);
                 setCopied(false);
               }}
-              className={`min-h-[44px] px-3 py-2 rounded border text-xs font-semibold text-left transition-colors ${
-                a.id === selectedId
-                  ? "border-cyan-500 bg-cyan-500/10 text-cyan-300"
-                  : "border-slate-800 bg-slate-950/40 text-slate-400 hover:border-slate-700 hover:text-slate-200"
-              }`}
+              className="ds-btn ds-btn--sm text-left"
             >
               <span className="block uppercase tracking-wide text-[10px] text-cyan-400/80">
                 {t(`portfolio.kind.${a.kind}` as UIKey)}
@@ -105,7 +101,7 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
                   type="button"
                   onClick={() => openObjective(code)}
                   aria-label={t("portfolio.openGuide", { code })}
-                  className="min-h-[32px] px-2 py-1 rounded border border-slate-700 bg-slate-950/40 text-xs font-mono text-cyan-300 hover:border-cyan-500 hover:text-cyan-200 transition-colors"
+                  className="ds-btn ds-btn--sm"
                 >
                   {code}
                 </button>
@@ -151,7 +147,7 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
               type="button"
               id="portfolio_copy"
               onClick={copyMarkdown}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded border border-cyan-500/40 bg-cyan-500/10 text-sm font-semibold text-cyan-200 hover:bg-cyan-500/20 transition-colors"
+              className="ds-btn"
             >
               {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
               {copied ? t("portfolio.copied") : t("portfolio.copy")}
@@ -160,7 +156,7 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
               type="button"
               id="portfolio_download"
               onClick={downloadMarkdown}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded border border-slate-700 bg-slate-950/40 text-sm font-semibold text-slate-200 hover:border-slate-600 transition-colors"
+              className="ds-btn"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               {t("portfolio.download")}

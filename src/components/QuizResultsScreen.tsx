@@ -106,7 +106,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                 type="button"
                 id="retry_mistakes_btn"
                 onClick={handleRetryMistakes}
-                className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-4 py-2 text-xs rounded transition-all flex items-center justify-center gap-1"
+                className="ds-btn"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 {t("quiz.retryMistakes")}
@@ -116,7 +116,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                 id="trigger_remediation_btn"
                 disabled={!online || isGeneratingRemediation}
                 onClick={handleStartRemediation}
-                className="bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 text-white font-bold px-4 py-2 text-xs rounded transition-all flex items-center justify-center gap-1 shadow-md shadow-rose-600/10"
+                className="ds-btn ds-btn-danger"
               >
                 {isGeneratingRemediation ? (
                   <>
@@ -190,8 +190,14 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                   <button
                     type="button"
                     id={`run_objective_open_${o.code.replace(".", "_")}`}
-                    onClick={() => onStudyAction({ kind: "guide", domain, objective: o.code })}
-                    className="inline-flex items-center gap-1 text-[10px] font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 transition-colors"
+                    onClick={() =>
+                      onStudyAction({
+                        kind: "guide",
+                        domain,
+                        objective: o.code,
+                      })
+                    }
+                    className="ds-btn ds-btn-link"
                   >
                     {t("quiz.runByObjectiveOpen", { code: o.code })}
                     <ChevronRight className="w-3 h-3" aria-hidden="true" />
@@ -215,8 +221,8 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
             id="toggle_review_btn"
             aria-expanded={showReview}
             aria-controls="quiz_review_list"
-            onClick={() => setShowReview(prev => !prev)}
-            className="text-[11px] font-bold px-3 py-1.5 rounded border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
+            onClick={() => setShowReview((prev) => !prev)}
+            className="ds-btn ds-btn--sm"
           >
             {showReview ? t("quiz.reviewHide") : t("quiz.reviewShow")}
           </button>
@@ -229,7 +235,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                 type="button"
                 onClick={() => setReviewWrongOnly(true)}
                 aria-pressed={reviewWrongOnly}
-                className={`px-3 py-1.5 rounded text-[11px] font-semibold border transition-all ${reviewWrongOnly ? "border-rose-500 bg-rose-500/10 text-rose-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700"}`}
+                className="ds-btn ds-btn--sm"
               >
                 {t("quiz.reviewFilterWrong", { n: wrongQuestions.length })}
               </button>
@@ -237,7 +243,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                 type="button"
                 onClick={() => setReviewWrongOnly(false)}
                 aria-pressed={!reviewWrongOnly}
-                className={`px-3 py-1.5 rounded text-[11px] font-semibold border transition-all ${!reviewWrongOnly ? "border-cyan-500 bg-cyan-500/10 text-cyan-300" : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700"}`}
+                className="ds-btn ds-btn--sm"
               >
                 {t("quiz.reviewFilterAll", { n: activeQuestions.length })}
               </button>
@@ -324,7 +330,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                 objective: activeObjective,
               })
             }
-            className="min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded border border-cyan-800 bg-cyan-950/40 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-900/40 transition-colors"
+            className="ds-btn ds-btn--sm"
           >
             {t("quiz.objectiveDoneBtn", { code: activeObjective })}
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
@@ -336,14 +342,14 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
         <button 
           id="restart_quiz_btn"
           onClick={handleStartQuiz}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-5 py-2.5 rounded text-sm transition-all"
+          className="ds-btn"
         >
           {t("quiz.repeatMain")}
         </button>
         <button 
           id="back_to_studio_btn"
           onClick={onBackToStudio}
-          className="bg-cyan-700 hover:bg-cyan-600 text-white font-bold px-5 py-2.5 rounded text-sm transition-all shadow-md shadow-cyan-600/15"
+          className="ds-btn ds-btn-primary"
         >
           {t("quiz.backToStudio")}
         </button>

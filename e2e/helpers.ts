@@ -8,6 +8,9 @@ export type TabId = (typeof TAB_ORDER)[number];
  * design-system collapse breakpoint (1024px) the tabs live in the hamburger drawer.
  */
 export async function openTab(page: Page, tab: TabId): Promise<void> {
+  // The header renders with the app: wait for it so that the visibility check below
+  // is not made against a page that has not been rendered yet.
+  await page.locator('[data-ds="menu-button"]').waitFor({ state: "attached" });
   const inline = page.locator(`#tab_btn_${tab}`);
   if (await inline.isVisible()) {
     await inline.click();

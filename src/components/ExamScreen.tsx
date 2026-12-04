@@ -10,7 +10,10 @@ import { MatchingTask, OrderingTask } from "./PbqScreen";
 import MarkdownText, { InlineText } from "./MarkdownText";
 import type { StudyAction } from "../studyPaths";
 
-const button = "min-h-11 px-3 py-2 rounded border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 disabled:opacity-40";
+const button = "ds-btn";
+// Answer rows are selection cards (same look as the quiz answers), not action buttons.
+const optionRow =
+  "min-h-11 px-3 py-2 rounded border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 disabled:opacity-40";
 
 export default function ExamScreen({ session, onConfigure, onRepeat, onStudyAction }: {
   session: ExamSession; onConfigure: () => void; onRepeat: () => void; onStudyAction: (action: StudyAction) => void;
@@ -45,12 +48,27 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
           <h3 className="font-bold text-sm text-slate-200">{t("quiz.runByObjectiveTitle")}</h3>
           <p className="text-xs text-slate-400">{t("exam.objectiveHint")}</p>
           <ul className="space-y-2" id="exam_objectives">
-            {report.objectives.map(o => <li key={o.code} className="text-xs text-slate-300 space-y-1">
-              <p>{o.code} · {t(`objective.${o.code}` as UIKey)}: {o.correct}/{o.total} ({o.accuracy}%)</p>
-              <button type="button" className={`${button} text-cyan-300`} onClick={() => onStudyAction({ kind: "guide", domain: Number(o.code[0]) as 1 | 2 | 3 | 4 | 5, objective: o.code })}>
-                {t("quiz.runByObjectiveOpen", { code: o.code })}
-              </button>
-            </li>)}
+            {report.objectives.map((o) => (
+              <li key={o.code} className="text-xs text-slate-300 space-y-1">
+                <p>
+                  {o.code} · {t(`objective.${o.code}` as UIKey)}: {o.correct}/
+                  {o.total} ({o.accuracy}%)
+                </p>
+                <button
+                  type="button"
+                  className={button}
+                  onClick={() =>
+                    onStudyAction({
+                      kind: "guide",
+                      domain: Number(o.code[0]) as 1 | 2 | 3 | 4 | 5,
+                      objective: o.code,
+                    })
+                  }
+                >
+                  {t("quiz.runByObjectiveOpen", { code: o.code })}
+                </button>
+              </li>
+            ))}
           </ul>
           <div className="flex flex-wrap gap-2">
             <button type="button" id="exam_repeat" className={button} onClick={onRepeat}>{t("quiz.repeatMain")}</button>
@@ -68,10 +86,43 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
       )}
       <nav aria-label={t("exam.navigation")} className="flex flex-wrap gap-1.5" id="exam_navigation">
         {session.items.map((item, i) => (
-          <button type="button" key={item.key} className={`${button} ${i === session.index ? "border-cyan-400 text-cyan-300" : ""}`}
-            aria-current={i === session.index ? "step" : undefined} onClick={() => session.goTo(i)}
-            aria-label={t("exam.jump", { i: i + 1 }) + " · " + t(examAnswerComplete(item, answers[item.key]) ? "exam.answered" : "quiz.reviewNoAnswer") + (session.flagged.includes(item.key) ? " · " + t("exam.flagged") : "") }>
-            {i + 1}{item.kind === "pbq" ? " P" : ""}{session.flagged.includes(item.key) ? <Star className="inline w-3 h-3 ml-0.5 -mt-0.5 fill-current" aria-hidden="true" /> : ""}{examAnswerComplete(item, answers[item.key]) ? <Check className="inline w-3 h-3 ml-0.5 -mt-0.5" aria-hidden="true" /> : ""}
+          <button
+            type="button"
+            key={item.key}
+            className={`ds-btn ds-btn--sm${i === session.index ? " ds-btn-primary" : ""}`}
+            aria-current={i === session.index ? "step" : undefined}
+            onClick={() => session.goTo(i)}
+            aria-label={
+              t("exam.jump", { i: i + 1 }) +
+              " · " +
+              t(
+                examAnswerComplete(item, answers[item.key])
+                  ? "exam.answered"
+                  : "quiz.reviewNoAnswer",
+              ) +
+              (session.flagged.includes(item.key)
+                ? " · " + t("exam.flagged")
+                : "")
+            }
+          >
+            {i + 1}
+            {item.kind === "pbq" ? " P" : ""}
+            {session.flagged.includes(item.key) ? (
+              <Star
+                className="inline w-3 h-3 ml-0.5 -mt-0.5 fill-current"
+                aria-hidden="true"
+              />
+            ) : (
+              ""
+            )}
+            {examAnswerComplete(item, answers[item.key]) ? (
+              <Check
+                className="inline w-3 h-3 ml-0.5 -mt-0.5"
+                aria-hidden="true"
+              />
+            ) : (
+              ""
+            )}
           </button>
         ))}
       </nav>
@@ -84,9 +135,21 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
           <>
             <p className="text-xs text-slate-400">{t("exam.choose", { n: requiredSelections(current.question) })}</p>
             <div className="space-y-2">
-              {current.question.options.map((option, i) => <button type="button" key={i} id={`exam_option_${i}`} disabled={completed}
-                aria-pressed={answer?.kind === "question" && answer.selected.includes(i)} onClick={() => session.select(i)}
-                className={`${button} w-full text-left ${answer?.kind === "question" && answer.selected.includes(i) ? "border-cyan-400 bg-cyan-950" : ""}`}><InlineText text={option} /></button>)}
+              {current.question.options.map((option, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  id={`exam_option_${i}`}
+                  disabled={completed}
+                  aria-pressed={
+                    answer?.kind === "question" && answer.selected.includes(i)
+                  }
+                  onClick={() => session.select(i)}
+                  className={`${optionRow} w-full text-left ${answer?.kind === "question" && answer.selected.includes(i) ? "border-cyan-400 bg-cyan-950" : ""}`}
+                >
+                  <InlineText text={option} />
+                </button>
+              ))}
             </div>
             {completed && <p className="text-xs text-emerald-300">{t("quiz.reviewCorrectAnswer")}: <InlineText text={correctIndexes(current.question).map(i => current.question.options[i]).join(" · ")} /></p>}
           </>
@@ -104,7 +167,16 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
         <button type="button" id="exam_next" className={button} disabled={session.index === session.items.length - 1} onClick={() => session.goTo(session.index + 1)}>{t("exam.next")}</button>
         {!completed && <button type="button" id="exam_flag" className={button} aria-pressed={session.flagged.includes(current.key)} onClick={session.toggleFlag}>{t("exam.flag")}</button>}
       </div>
-      {!completed && <button type="button" id="exam_finish" className={`${button} w-full border-cyan-500 bg-cyan-800`} onClick={() => session.finish()}>{t("exam.finish", { n: report.unanswered })}</button>}
+      {!completed && (
+        <button
+          type="button"
+          id="exam_finish"
+          className="ds-btn ds-btn-primary w-full"
+          onClick={() => session.finish()}
+        >
+          {t("exam.finish", { n: report.unanswered })}
+        </button>
+      )}
     </div>
   );
 }

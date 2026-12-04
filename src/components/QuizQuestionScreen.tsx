@@ -175,7 +175,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
           <button 
             id="quiz_next_btn"
             onClick={handleNextQuestion}
-            className="w-full bg-cyan-700 hover:bg-cyan-600 text-white font-bold py-3 rounded hover:shadow-lg hover:shadow-cyan-500/10 transition-all text-xs flex items-center justify-center gap-1"
+            className="ds-btn ds-btn-primary w-full"
           >
             <span>{currentQuestionIndex === activeQuestions.length - 1 ? t("quiz.finishExam") : t("quiz.nextQuestion")}</span>
             <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -186,8 +186,13 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
           <button 
             id="quiz_confirm_btn"
             onClick={handleConfirmAnswer}
-            disabled={!isSelectionComplete(activeQuestions[currentQuestionIndex], selectedOptions)}
-            className="w-full bg-slate-800 disabled:bg-slate-900 border border-slate-700 disabled:border-slate-800 text-slate-300 disabled:text-slate-600 font-bold py-3 rounded transition-all text-xs"
+            disabled={
+              !isSelectionComplete(
+                activeQuestions[currentQuestionIndex],
+                selectedOptions,
+              )
+            }
+            className="ds-btn w-full"
           >
             {t("quiz.confirmAnswer")}
           </button>

@@ -37,16 +37,13 @@ export default function GlossaryHints({
       <div className="flex flex-wrap gap-1.5">
         {hints.map((hint) => (
           <button
+            aria-pressed={hint.id === openId}
             key={hint.id}
             type="button"
             aria-expanded={hint.id === openId}
             aria-controls={`${idPrefix}_glossary_definition`}
             onClick={() => setOpenId(hint.id === openId ? null : hint.id)}
-            className={`min-h-[28px] px-2.5 py-1 rounded border text-[11px] font-mono font-semibold transition-colors ${
-              hint.id === openId
-                ? "border-cyan-500 bg-cyan-500/10 text-cyan-300"
-                : "border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-600"
-            }`}
+            className="ds-btn ds-btn--sm"
           >
             {hint.label}
           </button>

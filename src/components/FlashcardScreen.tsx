@@ -173,7 +173,7 @@ function FlashcardSetup({ session, deck }: { session: FlashcardSession; deck: Ac
             id="flash_start_review"
             onClick={startReview}
             disabled={stats.due === 0}
-            className="w-full bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-900 disabled:text-slate-600 text-white font-bold py-3 rounded transition-all text-xs flex items-center justify-center gap-1.5"
+            className="ds-btn ds-btn-primary w-full"
           >
             <span>{t("flash.startReview", { n: stats.due })}</span>
             <ChevronRight className="w-4 h-4 stroke-[3]" aria-hidden="true" />
@@ -181,7 +181,7 @@ function FlashcardSetup({ session, deck }: { session: FlashcardSession; deck: Ac
           <button
             id="flash_start_all"
             onClick={startAll}
-            className="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold py-3 rounded transition-all text-xs"
+            className="ds-btn w-full"
           >
             {t("flash.startAll", { n: filtered.length })}
           </button>
@@ -307,7 +307,7 @@ function FlashcardActive({
                 type="button"
                 id="flash_study_concept"
                 onClick={() => onStudyConcept(card)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-400 hover:text-cyan-300"
+                className="ds-btn ds-btn-link"
               >
                 <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                 {t("flash.studyConcept")}
@@ -319,7 +319,7 @@ function FlashcardActive({
             <button
               id="flash_didnt_know"
               onClick={() => session.grade(false)}
-              className="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-rose-500/40 text-rose-200 font-bold py-3 rounded transition-all text-xs"
+              className="ds-btn ds-btn-danger"
             >
               <X className="w-4 h-4" aria-hidden="true" />
               {t("flash.didntKnow")}
@@ -327,7 +327,7 @@ function FlashcardActive({
             <button
               id="flash_knew"
               onClick={() => session.grade(true)}
-              className="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-emerald-200 font-bold py-3 rounded transition-all text-xs"
+              className="ds-btn ds-btn-success"
             >
               <Check className="w-4 h-4" aria-hidden="true" />
               {t("flash.knew")}
@@ -338,7 +338,7 @@ function FlashcardActive({
         <button
           id="flash_reveal"
           onClick={session.reveal}
-          className="w-full bg-cyan-700 hover:bg-cyan-600 text-white font-bold py-3 rounded transition-all text-xs flex items-center justify-center gap-1.5"
+          className="ds-btn ds-btn-primary w-full"
         >
           <Eye className="w-4 h-4" aria-hidden="true" />
           {t("flash.reveal")}
@@ -348,7 +348,7 @@ function FlashcardActive({
       <button
         id="flash_exit"
         onClick={session.exit}
-        className="w-full text-[11px] text-slate-400 hover:text-slate-300 transition-colors py-1"
+        className="ds-btn ds-btn-ghost ds-btn--sm w-full"
       >
         {t("flash.exit")}
       </button>
@@ -402,7 +402,7 @@ function FlashcardSummary({ session, deck }: { session: FlashcardSession; deck: 
           id="flash_restart"
           onClick={() => session.begin(lastRun, session.direction)}
           disabled={lastRun.length === 0}
-          className="w-full bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-900 disabled:text-slate-600 text-white font-bold py-3 rounded transition-all text-xs flex items-center justify-center gap-1.5"
+          className="ds-btn ds-btn-primary w-full"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
           <span>{t("flash.restart")}</span>
@@ -410,7 +410,7 @@ function FlashcardSummary({ session, deck }: { session: FlashcardSession; deck: 
         <button
           id="flash_back"
           onClick={session.exit}
-          className="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold py-3 rounded transition-all text-xs"
+          className="ds-btn w-full"
         >
           {t("flash.backToList")}
         </button>

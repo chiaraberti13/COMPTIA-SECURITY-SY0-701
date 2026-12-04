@@ -87,8 +87,7 @@ export default function DataControls() {
     return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString(lang === "it" ? "it-IT" : "en-GB");
   };
 
-  const buttonClass =
-    "inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500";
+  const buttonClass = "ds-btn ds-btn--sm";
 
   return (
     <section className="bg-slate-950 p-4 rounded border border-slate-800 max-w-md mx-auto text-left space-y-3" id="data_controls" aria-labelledby="data_controls_title">
@@ -99,11 +98,21 @@ export default function DataControls() {
       <p className="text-[11px] text-slate-400 leading-relaxed">{t("data.intro")}</p>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" id="data_export_btn" onClick={handleExport} className={`${buttonClass} border-slate-700 text-slate-200 hover:border-cyan-600 hover:text-cyan-300`}>
+        <button
+          type="button"
+          id="data_export_btn"
+          onClick={handleExport}
+          className={buttonClass}
+        >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
           {t("data.export")}
         </button>
-        <button type="button" id="data_import_btn" onClick={() => fileInput.current?.click()} className={`${buttonClass} border-slate-700 text-slate-200 hover:border-cyan-600 hover:text-cyan-300`}>
+        <button
+          type="button"
+          id="data_import_btn"
+          onClick={() => fileInput.current?.click()}
+          className={buttonClass}
+        >
           <Upload className="w-3.5 h-3.5" aria-hidden="true" />
           {t("data.import")}
         </button>
@@ -117,7 +126,15 @@ export default function DataControls() {
           aria-hidden="true"
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
-        <button type="button" id="data_delete_btn" onClick={() => { setMessage(null); setPending({ kind: "delete" }); }} className={`${buttonClass} border-slate-700 text-slate-300 hover:border-rose-500 hover:text-rose-300`}>
+        <button
+          type="button"
+          id="data_delete_btn"
+          onClick={() => {
+            setMessage(null);
+            setPending({ kind: "delete" });
+          }}
+          className={`${buttonClass} ds-btn-danger`}
+        >
           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
           {t("data.deleteAll")}
         </button>
@@ -139,12 +156,21 @@ export default function DataControls() {
             <button
               type="button"
               id="data_confirm_btn"
-              onClick={() => (pending.kind === "import" ? applyImport(pending.data) : deleteAll())}
-              className={`${buttonClass} ${pending.kind === "delete" ? "border-rose-500/60 text-rose-200 bg-rose-500/10" : "border-cyan-600 text-white bg-cyan-700"}`}
+              onClick={() =>
+                pending.kind === "import"
+                  ? applyImport(pending.data)
+                  : deleteAll()
+              }
+              className={`${buttonClass} ${pending.kind === "delete" ? "ds-btn-danger" : "ds-btn-primary"}`}
             >
               {pending.kind === "import" ? t("data.confirmImport") : t("data.confirmDeleteBtn")}
             </button>
-            <button type="button" id="data_cancel_btn" onClick={() => setPending(null)} className={`${buttonClass} border-slate-700 text-slate-300`}>
+            <button
+              type="button"
+              id="data_cancel_btn"
+              onClick={() => setPending(null)}
+              className={buttonClass}
+            >
               {t("data.cancel")}
             </button>
           </div>

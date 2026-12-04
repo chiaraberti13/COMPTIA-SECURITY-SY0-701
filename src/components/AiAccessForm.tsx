@@ -41,7 +41,7 @@ export default function AiAccessForm({ onSaved }: { onSaved: () => void }) {
           type="submit"
           id="ai_access_submit"
           disabled={!code.trim()}
-          className="shrink-0 bg-amber-700 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-400 text-white font-bold px-3 py-2 rounded text-[11px] transition-colors"
+          className="ds-btn ds-btn-primary shrink-0"
         >
           {t("chat.accessSave")}
         </button>

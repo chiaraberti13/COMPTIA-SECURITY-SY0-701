@@ -148,7 +148,7 @@ function RouteList({
               <button
                 type="button"
                 onClick={() => onAction(step.action!)}
-                className="self-start sm:self-auto shrink-0 min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded border border-cyan-800 bg-cyan-950/40 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-900/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                className="ds-btn ds-btn--sm self-start sm:self-auto shrink-0"
               >
                 {actionLabel(step.action, t)}
                 <ChevronRight className="w-3 h-3" aria-hidden="true" />

@@ -2,13 +2,7 @@ import ExamScreen from "./components/ExamScreen";
 import { useExamSession } from "./hooks/useExamSession";
 import { assembleExam, availableExamPbqs } from "./exam";
 import React, { useState, useEffect, useEffectEvent, useMemo } from "react";
-import {
-  X,
-  AlertTriangle,
-  Info,
-  Activity,
-  ClipboardList,
-} from "lucide-react";
+import { X, AlertTriangle, Info, Activity, ClipboardList } from "lucide-react";
 import {
   getDomainTopics,
   getDomainQuestions,
@@ -44,7 +38,11 @@ import { usePbqSession } from "./hooks/usePbqSession";
 import { getPbqScenarios } from "./localizedPbq";
 import { useFlashcards } from "./hooks/useFlashcards";
 import { buildAcronymDeck, type AcronymCard } from "./flashcards";
-import { computeReadiness, selectReviewObjectives, summarizeRunByObjective } from "./readiness";
+import {
+  computeReadiness,
+  selectReviewObjectives,
+  summarizeRunByObjective,
+} from "./readiness";
 import {
   shuffle,
   selectDueReviewQuestions,
@@ -73,11 +71,21 @@ export default function App() {
   const GLOSSARY_INDEX = useMemo(
     () =>
       buildGlossaryIndex(
-        [DOMAIN_1_TOPICS, DOMAIN_2_TOPICS, DOMAIN_3_TOPICS, DOMAIN_4_TOPICS, DOMAIN_5_TOPICS].flatMap(groups =>
-          groups.flatMap(g => g.subtopics)
-        )
+        [
+          DOMAIN_1_TOPICS,
+          DOMAIN_2_TOPICS,
+          DOMAIN_3_TOPICS,
+          DOMAIN_4_TOPICS,
+          DOMAIN_5_TOPICS,
+        ].flatMap((groups) => groups.flatMap((g) => g.subtopics)),
       ),
-    [DOMAIN_1_TOPICS, DOMAIN_2_TOPICS, DOMAIN_3_TOPICS, DOMAIN_4_TOPICS, DOMAIN_5_TOPICS]
+    [
+      DOMAIN_1_TOPICS,
+      DOMAIN_2_TOPICS,
+      DOMAIN_3_TOPICS,
+      DOMAIN_4_TOPICS,
+      DOMAIN_5_TOPICS,
+    ],
   );
 
   const ALL_QUESTIONS = useMemo(
@@ -88,7 +96,13 @@ export default function App() {
       ...DOMAIN_4_QUESTIONS,
       ...DOMAIN_5_QUESTIONS,
     ],
-    [DOMAIN_1_QUESTIONS, DOMAIN_2_QUESTIONS, DOMAIN_3_QUESTIONS, DOMAIN_4_QUESTIONS, DOMAIN_5_QUESTIONS]
+    [
+      DOMAIN_1_QUESTIONS,
+      DOMAIN_2_QUESTIONS,
+      DOMAIN_3_QUESTIONS,
+      DOMAIN_4_QUESTIONS,
+      DOMAIN_5_QUESTIONS,
+    ],
   );
 
   // Navigation & General App State
@@ -104,14 +118,19 @@ export default function App() {
   // the "Where do I start?" panel opens only for a learner with no progress.
   const [isNewLearner] = useState(
     () =>
-      Object.keys(sanitizeChecklist(readJSON<unknown>(STORAGE_KEYS.checklist, {}))).length === 0 &&
-      readJSON<unknown[]>(STORAGE_KEYS.quizHistory, []).length === 0
+      Object.keys(
+        sanitizeChecklist(readJSON<unknown>(STORAGE_KEYS.checklist, {})),
+      ).length === 0 &&
+      readJSON<unknown[]>(STORAGE_KEYS.quizHistory, []).length === 0,
   );
-  const DOMAIN_GUIDE = useMemo(() => getDomainGuide(activeDomain, lang), [activeDomain, lang]);
+  const DOMAIN_GUIDE = useMemo(
+    () => getDomainGuide(activeDomain, lang),
+    [activeDomain, lang],
+  );
   // The AI panel is 380px wide: opening it by default on a phone would leave
   // no room for the content it is supposed to comment on.
   const [sidebarOpen, setSidebarOpen] = useState(
-    () => typeof window === "undefined" || window.innerWidth >= 1024
+    () => typeof window === "undefined" || window.innerWidth >= 1024,
   );
 
   // The AI Trainer conversation, shared by the panel, the study view and the glossary.
@@ -137,7 +156,13 @@ export default function App() {
         4: DOMAIN_4_TOPICS,
         5: DOMAIN_5_TOPICS,
       }),
-    [DOMAIN_1_TOPICS, DOMAIN_2_TOPICS, DOMAIN_3_TOPICS, DOMAIN_4_TOPICS, DOMAIN_5_TOPICS]
+    [
+      DOMAIN_1_TOPICS,
+      DOMAIN_2_TOPICS,
+      DOMAIN_3_TOPICS,
+      DOMAIN_4_TOPICS,
+      DOMAIN_5_TOPICS,
+    ],
   );
 
   // Inline notification, replacing window.alert().
@@ -149,21 +174,33 @@ export default function App() {
   // The adaptive remediation; a 401 from the server opens the access-code form.
   const remediation = useRemediation({ onLocked: chat.lock });
   const {
-    remediationActive, remediationQuestions, remediationIndex, remediationSelected,
-    remediationShowFeedback, remediationCompleted,
+    remediationActive,
+    remediationQuestions,
+    remediationIndex,
+    remediationSelected,
+    remediationShowFeedback,
+    remediationCompleted,
   } = remediation;
   const handleRemediationSelect = remediation.select;
   const handleRemediationConfirm = remediation.confirm;
   const handleRemediationNext = remediation.next;
-  const handleStartRemediation = () => remediation.start(activeQuestions, wrongQuestions);
+  const handleStartRemediation = () =>
+    remediation.start(activeQuestions, wrongQuestions);
   const [showNewQuestionsModal, setShowNewQuestionsModal] = useState(false);
 
   // The simulator run and the progress it saves; the timer pauses during the remediation.
   const quiz = useQuizSession({ paused: remediationActive });
   const {
-    activeQuestions, quizStarted, currentQuestionIndex, selectedOptions,
-    quizCompleted, showFeedback, wrongQuestions, quizAnswers,
-    setTimerEnabled, questionProgress,
+    activeQuestions,
+    quizStarted,
+    currentQuestionIndex,
+    selectedOptions,
+    quizCompleted,
+    showFeedback,
+    wrongQuestions,
+    quizAnswers,
+    setTimerEnabled,
+    questionProgress,
   } = quiz;
   const exam = useExamSession(quiz.recordExam);
   const handleSelectOption = quiz.select;
@@ -172,7 +209,13 @@ export default function App() {
   const handleClearHistory = quiz.clearHistory;
 
   // Topics of the domain on screen, and a question for the AI Trainer from anywhere.
-  const STUDY_TOPICS = [DOMAIN_1_TOPICS, DOMAIN_2_TOPICS, DOMAIN_3_TOPICS, DOMAIN_4_TOPICS, DOMAIN_5_TOPICS][activeDomain - 1];
+  const STUDY_TOPICS = [
+    DOMAIN_1_TOPICS,
+    DOMAIN_2_TOPICS,
+    DOMAIN_3_TOPICS,
+    DOMAIN_4_TOPICS,
+    DOMAIN_5_TOPICS,
+  ][activeDomain - 1];
   const askTrainer = (prompt: string) => {
     setSidebarOpen(true);
     chat.send(prompt);
@@ -209,11 +252,24 @@ export default function App() {
 
   const handleStartExam = () => {
     const counts = setup.customCounts;
-    const items = assembleExam(counts, Math.min(setup.examPbqCount, availableExamPbqs(counts, PBQ_SCENARIOS)), {
-      1: DOMAIN_1_QUESTIONS, 2: DOMAIN_2_QUESTIONS, 3: DOMAIN_3_QUESTIONS, 4: DOMAIN_4_QUESTIONS, 5: DOMAIN_5_QUESTIONS,
-    }, PBQ_SCENARIOS, questionIdsByObjective(
-      Object.fromEntries([1, 2, 3, 4, 5].map(d => [d, getDomainQuestions(d, "it")])), sourceQuestionId
-    ));
+    const items = assembleExam(
+      counts,
+      Math.min(setup.examPbqCount, availableExamPbqs(counts, PBQ_SCENARIOS)),
+      {
+        1: DOMAIN_1_QUESTIONS,
+        2: DOMAIN_2_QUESTIONS,
+        3: DOMAIN_3_QUESTIONS,
+        4: DOMAIN_4_QUESTIONS,
+        5: DOMAIN_5_QUESTIONS,
+      },
+      PBQ_SCENARIOS,
+      questionIdsByObjective(
+        Object.fromEntries(
+          [1, 2, 3, 4, 5].map((d) => [d, getDomainQuestions(d, "it")]),
+        ),
+        sourceQuestionId,
+      ),
+    );
     exam.begin(items, quiz.timerEnabled);
   };
 
@@ -236,12 +292,12 @@ export default function App() {
 
   const dueReviewQuestions = useMemo(
     () => selectDueReviewQuestions(ALL_QUESTIONS, questionProgress),
-    [ALL_QUESTIONS, questionProgress]
+    [ALL_QUESTIONS, questionProgress],
   );
 
   const weakTopicSummary = useMemo(
     () => summarizeWeakTopics(ALL_QUESTIONS, questionProgress),
-    [ALL_QUESTIONS, questionProgress]
+    [ALL_QUESTIONS, questionProgress],
   );
 
   // Question ids per official objective. Built once from the Italian source,
@@ -249,19 +305,23 @@ export default function App() {
   const questionsByObjective = useMemo(
     () =>
       questionIdsByObjective(
-        Object.fromEntries([1, 2, 3, 4, 5].map(d => [d, getDomainQuestions(d, "it")])),
-        sourceQuestionId
+        Object.fromEntries(
+          [1, 2, 3, 4, 5].map((d) => [d, getDomainQuestions(d, "it")]),
+        ),
+        sourceQuestionId,
       ),
-    []
+    [],
   );
 
   // The ten questions added last to Domain 1, offered as a short test.
-  const NEW_QUESTIONS = DOMAIN_1_QUESTIONS.filter(q => q.id >= questionUid(1, 141) && q.id <= questionUid(1, 150));
+  const NEW_QUESTIONS = DOMAIN_1_QUESTIONS.filter(
+    (q) => q.id >= questionUid(1, 141) && q.id <= questionUid(1, 150),
+  );
   const handleStartNewQuestions = () => beginQuizRun(NEW_QUESTIONS);
 
   const handleStartObjectiveQuiz = (code: string = objectiveChoice) => {
     const ids = new Set(questionsByObjective.get(code) ?? []);
-    const questions = ALL_QUESTIONS.filter(q => ids.has(q.id));
+    const questions = ALL_QUESTIONS.filter((q) => ids.has(q.id));
     if (questions.length === 0) return;
     setQuizFocus("objective");
     beginQuizRun(shuffle(questions));
@@ -275,8 +335,13 @@ export default function App() {
   };
 
   const readiness = useMemo(
-    () => computeReadiness({ questions: ALL_QUESTIONS, progress: questionProgress, questionsByObjective }),
-    [ALL_QUESTIONS, questionProgress, questionsByObjective]
+    () =>
+      computeReadiness({
+        questions: ALL_QUESTIONS,
+        progress: questionProgress,
+        questionsByObjective,
+      }),
+    [ALL_QUESTIONS, questionProgress, questionsByObjective],
   );
 
   // Per-objective breakdown of the finished run, for the post-session analysis
@@ -284,9 +349,11 @@ export default function App() {
   // (timer expiry) counts as wrong, like the score itself.
   const runObjectives = useMemo(() => {
     if (!quizCompleted) return [];
-    const run = activeQuestions.map(q => ({
+    const run = activeQuestions.map((q) => ({
       id: q.id,
-      correct: quizAnswers[q.id] !== undefined && isSelectionCorrect(q, quizAnswers[q.id]),
+      correct:
+        quizAnswers[q.id] !== undefined &&
+        isSelectionCorrect(q, quizAnswers[q.id]),
     }));
     return summarizeRunByObjective(run, questionsByObjective);
   }, [quizCompleted, activeQuestions, quizAnswers, questionsByObjective]);
@@ -300,8 +367,13 @@ export default function App() {
   // Spaced review rolled up to the official objective: the objectives with
   // questions due now, weakest first, each reviewable on its own.
   const reviewObjectives = useMemo(
-    () => selectReviewObjectives({ questions: ALL_QUESTIONS, progress: questionProgress, questionsByObjective }),
-    [ALL_QUESTIONS, questionProgress, questionsByObjective]
+    () =>
+      selectReviewObjectives({
+        questions: ALL_QUESTIONS,
+        progress: questionProgress,
+        questionsByObjective,
+      }),
+    [ALL_QUESTIONS, questionProgress, questionsByObjective],
   );
 
   // The official sub-topics of each objective (bilingual, from the domain
@@ -319,9 +391,9 @@ export default function App() {
   // Review just the questions of one objective that are due now (spaced), not
   // the whole objective: a short, targeted sitting that respects the schedule.
   const handleReviewObjective = (code: string) => {
-    const entry = reviewObjectives.find(o => o.code === code);
+    const entry = reviewObjectives.find((o) => o.code === code);
     const ids = new Set(entry?.dueIds ?? []);
-    const questions = ALL_QUESTIONS.filter(q => ids.has(q.id));
+    const questions = ALL_QUESTIONS.filter((q) => ids.has(q.id));
     if (questions.length === 0) return;
     setQuizFocus("review");
     beginQuizRun(shuffle(questions));
@@ -329,7 +401,9 @@ export default function App() {
   };
 
   const handleRetryMistakes = () => {
-    const mistakes = activeQuestions.filter(question => wrongQuestions.includes(question.id));
+    const mistakes = activeQuestions.filter((question) =>
+      wrongQuestions.includes(question.id),
+    );
     if (mistakes.length === 0) return;
     setQuizFocus("review");
     beginQuizRun(shuffle(mistakes));
@@ -341,12 +415,24 @@ export default function App() {
    * ---------------------------------------------------------------- */
   useEffect(() => {
     // After the run, the keys still drive the remediation questions.
-    if (exam.items.length || activeTab !== "quiz" || !quizStarted || (quizCompleted && !remediationActive)) return;
+    if (
+      exam.items.length ||
+      activeTab !== "quiz" ||
+      !quizStarted ||
+      (quizCompleted && !remediationActive)
+    )
+      return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = document.activeElement as HTMLElement | null;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (
+        el &&
+        (el.tagName === "INPUT" ||
+          el.tagName === "TEXTAREA" ||
+          el.isContentEditable)
+      )
+        return;
 
       const inRemediation = remediationActive && !remediationCompleted;
       const current = inRemediation
@@ -355,7 +441,11 @@ export default function App() {
       if (!current) return;
 
       const digit = Number(e.key);
-      if (Number.isInteger(digit) && digit >= 1 && digit <= current.options.length) {
+      if (
+        Number.isInteger(digit) &&
+        digit >= 1 &&
+        digit <= current.options.length
+      ) {
         e.preventDefault();
         if (inRemediation) handleRemediationSelect(digit - 1);
         else handleSelectOption(digit - 1);
@@ -379,9 +469,20 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    exam.items.length, activeTab, quizStarted, quizCompleted, remediationActive, remediationCompleted,
-    remediationIndex, remediationShowFeedback, remediationSelected,
-    currentQuestionIndex, showFeedback, selectedOptions, activeQuestions, remediationQuestions,
+    exam.items.length,
+    activeTab,
+    quizStarted,
+    quizCompleted,
+    remediationActive,
+    remediationCompleted,
+    remediationIndex,
+    remediationShowFeedback,
+    remediationSelected,
+    currentQuestionIndex,
+    showFeedback,
+    selectedOptions,
+    activeQuestions,
+    remediationQuestions,
   ]);
 
   const maxQuestionsByDomain: Record<number, number> = {
@@ -402,12 +503,17 @@ export default function App() {
    * the next frames) and moves keyboard focus to it or to `focusId`.
    */
   const revealElement = (id: string, focusId = id) => {
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let frames = 0;
     const tick = () => {
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        el.scrollIntoView({
+          block: "center",
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
         document.getElementById(focusId)?.focus({ preventScroll: true });
       } else if (++frames < 60) {
         requestAnimationFrame(tick);
@@ -423,7 +529,9 @@ export default function App() {
    */
   const handleApplyBlueprint = (total: number) => {
     setActiveTab("quiz");
-    const weights = Object.fromEntries([1, 2, 3, 4, 5].map(d => [d, getDomainGuide(d, lang).weight]));
+    const weights = Object.fromEntries(
+      [1, 2, 3, 4, 5].map((d) => [d, getDomainGuide(d, lang).weight]),
+    );
     setup.applyBlueprint(total, weights);
     setTimerEnabled(true);
     revealElement("custom_quiz_summary_box", "start_quiz_btn");
@@ -436,14 +544,19 @@ export default function App() {
         handleSwitchDomain(action.domain);
         setActiveTab("studio");
         const openGuide = () => {
-          const guide = document.getElementById(`domain_guide_${action.domain}`) as HTMLDetailsElement | null;
+          const guide = document.getElementById(
+            `domain_guide_${action.domain}`,
+          ) as HTMLDetailsElement | null;
           if (!guide) return requestAnimationFrame(openGuide);
           guide.open = true;
           if (action.objective) {
             const target = `guide_objective_${action.objective.replace(".", "_")}`;
             revealElement(target, target);
           } else {
-            revealElement(`domain_guide_${action.domain}`, `domain_guide_${action.domain}_summary`);
+            revealElement(
+              `domain_guide_${action.domain}`,
+              `domain_guide_${action.domain}_summary`,
+            );
           }
         };
         requestAnimationFrame(openGuide);
@@ -452,7 +565,10 @@ export default function App() {
       case "concept":
         study.openConcept(action.domain, action.checklistKey);
         setActiveTab("studio");
-        revealElement(`concept_card_${action.checklistKey}`, `concept_title_${action.checklistKey}`);
+        revealElement(
+          `concept_card_${action.checklistKey}`,
+          `concept_title_${action.checklistKey}`,
+        );
         break;
       case "glossary":
         setActiveTab("glossary");
@@ -486,8 +602,11 @@ export default function App() {
   const followAnchor = useEffectEvent(() => {
     const action = parseStudyAnchor(
       window.location.hash,
-      (domain, key) => getDomainTopics(domain, "it").some((g) => g.subtopics.some((s) => s.checklistKey === key)),
-      (objective) => ALL_OBJECTIVES.includes(objective)
+      (domain, key) =>
+        getDomainTopics(domain, "it").some((g) =>
+          g.subtopics.some((s) => s.checklistKey === key),
+        ),
+      (objective) => ALL_OBJECTIVES.includes(objective),
     );
     if (action) runStudyAction(action);
   });
@@ -506,153 +625,267 @@ export default function App() {
     // reducedMotion="user": animations follow the operating-system setting
     // "reduce motion" (WCAG 2.3.3), transforms are skipped and only opacity fades.
     <MotionConfig reducedMotion="user">
-    <div className="h-screen overflow-hidden bg-slate-950 flex flex-col font-sans text-slate-100" id="app_root">
-      {/* Top Professional Header - Sleek Interface Style */}
-      {/* Phones and tablets: brand and language on the first row, the four
+      <div
+        className="h-screen overflow-hidden bg-slate-950 flex flex-col font-sans text-slate-100"
+        id="app_root"
+      >
+        {/* Top Professional Header - Sleek Interface Style */}
+        {/* Phones and tablets: brand and language on the first row, the four
           sections as equal columns on the second, all visible without
           scrolling. From lg up everything sits on one row. */}
-      <AppHeader activeTab={activeTab} onTabChange={setActiveTab} sidebarOpen={sidebarOpen} onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+        <AppHeader
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          sidebarOpen={sidebarOpen}
+          onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+        />
 
-      {/* Main Content Area Grid */}
-      <div className="flex-1 flex overflow-hidden relative" id="main_split_layout">
-        
-        {/* TAB 1: STUDIO & CHECKLIST */}
-        {activeTab === "studio" && (
-          <div className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden w-full md:h-full" id="studio_layout">
-            
-            {/* Left Sidebar Checklist Tree - Sleek Interface Style */}
-            <ChecklistSidebar study={study} domainTopics={STUDY_TOPICS} />
+        {/* Main Content Area Grid */}
+        <div
+          className="flex-1 flex overflow-hidden relative"
+          id="main_split_layout"
+        >
+          {/* TAB 1: STUDIO & CHECKLIST */}
+          {activeTab === "studio" && (
+            <div
+              className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden w-full md:h-full"
+              id="studio_layout"
+            >
+              {/* Left Sidebar Checklist Tree - Sleek Interface Style */}
+              <ChecklistSidebar study={study} domainTopics={STUDY_TOPICS} />
 
-            {/* Right Pane Study Core - Sleek Interface Style */}
-            {/* On phones the layout stacks and scrolls: flex-none keeps the panel a
+              {/* Right Pane Study Core - Sleek Interface Style */}
+              {/* On phones the layout stacks and scrolls: flex-none keeps the panel a
                 full screen tall below the checklist instead of letting flex-1 shrink
                 it to zero height. From md up the two panes sit side by side. */}
-            <StudyContent study={study} domainTopics={STUDY_TOPICS} domainGuide={DOMAIN_GUIDE} glossaryIndex={GLOSSARY_INDEX} isNewLearner={isNewLearner} onStudyAction={runStudyAction} onAskTrainer={askTrainer} />
-        </div>
-      )}
+              <StudyContent
+                study={study}
+                domainTopics={STUDY_TOPICS}
+                domainGuide={DOMAIN_GUIDE}
+                glossaryIndex={GLOSSARY_INDEX}
+                isNewLearner={isNewLearner}
+                onStudyAction={runStudyAction}
+                onAskTrainer={askTrainer}
+              />
+            </div>
+          )}
 
-        {/* TAB 2: HIGH-STAKES SIMULATOR - Sleek Interface Style */}
-        {/* Centred with my-auto, not items-center: in a scrolling flex container
+          {/* TAB 2: HIGH-STAKES SIMULATOR - Sleek Interface Style */}
+          {/* Centred with my-auto, not items-center: in a scrolling flex container
             items-center pushes the top of a tall panel out of reach (above the
             scroll origin), which hid the quiz set-up on phones. Auto margins
             centre when there is room and collapse to 0 when not. */}
-        {activeTab === "quiz" && (
-          <main className="flex-1 overflow-y-auto bg-slate-950 p-3 sm:p-8 flex items-start justify-center" id="quiz_layout">
-            <div className="w-full max-w-2xl my-auto bg-slate-900 border border-slate-800 rounded-lg p-4 sm:p-8 relative overflow-hidden shadow-2xl" id="quiz_panel_container">
-              
-              {/* Animated subtle backdrop blur blobs */}
-              <div className="absolute -top-16 -left-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl" />
-              <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl" />
+          {activeTab === "quiz" && (
+            <main
+              className="flex-1 overflow-y-auto bg-slate-950 p-3 sm:p-8 flex items-start justify-center"
+              id="quiz_layout"
+            >
+              <div
+                className="w-full max-w-2xl my-auto bg-slate-900 border border-slate-800 rounded-lg p-4 sm:p-8 relative overflow-hidden shadow-2xl"
+                id="quiz_panel_container"
+              >
+                {/* Animated subtle backdrop blur blobs */}
+                <div className="absolute -top-16 -left-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl" />
+                <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl" />
 
-              {/* Simulator mode: the timed exam, or the PBQ practice drill
+                {/* Simulator mode: the timed exam, or the PBQ practice drill
                   (folded in from the former "Pratica" home tab). Shown on the
                   landing screens only, so it never interrupts an active run. */}
-              {((simMode === "exam" && exam.items.length === 0 && (!quizStarted || (quizCompleted && !remediationActive))) || (simMode === "practice" && (!pbq.started || pbq.finished))) && (
-                <div className="relative grid grid-cols-2 gap-1 rounded-xl bg-slate-900/70 p-1 mb-5" role="tablist" aria-label={t("sim.modeSwitcher")} id="sim_mode_switcher">
-                  {([
-                    { id: "exam", label: t("sim.modeExam"), icon: Activity },
-                    { id: "practice", label: t("sim.modePractice"), icon: ClipboardList },
-                  ] as const).map(({ id, label, icon: Icon }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      role="tab"
-                      id={`sim_mode_${id}`}
-                      aria-selected={simMode === id}
-                      onClick={() => setSimMode(id)}
-                      className={`min-h-11 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${simMode === id ? "bg-cyan-700 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}
-                    >
-                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+                {((simMode === "exam" &&
+                  exam.items.length === 0 &&
+                  (!quizStarted || (quizCompleted && !remediationActive))) ||
+                  (simMode === "practice" &&
+                    (!pbq.started || pbq.finished))) && (
+                  <div
+                    className="relative grid grid-cols-2 gap-1 rounded-xl bg-slate-900/70 p-1 mb-5"
+                    role="tablist"
+                    aria-label={t("sim.modeSwitcher")}
+                    id="sim_mode_switcher"
+                  >
+                    {(
+                      [
+                        {
+                          id: "exam",
+                          label: t("sim.modeExam"),
+                          icon: Activity,
+                        },
+                        {
+                          id: "practice",
+                          label: t("sim.modePractice"),
+                          icon: ClipboardList,
+                        },
+                      ] as const
+                    ).map(({ id, label, icon: Icon }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        id={`sim_mode_${id}`}
+                        aria-selected={simMode === id}
+                        onClick={() => setSimMode(id)}
+                        className={`min-h-11 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${simMode === id ? "bg-cyan-700 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-              {simMode === "practice" ? (
-                <div className="relative"><PbqScreen session={pbq} scenarios={PBQ_SCENARIOS} /></div>
-              ) : exam.items.length > 0 ? (
-                <ExamScreen session={exam} onConfigure={exam.exit} onRepeat={handleStartExam} onStudyAction={runStudyAction} />
-              ) : !quizStarted ? (
-                <QuizSetupScreen quiz={quiz} setup={setup} maxQuestionsByDomain={maxQuestionsByDomain} dueReviewQuestions={dueReviewQuestions} weakTopicSummary={weakTopicSummary} reviewObjectives={reviewObjectives} objectiveSubtopics={objectiveSubtopics} onReviewObjective={handleReviewObjective} onStudyAction={runStudyAction} questionsByObjective={questionsByObjective} simulationLengths={SIMULATION_LENGTHS} onApplyBlueprint={handleApplyBlueprint} onStartQuiz={handleStartQuiz} onStartExam={handleStartExam} examPbqAvailable={availableExamPbqs(setup.customCounts, PBQ_SCENARIOS)} onStartObjectiveQuiz={() => handleStartObjectiveQuiz()} onStartSmartReview={handleStartSmartReview} onClearHistory={handleClearHistory} onStartNewQuestions={handleStartNewQuestions} onShowNewQuestions={() => setShowNewQuestionsModal(true)} readiness={readiness} onTrainObjective={handleTrainObjective} />
-              ) : quizCompleted && !remediationActive ? (
-                /* Completed Screen. The remediation starts from here, so while
+                {simMode === "practice" ? (
+                  <div className="relative">
+                    <PbqScreen session={pbq} scenarios={PBQ_SCENARIOS} />
+                  </div>
+                ) : exam.items.length > 0 ? (
+                  <ExamScreen
+                    session={exam}
+                    onConfigure={exam.exit}
+                    onRepeat={handleStartExam}
+                    onStudyAction={runStudyAction}
+                  />
+                ) : !quizStarted ? (
+                  <QuizSetupScreen
+                    quiz={quiz}
+                    setup={setup}
+                    maxQuestionsByDomain={maxQuestionsByDomain}
+                    dueReviewQuestions={dueReviewQuestions}
+                    weakTopicSummary={weakTopicSummary}
+                    reviewObjectives={reviewObjectives}
+                    objectiveSubtopics={objectiveSubtopics}
+                    onReviewObjective={handleReviewObjective}
+                    onStudyAction={runStudyAction}
+                    questionsByObjective={questionsByObjective}
+                    simulationLengths={SIMULATION_LENGTHS}
+                    onApplyBlueprint={handleApplyBlueprint}
+                    onStartQuiz={handleStartQuiz}
+                    onStartExam={handleStartExam}
+                    examPbqAvailable={availableExamPbqs(
+                      setup.customCounts,
+                      PBQ_SCENARIOS,
+                    )}
+                    onStartObjectiveQuiz={() => handleStartObjectiveQuiz()}
+                    onStartSmartReview={handleStartSmartReview}
+                    onClearHistory={handleClearHistory}
+                    onStartNewQuestions={handleStartNewQuestions}
+                    onShowNewQuestions={() => setShowNewQuestionsModal(true)}
+                    readiness={readiness}
+                    onTrainObjective={handleTrainObjective}
+                  />
+                ) : quizCompleted && !remediationActive ? (
+                  /* Completed Screen. The remediation starts from here, so while
                    it runs its questions are shown instead (next branch). */
-                <QuizResultsScreen quiz={quiz} remediation={remediation} activeObjective={activeObjective} runObjectives={runObjectives} onRestart={handleStartQuiz} onRetryMistakes={handleRetryMistakes} onStartRemediation={handleStartRemediation} onStudyAction={runStudyAction} onBackToStudio={() => setActiveTab("studio")} />
-              ) : remediationActive ? (
-                /* REMEDIATION ACTIVE SCREEN */
-                <RemediationScreen remediation={remediation} quiz={quiz} onRegenerate={handleStartRemediation} levelLabel={levelLabel} />
-              ) : (
-                /* ACTIVE MAIN QUIZ QUESTION SCREEN */
-                <QuizQuestionScreen quiz={quiz} glossaryIndex={GLOSSARY_INDEX} levelLabel={levelLabel} />
-              )}
+                  <QuizResultsScreen
+                    quiz={quiz}
+                    remediation={remediation}
+                    activeObjective={activeObjective}
+                    runObjectives={runObjectives}
+                    onRestart={handleStartQuiz}
+                    onRetryMistakes={handleRetryMistakes}
+                    onStartRemediation={handleStartRemediation}
+                    onStudyAction={runStudyAction}
+                    onBackToStudio={() => setActiveTab("studio")}
+                  />
+                ) : remediationActive ? (
+                  /* REMEDIATION ACTIVE SCREEN */
+                  <RemediationScreen
+                    remediation={remediation}
+                    quiz={quiz}
+                    onRegenerate={handleStartRemediation}
+                    levelLabel={levelLabel}
+                  />
+                ) : (
+                  /* ACTIVE MAIN QUIZ QUESTION SCREEN */
+                  <QuizQuestionScreen
+                    quiz={quiz}
+                    glossaryIndex={GLOSSARY_INDEX}
+                    levelLabel={levelLabel}
+                  />
+                )}
+              </div>
+            </main>
+          )}
 
-            </div>
-          </main>
-        )}
+          {/* TAB 3: GLOSSARIO SY0-701 (+ acronym flashcards) */}
+          {activeTab === "glossary" && (
+            <GlossarySection
+              onAskAI={(prompt) => {
+                setSidebarOpen(true);
+                chat.send(prompt);
+              }}
+              flashcards={flashcards}
+              acronymDeck={ACRONYM_DECK}
+              onStudyConcept={(card) =>
+                runStudyAction({
+                  kind: "concept",
+                  domain: card.domainId as 1 | 2 | 3 | 4 | 5,
+                  checklistKey: card.conceptKey,
+                })
+              }
+            />
+          )}
 
-        {/* TAB 3: GLOSSARIO SY0-701 (+ acronym flashcards) */}
-        {activeTab === "glossary" && (
-          <GlossarySection
-            onAskAI={(prompt) => {
-              setSidebarOpen(true);
-              chat.send(prompt);
-            }}
-            flashcards={flashcards}
-            acronymDeck={ACRONYM_DECK}
-            onStudyConcept={(card) => runStudyAction({ kind: "concept", domain: card.domainId as 1 | 2 | 3 | 4 | 5, checklistKey: card.conceptKey })}
+          {/* PERSISTENT COLLAPSIBLE AI SIDEBAR */}
+          <AiTrainerPanel
+            open={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+            chat={chat}
+            offline={offline}
           />
-        )}
 
-        {/* PERSISTENT COLLAPSIBLE AI SIDEBAR */}
-        <AiTrainerPanel open={sidebarOpen} onClose={() => setSidebarOpen(false)} chat={chat} offline={offline} />
+          {/* Modal per visualizzare i testi delle nuove domande tradotte */}
+          {showNewQuestionsModal && (
+            <NewQuestionsModal
+              questions={NEW_QUESTIONS}
+              onClose={() => setShowNewQuestionsModal(false)}
+              onStart={() => {
+                handleStartNewQuestions();
+                setShowNewQuestionsModal(false);
+              }}
+            />
+          )}
+        </div>
 
-        {/* Modal per visualizzare i testi delle nuove domande tradotte */}
-        {showNewQuestionsModal && (
-          <NewQuestionsModal questions={NEW_QUESTIONS} onClose={() => setShowNewQuestionsModal(false)} onStart={() => {
-            handleStartNewQuestions();
-            setShowNewQuestionsModal(false);
-          }} />
-        )}
-
-      </div>
-
-      {/*
+        {/*
         Study-notes disclaimer.
         The READMEs already say this, but nobody using the app reads the
         README, so the statement has to live where the study happens.
       */}
-      <footer
-        className="shrink-0 border-t border-slate-800 bg-slate-900/50 px-3 sm:px-6 py-1.5 flex items-start gap-2 text-[10px] leading-snug text-slate-400"
-        id="app_disclaimer"
-      >
-        <Info className="w-3 h-3 shrink-0 mt-[1px] text-slate-600" aria-hidden="true" />
-        <p className="min-w-0">
-          <span className="font-semibold text-slate-400">{t("disclaimer.notOfficial")}</span>{" "}
-          {t("disclaimer.verify")}
-        </p>
-      </footer>
-
-      {/* Inline notification (replaces window.alert) */}
-      {toast && (
-        <div
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] max-w-sm w-[calc(100%-3rem)] bg-slate-900 border border-amber-500/40 text-amber-200 rounded-lg shadow-2xl px-4 py-3 flex items-start gap-3"
-          id="app_toast"
-          role="alert"
+        <footer
+          className="shrink-0 border-t border-slate-800 bg-slate-900/50 px-3 sm:px-6 py-1.5 flex items-start gap-2 text-[10px] leading-snug text-slate-400"
+          id="app_disclaimer"
         >
-          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-400" />
-          <p className="text-xs leading-relaxed flex-1">{toast}</p>
-          <button
-            type="button"
-            onClick={() => setToast(null)}
-            aria-label={t("toast.dismiss")}
-            className="p-0.5 text-slate-400 hover:text-slate-200 transition-colors shrink-0"
+          <Info
+            className="w-3 h-3 shrink-0 mt-[1px] text-slate-600"
+            aria-hidden="true"
+          />
+          <p className="min-w-0">
+            <span className="font-semibold text-slate-400">
+              {t("disclaimer.notOfficial")}
+            </span>{" "}
+            {t("disclaimer.verify")}
+          </p>
+        </footer>
+
+        {/* Inline notification (replaces window.alert) */}
+        {toast && (
+          <div
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] max-w-sm w-[calc(100%-3rem)] bg-slate-900 border border-amber-500/40 text-amber-200 rounded-lg shadow-2xl px-4 py-3 flex items-start gap-3"
+            id="app_toast"
+            role="alert"
           >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-    </div>
+            <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-400" />
+            <p className="text-xs leading-relaxed flex-1">{toast}</p>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label={t("toast.dismiss")}
+              className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
     </MotionConfig>
   );
 }
