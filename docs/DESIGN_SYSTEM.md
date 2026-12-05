@@ -1,4 +1,5 @@
 <!-- ds-canonical:begin — identical in every repository of the ecosystem. Edit only in COMPTIA-SECURITY-SY0-701, then copy. -->
+
 # Design system — Studio Design System v2
 
 <p align="center"><a href="#english">English</a> · <a href="#italiano">Italiano</a></p>
@@ -12,16 +13,16 @@ chrome.
 
 ### Source of truth and sync
 
-| Item | Location |
-| --- | --- |
-| Canonical repository | `COMPTIA-SECURITY-SY0-701` (`src/ds/`, `public/ds-theme-init.js`) |
-| Kit (verbatim copy in every repository) | `src/ds/tokens.css`, `components.css`, `Shell.tsx`, `theme.ts`, `messages.ts`, `icons.ts`, `index.ts`, `MANIFEST.json`, `public/ds-theme-init.js` |
-| Integrity | `npm run ds:check` (`pnpm ds:check` in Hexsmith) compares every kit file with `src/ds/MANIFEST.json` (SHA-256) and fails on drift |
-| Update flow | change the canonical repository → `node scripts/ds-sync.mjs manifest` → in each other repository `npm run ds:sync -- <path to canonical checkout>` |
-| Contrast gate | `npm run ds:contrast` asserts every pair listed below in both themes (WCAG 2.2 AA) |
+| Item                                    | Location                                                                                                                                           |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical repository                    | `COMPTIA-SECURITY-SY0-701` (`src/ds/`, `public/ds-theme-init.js`)                                                                                  |
+| Kit (verbatim copy in every repository) | `src/ds/tokens.css`, `components.css`, `Shell.tsx`, `theme.ts`, `messages.ts`, `icons.ts`, `index.ts`, `MANIFEST.json`, `public/ds-theme-init.js`  |
+| Integrity                               | `npm run ds:check` (`pnpm ds:check` in Hexsmith) compares every kit file with `src/ds/MANIFEST.json` (SHA-256) and fails on drift                  |
+| Update flow                             | change the canonical repository → `node scripts/ds-sync.mjs manifest` → in each other repository `npm run ds:sync -- <path to canonical checkout>` |
+| Contrast gate                           | `npm run ds:contrast` asserts every pair listed below in both themes (WCAG 2.2 AA)                                                                 |
 
 Never edit the kit in a non-canonical repository. Application-specific styling lives in the application's own CSS and
-may only *consume* `--ds-*` tokens and `.ds-*` classes.
+may only _consume_ `--ds-*` tokens and `.ds-*` classes.
 
 ### Themes
 
@@ -37,18 +38,18 @@ may only *consume* `--ds-*` tokens and `.ds-*` classes.
 
 ### Tokens (`src/ds/tokens.css`)
 
-| Group | Tokens |
-| --- | --- |
-| Surfaces | `--ds-canvas`, `--ds-surface`, `--ds-surface-subtle`, `--ds-surface-raised`, `--ds-stroke`, `--ds-stroke-strong` |
-| Ink | `--ds-ink`, `--ds-ink-2`, `--ds-ink-muted` |
-| Brand | `--ds-primary`, `--ds-primary-hover`, `--ds-on-primary`, `--ds-accent`, `--ds-accent-soft`, `--ds-focus` |
-| Semantic | `--ds-info`, `--ds-success`, `--ds-warning`, `--ds-danger`, `--ds-violet` (+ `-soft` fills and `-fill` solids) |
-| Code | `--ds-code-bg`, `--ds-code-ink`, `--ds-code-muted`, `--ds-syn-*` |
-| Charts | `--ds-chart-1…6` (colour-blind safe, ≥ 3:1) |
-| Shape | `--ds-radius-control` 8 px, `--ds-radius-card` 12 px, `--ds-radius-group`, `--ds-radius-modal` 16 px, `--ds-radius-pill` |
-| Type | Inter Variable + JetBrains Mono Variable (self-hosted, `@fontsource-variable`); `--ds-text-xs…3xl` |
-| Space / size | 4 px scale `--ds-space-1…12`; `--ds-control-min` 44 px; `--ds-header-h` 56 px |
-| Motion | `--ds-dur*`, `--ds-ease*`; all transitions are removed under `prefers-reduced-motion: reduce` |
+| Group        | Tokens                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Surfaces     | `--ds-canvas`, `--ds-surface`, `--ds-surface-subtle`, `--ds-surface-raised`, `--ds-stroke`, `--ds-stroke-strong`         |
+| Ink          | `--ds-ink`, `--ds-ink-2`, `--ds-ink-muted`                                                                               |
+| Brand        | `--ds-primary`, `--ds-primary-hover`, `--ds-on-primary`, `--ds-accent`, `--ds-accent-soft`, `--ds-focus`                 |
+| Semantic     | `--ds-info`, `--ds-success`, `--ds-warning`, `--ds-danger`, `--ds-violet` (+ `-soft` fills and `-fill` solids)           |
+| Code         | `--ds-code-bg`, `--ds-code-ink`, `--ds-code-muted`, `--ds-syn-*`                                                         |
+| Charts       | `--ds-chart-1…6` (colour-blind safe, ≥ 3:1)                                                                              |
+| Shape        | `--ds-radius-control` 8 px, `--ds-radius-card` 12 px, `--ds-radius-group`, `--ds-radius-modal` 16 px, `--ds-radius-pill` |
+| Type         | Inter Variable + JetBrains Mono Variable (self-hosted, `@fontsource-variable`); `--ds-text-xs…3xl`                       |
+| Space / size | 4 px scale `--ds-space-1…12`; `--ds-control-min` 44 px; `--ds-header-h` 56 px                                            |
+| Motion       | `--ds-dur*`, `--ds-ease*`; all transitions are removed under `prefers-reduced-motion: reduce`                            |
 
 Colour never carries meaning alone: state is always also text and/or an icon.
 
@@ -66,19 +67,19 @@ All interactive components have a 44 × 44 px minimum target (`--ds-control-min`
 **Button standard.** Every action control is a `ds-btn`; applications never restyle buttons with their own utilities or
 rules (layout-only margins are fine). The set is closed:
 
-| Need | Class | Notes |
-|---|---|---|
-| Default action | `ds-btn` | 44 px min height, 8 px radius, 14 px / 600, 1 px border |
-| Primary action (one per view) | `ds-btn ds-btn-primary` | |
-| Quiet / tertiary | `ds-btn ds-btn-ghost` | |
-| Destructive | `ds-btn ds-btn-danger` | confirm before data loss |
-| Positive confirmation | `ds-btn ds-btn-success` | |
-| Inline link-like action | `ds-btn ds-btn-link` | |
-| Compact (filters, toggles, pills) | `ds-btn ds-btn--sm` | 12 px text, **still 44 px tall** |
-| Icon only | `ds-btn ds-btn--icon` | needs `aria-label` |
-| Full width | `ds-btn--block` | |
-| Toggle / filter | `ds-btn ds-btn--sm` + `aria-pressed` | selected state comes from `aria-pressed='true'` |
-| Mutually exclusive 2–3 options (IT\|EN, mode) | `ds-seg` | |
+| Need                                          | Class                                | Notes                                                   |
+| --------------------------------------------- | ------------------------------------ | ------------------------------------------------------- |
+| Default action                                | `ds-btn`                             | 44 px min height, 8 px radius, 14 px / 600, 1 px border |
+| Primary action (one per view)                 | `ds-btn ds-btn-primary`              |                                                         |
+| Quiet / tertiary                              | `ds-btn ds-btn-ghost`                |                                                         |
+| Destructive                                   | `ds-btn ds-btn-danger`               | confirm before data loss                                |
+| Positive confirmation                         | `ds-btn ds-btn-success`              |                                                         |
+| Inline link-like action                       | `ds-btn ds-btn-link`                 |                                                         |
+| Compact (filters, toggles, pills)             | `ds-btn ds-btn--sm`                  | 12 px text, **still 44 px tall**                        |
+| Icon only                                     | `ds-btn ds-btn--icon`                | needs `aria-label`                                      |
+| Full width                                    | `ds-btn--block`                      |                                                         |
+| Toggle / filter                               | `ds-btn ds-btn--sm` + `aria-pressed` | selected state comes from `aria-pressed='true'`         |
+| Mutually exclusive 2–3 options (IT\|EN, mode) | `ds-seg`                             |                                                         |
 
 Intentional exceptions (not action buttons): `role=tab` switchers (`ds-tab`), `role=radio`/`checkbox`/`menuitem`
 controls, selection cards and disclosure rows, and the simulated third-party UIs inside training mocks (for example the
@@ -111,6 +112,13 @@ touch screen can never leave a sticky grey hover over the selection. Action butt
 "Guide", "Measure"), never a sentence; where the single word is ambiguous the full phrase stays in the accessible name
 (`aria-label` or a visually hidden span), which always contains the visible word (WCAG 2.5.3). Blocks stacked in a panel are
 separated by at least 16 px (20 px in tool panels) and may never touch.
+
+**Header fit.** The inline navigation is shown only when it really fits next to the brand and the controls. `AppHeader` lays
+itself out once before paint with the navigation forced inline, compares the right edge of the controls with the container
+and, if they are pushed out, moves the navigation to the hamburger drawer (`data-fit="inline|compact"`); the `collapse`
+breakpoints are only the first-paint fallback. The group of inline tabs is exactly 36 px tall (28 px pills), like every other
+header control, so the header is 57 px high with or without the navigation. The brand is never cut by an ellipsis: if title
+or subtitle do not fit on one line, the subtitle is dropped and the title wraps (`data-brand="short"`).
 
 **Cascade rule.** The kit is imported as `@import './ds/components.css' layer(components)`. Application CSS that styles bare
 elements (`a`, `button`, `input`, headings) must live in `@layer base` (or use classes); unlayered element rules beat
@@ -163,118 +171,118 @@ code should prefer `--ds-*` tokens and `.ds-*` components over palette utilities
 
 <details><summary>All asserted pairs, Dark and Light</summary>
 
-| Theme | Pair | Use | Min | Ratio |
-|---|---|---|---|---|
-| dark | `ink` on `canvas` | text | 4.5:1 | 18.41:1 |
-| dark | `ink` on `surface` | text | 4.5:1 | 16.30:1 |
-| dark | `ink` on `surface-subtle` | text | 4.5:1 | 17.00:1 |
-| dark | `ink` on `surface-raised` | text | 4.5:1 | 13.35:1 |
-| dark | `ink-2` on `canvas` | text | 4.5:1 | 13.59:1 |
-| dark | `ink-2` on `surface` | text | 4.5:1 | 12.02:1 |
-| dark | `ink-2` on `surface-subtle` | text | 4.5:1 | 12.55:1 |
-| dark | `ink-2` on `surface-raised` | text | 4.5:1 | 9.85:1 |
-| dark | `ink-muted` on `canvas` | text | 4.5:1 | 7.87:1 |
-| dark | `ink-muted` on `surface` | text | 4.5:1 | 6.96:1 |
-| dark | `ink-muted` on `surface-subtle` | text | 4.5:1 | 7.26:1 |
-| dark | `ink-muted` on `surface-raised` | text | 4.5:1 | 5.71:1 |
-| dark | `on-primary` on `primary` | text on primary | 4.5:1 | 5.36:1 |
-| dark | `on-primary` on `primary-hover` | text on primary (hover) | 4.5:1 | 7.27:1 |
-| dark | `accent` on `canvas` | semantic ink | 4.5:1 | 11.16:1 |
-| dark | `accent` on `surface` | semantic ink | 4.5:1 | 9.88:1 |
-| dark | `info` on `canvas` | semantic ink | 4.5:1 | 12.10:1 |
-| dark | `info` on `surface` | semantic ink | 4.5:1 | 10.71:1 |
-| dark | `success` on `canvas` | semantic ink | 4.5:1 | 13.23:1 |
-| dark | `success` on `surface` | semantic ink | 4.5:1 | 11.71:1 |
-| dark | `warning` on `canvas` | semantic ink | 4.5:1 | 13.99:1 |
-| dark | `warning` on `surface` | semantic ink | 4.5:1 | 12.38:1 |
-| dark | `danger` on `canvas` | semantic ink | 4.5:1 | 10.67:1 |
-| dark | `danger` on `surface` | semantic ink | 4.5:1 | 9.44:1 |
-| dark | `violet` on `canvas` | semantic ink | 4.5:1 | 10.93:1 |
-| dark | `violet` on `surface` | semantic ink | 4.5:1 | 9.67:1 |
-| dark | `info` on `info-soft@surface` | semantic ink on soft fill | 4.5:1 | 9.30:1 |
-| dark | `success` on `success-soft@surface` | semantic ink on soft fill | 4.5:1 | 10.29:1 |
-| dark | `warning` on `warning-soft@surface` | semantic ink on soft fill | 4.5:1 | 10.93:1 |
-| dark | `danger` on `danger-soft@surface` | semantic ink on soft fill | 4.5:1 | 8.66:1 |
-| dark | `violet` on `violet-soft@surface` | semantic ink on soft fill | 4.5:1 | 8.81:1 |
-| dark | `accent` on `accent-soft@surface` | accent on soft fill | 4.5:1 | 8.12:1 |
-| dark | `code-ink` on `code-bg` | code | 4.5:1 | 16.36:1 |
-| dark | `code-muted` on `code-bg` | code muted | 4.5:1 | 7.87:1 |
-| dark | `syn-keyword` on `code-bg` | syntax | 4.5:1 | 10.93:1 |
-| dark | `syn-string` on `code-bg` | syntax | 4.5:1 | 13.23:1 |
-| dark | `syn-number` on `code-bg` | syntax | 4.5:1 | 13.99:1 |
-| dark | `syn-fn` on `code-bg` | syntax | 4.5:1 | 12.10:1 |
-| dark | `syn-comment` on `code-bg` | syntax | 4.5:1 | 7.87:1 |
-| dark | `tooltip-ink` on `tooltip-bg` | tooltip | 4.5:1 | 13.35:1 |
-| dark | `stroke-strong` on `canvas` | control border | 3:1 | 4.24:1 |
-| dark | `stroke-strong` on `surface` | control border | 3:1 | 3.75:1 |
-| dark | `focus` on `canvas` | focus ring | 3:1 | 13.92:1 |
-| dark | `focus` on `surface` | focus ring | 3:1 | 12.32:1 |
-| dark | `primary` on `surface` | primary fill | 3:1 | 3.33:1 |
-| dark | `info-fill` on `surface` | status fill | 3:1 | 6.44:1 |
-| dark | `success-fill` on `surface` | status fill | 3:1 | 7.04:1 |
-| dark | `warning-fill` on `surface` | status fill | 3:1 | 8.31:1 |
-| dark | `danger-fill` on `surface` | status fill | 3:1 | 4.86:1 |
-| dark | `chart-1` on `surface` | chart series | 3:1 | 9.88:1 |
-| dark | `chart-2` on `surface` | chart series | 3:1 | 6.56:1 |
-| dark | `chart-3` on `surface` | chart series | 3:1 | 10.69:1 |
-| dark | `chart-4` on `surface` | chart series | 3:1 | 9.29:1 |
-| dark | `chart-5` on `surface` | chart series | 3:1 | 6.63:1 |
-| dark | `chart-6` on `surface` | chart series | 3:1 | 7.02:1 |
-| light | `ink` on `canvas` | text | 4.5:1 | 16.39:1 |
-| light | `ink` on `surface` | text | 4.5:1 | 18.42:1 |
-| light | `ink` on `surface-subtle` | text | 4.5:1 | 17.30:1 |
-| light | `ink` on `surface-raised` | text | 4.5:1 | 15.08:1 |
-| light | `ink-2` on `canvas` | text | 4.5:1 | 10.88:1 |
-| light | `ink-2` on `surface` | text | 4.5:1 | 12.23:1 |
-| light | `ink-2` on `surface-subtle` | text | 4.5:1 | 11.48:1 |
-| light | `ink-2` on `surface-raised` | text | 4.5:1 | 10.01:1 |
-| light | `ink-muted` on `canvas` | text | 4.5:1 | 6.15:1 |
-| light | `ink-muted` on `surface` | text | 4.5:1 | 6.92:1 |
-| light | `ink-muted` on `surface-subtle` | text | 4.5:1 | 6.50:1 |
-| light | `ink-muted` on `surface-raised` | text | 4.5:1 | 5.66:1 |
-| light | `on-primary` on `primary` | text on primary | 4.5:1 | 5.36:1 |
-| light | `on-primary` on `primary-hover` | text on primary (hover) | 4.5:1 | 7.20:1 |
-| light | `accent` on `canvas` | semantic ink | 4.5:1 | 6.39:1 |
-| light | `accent` on `surface` | semantic ink | 4.5:1 | 7.19:1 |
-| light | `info` on `canvas` | semantic ink | 4.5:1 | 6.64:1 |
-| light | `info` on `surface` | semantic ink | 4.5:1 | 7.46:1 |
-| light | `success` on `canvas` | semantic ink | 4.5:1 | 5.79:1 |
-| light | `success` on `surface` | semantic ink | 4.5:1 | 6.51:1 |
-| light | `warning` on `canvas` | semantic ink | 4.5:1 | 6.10:1 |
-| light | `warning` on `surface` | semantic ink | 4.5:1 | 6.86:1 |
-| light | `danger` on `canvas` | semantic ink | 4.5:1 | 6.28:1 |
-| light | `danger` on `surface` | semantic ink | 4.5:1 | 7.06:1 |
-| light | `violet` on `canvas` | semantic ink | 4.5:1 | 6.98:1 |
-| light | `violet` on `surface` | semantic ink | 4.5:1 | 7.85:1 |
-| light | `info` on `info-soft@surface` | semantic ink on soft fill | 4.5:1 | 6.48:1 |
-| light | `success` on `success-soft@surface` | semantic ink on soft fill | 4.5:1 | 5.65:1 |
-| light | `warning` on `warning-soft@surface` | semantic ink on soft fill | 4.5:1 | 6.06:1 |
-| light | `danger` on `danger-soft@surface` | semantic ink on soft fill | 4.5:1 | 5.95:1 |
-| light | `violet` on `violet-soft@surface` | semantic ink on soft fill | 4.5:1 | 6.54:1 |
-| light | `accent` on `accent-soft@surface` | accent on soft fill | 4.5:1 | 6.26:1 |
-| light | `code-ink` on `code-bg` | code | 4.5:1 | 14.95:1 |
-| light | `code-muted` on `code-bg` | code muted | 4.5:1 | 7.19:1 |
-| light | `syn-keyword` on `code-bg` | syntax | 4.5:1 | 9.98:1 |
-| light | `syn-string` on `code-bg` | syntax | 4.5:1 | 12.09:1 |
-| light | `syn-number` on `code-bg` | syntax | 4.5:1 | 12.78:1 |
-| light | `syn-fn` on `code-bg` | syntax | 4.5:1 | 11.05:1 |
-| light | `syn-comment` on `code-bg` | syntax | 4.5:1 | 7.19:1 |
-| light | `tooltip-ink` on `tooltip-bg` | tooltip | 4.5:1 | 16.82:1 |
-| light | `stroke-strong` on `canvas` | control border | 3:1 | 3.83:1 |
-| light | `stroke-strong` on `surface` | control border | 3:1 | 4.31:1 |
-| light | `focus` on `canvas` | focus ring | 3:1 | 5.47:1 |
-| light | `focus` on `surface` | focus ring | 3:1 | 6.15:1 |
-| light | `primary` on `surface` | primary fill | 3:1 | 5.36:1 |
-| light | `info-fill` on `surface` | status fill | 3:1 | 4.10:1 |
-| light | `success-fill` on `surface` | status fill | 3:1 | 3.77:1 |
-| light | `warning-fill` on `surface` | status fill | 3:1 | 3.19:1 |
-| light | `danger-fill` on `surface` | status fill | 3:1 | 4.70:1 |
-| light | `chart-1` on `surface` | chart series | 3:1 | 5.36:1 |
-| light | `chart-2` on `surface` | chart series | 3:1 | 7.10:1 |
-| light | `chart-3` on `surface` | chart series | 3:1 | 5.02:1 |
-| light | `chart-4` on `surface` | chart series | 3:1 | 5.48:1 |
-| light | `chart-5` on `surface` | chart series | 3:1 | 6.29:1 |
-| light | `chart-6` on `surface` | chart series | 3:1 | 6.70:1 |
+| Theme | Pair                                | Use                       | Min   | Ratio   |
+| ----- | ----------------------------------- | ------------------------- | ----- | ------- |
+| dark  | `ink` on `canvas`                   | text                      | 4.5:1 | 18.41:1 |
+| dark  | `ink` on `surface`                  | text                      | 4.5:1 | 16.30:1 |
+| dark  | `ink` on `surface-subtle`           | text                      | 4.5:1 | 17.00:1 |
+| dark  | `ink` on `surface-raised`           | text                      | 4.5:1 | 13.35:1 |
+| dark  | `ink-2` on `canvas`                 | text                      | 4.5:1 | 13.59:1 |
+| dark  | `ink-2` on `surface`                | text                      | 4.5:1 | 12.02:1 |
+| dark  | `ink-2` on `surface-subtle`         | text                      | 4.5:1 | 12.55:1 |
+| dark  | `ink-2` on `surface-raised`         | text                      | 4.5:1 | 9.85:1  |
+| dark  | `ink-muted` on `canvas`             | text                      | 4.5:1 | 7.87:1  |
+| dark  | `ink-muted` on `surface`            | text                      | 4.5:1 | 6.96:1  |
+| dark  | `ink-muted` on `surface-subtle`     | text                      | 4.5:1 | 7.26:1  |
+| dark  | `ink-muted` on `surface-raised`     | text                      | 4.5:1 | 5.71:1  |
+| dark  | `on-primary` on `primary`           | text on primary           | 4.5:1 | 5.36:1  |
+| dark  | `on-primary` on `primary-hover`     | text on primary (hover)   | 4.5:1 | 7.27:1  |
+| dark  | `accent` on `canvas`                | semantic ink              | 4.5:1 | 11.16:1 |
+| dark  | `accent` on `surface`               | semantic ink              | 4.5:1 | 9.88:1  |
+| dark  | `info` on `canvas`                  | semantic ink              | 4.5:1 | 12.10:1 |
+| dark  | `info` on `surface`                 | semantic ink              | 4.5:1 | 10.71:1 |
+| dark  | `success` on `canvas`               | semantic ink              | 4.5:1 | 13.23:1 |
+| dark  | `success` on `surface`              | semantic ink              | 4.5:1 | 11.71:1 |
+| dark  | `warning` on `canvas`               | semantic ink              | 4.5:1 | 13.99:1 |
+| dark  | `warning` on `surface`              | semantic ink              | 4.5:1 | 12.38:1 |
+| dark  | `danger` on `canvas`                | semantic ink              | 4.5:1 | 10.67:1 |
+| dark  | `danger` on `surface`               | semantic ink              | 4.5:1 | 9.44:1  |
+| dark  | `violet` on `canvas`                | semantic ink              | 4.5:1 | 10.93:1 |
+| dark  | `violet` on `surface`               | semantic ink              | 4.5:1 | 9.67:1  |
+| dark  | `info` on `info-soft@surface`       | semantic ink on soft fill | 4.5:1 | 9.30:1  |
+| dark  | `success` on `success-soft@surface` | semantic ink on soft fill | 4.5:1 | 10.29:1 |
+| dark  | `warning` on `warning-soft@surface` | semantic ink on soft fill | 4.5:1 | 10.93:1 |
+| dark  | `danger` on `danger-soft@surface`   | semantic ink on soft fill | 4.5:1 | 8.66:1  |
+| dark  | `violet` on `violet-soft@surface`   | semantic ink on soft fill | 4.5:1 | 8.81:1  |
+| dark  | `accent` on `accent-soft@surface`   | accent on soft fill       | 4.5:1 | 8.12:1  |
+| dark  | `code-ink` on `code-bg`             | code                      | 4.5:1 | 16.36:1 |
+| dark  | `code-muted` on `code-bg`           | code muted                | 4.5:1 | 7.87:1  |
+| dark  | `syn-keyword` on `code-bg`          | syntax                    | 4.5:1 | 10.93:1 |
+| dark  | `syn-string` on `code-bg`           | syntax                    | 4.5:1 | 13.23:1 |
+| dark  | `syn-number` on `code-bg`           | syntax                    | 4.5:1 | 13.99:1 |
+| dark  | `syn-fn` on `code-bg`               | syntax                    | 4.5:1 | 12.10:1 |
+| dark  | `syn-comment` on `code-bg`          | syntax                    | 4.5:1 | 7.87:1  |
+| dark  | `tooltip-ink` on `tooltip-bg`       | tooltip                   | 4.5:1 | 13.35:1 |
+| dark  | `stroke-strong` on `canvas`         | control border            | 3:1   | 4.24:1  |
+| dark  | `stroke-strong` on `surface`        | control border            | 3:1   | 3.75:1  |
+| dark  | `focus` on `canvas`                 | focus ring                | 3:1   | 13.92:1 |
+| dark  | `focus` on `surface`                | focus ring                | 3:1   | 12.32:1 |
+| dark  | `primary` on `surface`              | primary fill              | 3:1   | 3.33:1  |
+| dark  | `info-fill` on `surface`            | status fill               | 3:1   | 6.44:1  |
+| dark  | `success-fill` on `surface`         | status fill               | 3:1   | 7.04:1  |
+| dark  | `warning-fill` on `surface`         | status fill               | 3:1   | 8.31:1  |
+| dark  | `danger-fill` on `surface`          | status fill               | 3:1   | 4.86:1  |
+| dark  | `chart-1` on `surface`              | chart series              | 3:1   | 9.88:1  |
+| dark  | `chart-2` on `surface`              | chart series              | 3:1   | 6.56:1  |
+| dark  | `chart-3` on `surface`              | chart series              | 3:1   | 10.69:1 |
+| dark  | `chart-4` on `surface`              | chart series              | 3:1   | 9.29:1  |
+| dark  | `chart-5` on `surface`              | chart series              | 3:1   | 6.63:1  |
+| dark  | `chart-6` on `surface`              | chart series              | 3:1   | 7.02:1  |
+| light | `ink` on `canvas`                   | text                      | 4.5:1 | 16.39:1 |
+| light | `ink` on `surface`                  | text                      | 4.5:1 | 18.42:1 |
+| light | `ink` on `surface-subtle`           | text                      | 4.5:1 | 17.30:1 |
+| light | `ink` on `surface-raised`           | text                      | 4.5:1 | 15.08:1 |
+| light | `ink-2` on `canvas`                 | text                      | 4.5:1 | 10.88:1 |
+| light | `ink-2` on `surface`                | text                      | 4.5:1 | 12.23:1 |
+| light | `ink-2` on `surface-subtle`         | text                      | 4.5:1 | 11.48:1 |
+| light | `ink-2` on `surface-raised`         | text                      | 4.5:1 | 10.01:1 |
+| light | `ink-muted` on `canvas`             | text                      | 4.5:1 | 6.15:1  |
+| light | `ink-muted` on `surface`            | text                      | 4.5:1 | 6.92:1  |
+| light | `ink-muted` on `surface-subtle`     | text                      | 4.5:1 | 6.50:1  |
+| light | `ink-muted` on `surface-raised`     | text                      | 4.5:1 | 5.66:1  |
+| light | `on-primary` on `primary`           | text on primary           | 4.5:1 | 5.36:1  |
+| light | `on-primary` on `primary-hover`     | text on primary (hover)   | 4.5:1 | 7.20:1  |
+| light | `accent` on `canvas`                | semantic ink              | 4.5:1 | 6.39:1  |
+| light | `accent` on `surface`               | semantic ink              | 4.5:1 | 7.19:1  |
+| light | `info` on `canvas`                  | semantic ink              | 4.5:1 | 6.64:1  |
+| light | `info` on `surface`                 | semantic ink              | 4.5:1 | 7.46:1  |
+| light | `success` on `canvas`               | semantic ink              | 4.5:1 | 5.79:1  |
+| light | `success` on `surface`              | semantic ink              | 4.5:1 | 6.51:1  |
+| light | `warning` on `canvas`               | semantic ink              | 4.5:1 | 6.10:1  |
+| light | `warning` on `surface`              | semantic ink              | 4.5:1 | 6.86:1  |
+| light | `danger` on `canvas`                | semantic ink              | 4.5:1 | 6.28:1  |
+| light | `danger` on `surface`               | semantic ink              | 4.5:1 | 7.06:1  |
+| light | `violet` on `canvas`                | semantic ink              | 4.5:1 | 6.98:1  |
+| light | `violet` on `surface`               | semantic ink              | 4.5:1 | 7.85:1  |
+| light | `info` on `info-soft@surface`       | semantic ink on soft fill | 4.5:1 | 6.48:1  |
+| light | `success` on `success-soft@surface` | semantic ink on soft fill | 4.5:1 | 5.65:1  |
+| light | `warning` on `warning-soft@surface` | semantic ink on soft fill | 4.5:1 | 6.06:1  |
+| light | `danger` on `danger-soft@surface`   | semantic ink on soft fill | 4.5:1 | 5.95:1  |
+| light | `violet` on `violet-soft@surface`   | semantic ink on soft fill | 4.5:1 | 6.54:1  |
+| light | `accent` on `accent-soft@surface`   | accent on soft fill       | 4.5:1 | 6.26:1  |
+| light | `code-ink` on `code-bg`             | code                      | 4.5:1 | 14.95:1 |
+| light | `code-muted` on `code-bg`           | code muted                | 4.5:1 | 7.19:1  |
+| light | `syn-keyword` on `code-bg`          | syntax                    | 4.5:1 | 9.98:1  |
+| light | `syn-string` on `code-bg`           | syntax                    | 4.5:1 | 12.09:1 |
+| light | `syn-number` on `code-bg`           | syntax                    | 4.5:1 | 12.78:1 |
+| light | `syn-fn` on `code-bg`               | syntax                    | 4.5:1 | 11.05:1 |
+| light | `syn-comment` on `code-bg`          | syntax                    | 4.5:1 | 7.19:1  |
+| light | `tooltip-ink` on `tooltip-bg`       | tooltip                   | 4.5:1 | 16.82:1 |
+| light | `stroke-strong` on `canvas`         | control border            | 3:1   | 3.83:1  |
+| light | `stroke-strong` on `surface`        | control border            | 3:1   | 4.31:1  |
+| light | `focus` on `canvas`                 | focus ring                | 3:1   | 5.47:1  |
+| light | `focus` on `surface`                | focus ring                | 3:1   | 6.15:1  |
+| light | `primary` on `surface`              | primary fill              | 3:1   | 5.36:1  |
+| light | `info-fill` on `surface`            | status fill               | 3:1   | 4.10:1  |
+| light | `success-fill` on `surface`         | status fill               | 3:1   | 3.77:1  |
+| light | `warning-fill` on `surface`         | status fill               | 3:1   | 3.19:1  |
+| light | `danger-fill` on `surface`          | status fill               | 3:1   | 4.70:1  |
+| light | `chart-1` on `surface`              | chart series              | 3:1   | 5.36:1  |
+| light | `chart-2` on `surface`              | chart series              | 3:1   | 7.10:1  |
+| light | `chart-3` on `surface`              | chart series              | 3:1   | 5.02:1  |
+| light | `chart-4` on `surface`              | chart series              | 3:1   | 5.48:1  |
+| light | `chart-5` on `surface`              | chart series              | 3:1   | 6.29:1  |
+| light | `chart-6` on `surface`              | chart series              | 3:1   | 6.70:1  |
 
 </details>
 
@@ -301,16 +309,16 @@ mai per la cornice.
 
 ### Fonte di verità e sincronizzazione
 
-| Voce | Posizione |
-| --- | --- |
-| Repository canonico | `COMPTIA-SECURITY-SY0-701` (`src/ds/`, `public/ds-theme-init.js`) |
-| Kit (copia identica in ogni repository) | `src/ds/tokens.css`, `components.css`, `Shell.tsx`, `theme.ts`, `messages.ts`, `icons.ts`, `index.ts`, `MANIFEST.json`, `public/ds-theme-init.js` |
-| Integrità | `npm run ds:check` (`pnpm ds:check` in Hexsmith) confronta ogni file del kit con `src/ds/MANIFEST.json` (SHA-256) e fallisce se c'è deriva |
-| Flusso di aggiornamento | modifica nel repository canonico → `node scripts/ds-sync.mjs manifest` → negli altri repository `npm run ds:sync -- <percorso del checkout canonico>` |
-| Gate di contrasto | `npm run ds:contrast` verifica in entrambi i temi ogni coppia della tabella (WCAG 2.2 AA) |
+| Voce                                    | Posizione                                                                                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repository canonico                     | `COMPTIA-SECURITY-SY0-701` (`src/ds/`, `public/ds-theme-init.js`)                                                                                     |
+| Kit (copia identica in ogni repository) | `src/ds/tokens.css`, `components.css`, `Shell.tsx`, `theme.ts`, `messages.ts`, `icons.ts`, `index.ts`, `MANIFEST.json`, `public/ds-theme-init.js`     |
+| Integrità                               | `npm run ds:check` (`pnpm ds:check` in Hexsmith) confronta ogni file del kit con `src/ds/MANIFEST.json` (SHA-256) e fallisce se c'è deriva            |
+| Flusso di aggiornamento                 | modifica nel repository canonico → `node scripts/ds-sync.mjs manifest` → negli altri repository `npm run ds:sync -- <percorso del checkout canonico>` |
+| Gate di contrasto                       | `npm run ds:contrast` verifica in entrambi i temi ogni coppia della tabella (WCAG 2.2 AA)                                                             |
 
 Il kit non si modifica mai in un repository non canonico. Gli stili propri dell'applicazione stanno nel suo CSS e possono solo
-*usare* i token `--ds-*` e le classi `.ds-*`.
+_usare_ i token `--ds-*` e le classi `.ds-*`.
 
 ### Temi
 
