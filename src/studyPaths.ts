@@ -211,3 +211,25 @@ export function actionLabel(action: StudyAction, t: (key: UIKey, vars?: Record<s
       return t("paths.actAi");
   }
 }
+
+/** One-word summary of a step's action button; the full label stays in the accessible name. */
+export function actionShortLabel(action: StudyAction, t: (key: UIKey, vars?: Record<string, string | number>) => string): string {
+  switch (action.kind) {
+    case "guide":
+      return t(action.objective ? "paths.shortObjective" : "paths.shortGuide");
+    case "concept":
+      return t("paths.shortConcept");
+    case "glossary":
+      return t("paths.shortGlossary");
+    case "quiz":
+      return t("paths.shortQuiz");
+    case "exam":
+      return t("paths.shortExam");
+    case "review":
+      return t("paths.shortReview");
+    case "objective":
+      return t("paths.shortChoose");
+    case "ai":
+      return t("paths.shortAi");
+  }
+}

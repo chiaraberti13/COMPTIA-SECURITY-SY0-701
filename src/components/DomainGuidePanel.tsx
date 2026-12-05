@@ -4,7 +4,7 @@ import { sourcesOf, type Source } from "../contentReview";
 import type { AttackChain, DomainGuide, GuideFlow } from "../domainGuides";
 import type { DomainRoute, RouteStep } from "../domainRoutes";
 import { useLang } from "../i18n";
-import { actionLabel, type StudyAction } from "../studyPaths";
+import { actionLabel, actionShortLabel, type StudyAction } from "../studyPaths";
 import Callout from "./Callout";
 import Disclosure, { DeepenTag } from "./Disclosure";
 import GlossaryHints from "./GlossaryHints";
@@ -148,9 +148,10 @@ function RouteList({
               <button
                 type="button"
                 onClick={() => onAction(step.action!)}
+              aria-label={actionLabel(step.action, t)}
                 className="ds-btn ds-btn--sm self-start sm:self-auto shrink-0"
               >
-                {actionLabel(step.action, t)}
+                {actionShortLabel(step.action, t)}
                 <ChevronRight className="w-3 h-3" aria-hidden="true" />
               </button>
             )}

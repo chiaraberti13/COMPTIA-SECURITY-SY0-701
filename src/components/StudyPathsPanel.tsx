@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronRight, Compass } from "lucide-react";
 import { useLang } from "../i18n";
-import { STUDY_PATHS, actionLabel, type StudyAction, type StudyPathId } from "../studyPaths";
+import { STUDY_PATHS, actionLabel, actionShortLabel, type StudyAction, type StudyPathId } from "../studyPaths";
 
 /**
  * "Where do I start?": guided study paths. Each step can jump to the part
@@ -80,9 +80,10 @@ export default function StudyPathsPanel({
                   <button
                     type="button"
                     onClick={() => onAction(step.action!)}
+                  aria-label={actionLabel(step.action, t)}
                     className="ds-btn ds-btn--sm"
                   >
-                    {actionLabel(step.action, t)}
+                    {actionShortLabel(step.action, t)}
                     <ChevronRight className="w-3 h-3" aria-hidden="true" />
                   </button>
                 )}
