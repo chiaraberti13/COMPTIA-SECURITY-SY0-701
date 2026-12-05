@@ -30,7 +30,7 @@ export default function GlossaryHints({
 
   return (
     <section className="space-y-2" aria-label={t("gloss.hintsTitle")} id={`${idPrefix}_glossary_hints`}>
-      <h4 className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+      <h4 className="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
         <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
         {t("gloss.hintsTitle")}
       </h4>
@@ -52,10 +52,10 @@ export default function GlossaryHints({
       <div id={`${idPrefix}_glossary_definition`} role="region" aria-live="polite" aria-label={t("gloss.hintsTitle")}>
         {open && (
           <div className="bg-slate-950 border border-slate-800 rounded p-3 space-y-1.5">
-            <p className="text-xs font-bold text-slate-200">{open.term}</p>
-            <p className="text-xs text-slate-400 leading-relaxed">{open.definition}</p>
+            <p className="text-sm font-bold text-slate-200">{open.term}</p>
+            <p className="text-sm text-slate-400 leading-relaxed">{open.definition}</p>
             {open.examTip && (
-              <p className="text-[11px] text-cyan-300 leading-relaxed">
+              <p className="text-sm text-cyan-300 leading-relaxed">
                 <span className="font-bold">{t("study.examTipTitle")}:</span> {open.examTip}
               </p>
             )}

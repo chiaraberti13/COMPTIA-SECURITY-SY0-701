@@ -41,7 +41,7 @@ export default function PbqScreen({ session, scenarios }: { session: PbqSession;
   return (
     <div className="space-y-6" id="pbq_active">
       <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-400" id="pbq_progress">
-        <span className="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-[10px] uppercase font-bold truncate">
+        <span className="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-xs uppercase font-bold min-w-0 break-words">
           {t(KIND_LABEL[session.current.kind])}
         </span>
         <span className="shrink-0">
@@ -58,10 +58,10 @@ export default function PbqScreen({ session, scenarios }: { session: PbqSession;
       </div>
 
       <div className="bg-slate-950/80 p-4 border-l-2 border-cyan-500 rounded-r space-y-2" id="pbq_scenario_box">
-        <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded uppercase font-semibold">
+        <span className="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded uppercase font-semibold">
           {t("pbq.scenarioLabel")}
         </span>
-        <p className="text-xs text-slate-400 leading-relaxed italic">
+        <p className="text-sm text-slate-400 leading-relaxed italic">
           <InlineText text={session.current.scenario} />
         </p>
       </div>
@@ -110,7 +110,7 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
           {t("pbq.title")}
         </h2>
       </div>
-      <p className="text-xs text-slate-400 leading-relaxed" id="pbq_intro">
+      <p className="text-sm text-slate-400 leading-relaxed" id="pbq_intro">
         {t("pbq.intro")}
       </p>
 
@@ -132,8 +132,8 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
               id={`pbq_card_${pbq.id}`}
             >
               <div className="min-w-0 space-y-1">
-                <p className="text-xs font-semibold text-slate-200">{pbq.title}</p>
-                <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                <p className="text-sm font-semibold text-slate-200">{pbq.title}</p>
+                <p className="text-sm font-mono uppercase tracking-wider text-slate-400">
                   {t(KIND_LABEL[pbq.kind])} · {t("pbq.objective", { code: pbq.objective })} ·{" "}
                   {t("pbq.items", { n: pbqItemCount(pbq) })}
                 </p>
@@ -163,7 +163,7 @@ export function OrderingTask({ session, pbq }: { session: Pick<PbqSession, "grad
   return (
     <div className="space-y-3">
       {!session.graded && (
-        <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400" id="pbq_order_hint">
+        <p className="text-sm font-mono uppercase tracking-wider text-slate-400" id="pbq_order_hint">
           {t("pbq.orderingHint")}
         </p>
       )}
@@ -182,14 +182,14 @@ export function OrderingTask({ session, pbq }: { session: Pick<PbqSession, "grad
             <li
               key={stepId}
               id={`pbq_step_${stepId}`}
-              className={`flex items-center gap-2 p-2.5 rounded border text-xs transition-all ${style}`}
+              className={`flex items-center gap-2 p-2.5 rounded border text-sm transition-all ${style}`}
             >
-              <span className="font-mono text-[10px] text-slate-400 w-5 shrink-0 text-center select-none">{i + 1}</span>
+              <span className="font-mono text-xs text-slate-400 w-5 shrink-0 text-center select-none">{i + 1}</span>
               <span className="flex-1 min-w-0 leading-relaxed">
                 <InlineText text={step.text} />
                 {session.graded && (
                   <span
-                    className={`ml-2 inline-flex items-center gap-0.5 align-middle text-[10px] font-mono uppercase tracking-wider ${correct ? "text-emerald-300" : "text-rose-300"}`}
+                    className={`ml-2 inline-flex items-center gap-0.5 align-middle text-xs font-mono uppercase tracking-wider ${correct ? "text-emerald-300" : "text-rose-300"}`}
                   >
                     {correct ? <Check className="w-3 h-3" aria-hidden="true" /> : <X className="w-3 h-3" aria-hidden="true" />}
                     {correct ? t("pbq.inPlace") : t("pbq.outOfPlace")}
@@ -226,7 +226,7 @@ export function OrderingTask({ session, pbq }: { session: Pick<PbqSession, "grad
       </ol>
 
       {session.graded && !session.grade?.passed && (
-        <div className="text-[11px] text-slate-400 leading-relaxed" id="pbq_correct_order">
+        <div className="text-sm text-slate-400 leading-relaxed" id="pbq_correct_order">
           <p className="font-semibold text-slate-300 mb-1">{t("pbq.correctOrderTitle")}</p>
           <ol className="list-decimal list-inside space-y-0.5">
             {pbq.steps.map((s) => (
@@ -251,7 +251,7 @@ export function MatchingTask({ session, pbq }: { session: Pick<PbqSession, "grad
   return (
     <div className="space-y-3" id="pbq_match_list">
       {!session.graded && (
-        <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400" id="pbq_match_hint">
+        <p className="text-sm font-mono uppercase tracking-wider text-slate-400" id="pbq_match_hint">
           {t("pbq.matchingHint")}
         </p>
       )}
@@ -282,7 +282,7 @@ export function MatchingTask({ session, pbq }: { session: Pick<PbqSession, "grad
               ))}
             </select>
             {session.graded && (
-              <p className={`flex flex-wrap items-center gap-1 text-[10px] font-mono uppercase tracking-wider ${correct ? "text-emerald-300" : "text-rose-300"}`}>
+              <p className={`flex flex-wrap items-center gap-1 text-sm font-mono uppercase tracking-wider ${correct ? "text-emerald-300" : "text-rose-300"}`}>
                 {correct ? <Check className="w-3 h-3" aria-hidden="true" /> : <X className="w-3 h-3" aria-hidden="true" />}
                 <span>{correct ? t("pbq.correct") : t("pbq.incorrect")}</span>
                 {!correct && (
@@ -323,7 +323,7 @@ function Feedback({ session }: { session: PbqSession }) {
             <><X className="w-4 h-4 text-rose-400" aria-hidden="true" /> <span className="text-rose-400">{t("pbq.scoreLine", { correct: grade.correct, total: grade.total })}</span></>
           )}
         </h3>
-        <p className="text-xs text-slate-400 leading-relaxed" id="pbq_explanation">
+        <p className="text-sm text-slate-400 leading-relaxed" id="pbq_explanation">
           <InlineText text={session.current!.explanation} />
         </p>
       </div>
@@ -358,7 +358,7 @@ function PbqSummary({ session, scenarios }: { session: PbqSession; scenarios: Pb
         <p className="text-2xl font-bold text-cyan-400 tabular-nums">
           {t("pbq.summaryScore", { correct: correctItems, total: totalItems })}
         </p>
-        <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+        <p className="text-sm font-mono uppercase tracking-wider text-slate-400">
           {t("pbq.summaryScenarios", { perfect, total: session.results.length })}
         </p>
       </div>
@@ -367,10 +367,10 @@ function PbqSummary({ session, scenarios }: { session: PbqSession; scenarios: Pb
         {session.results.map((r) => (
           <li
             key={r.id}
-            className="flex items-center justify-between gap-3 p-2.5 rounded border border-slate-800 bg-slate-950/40 text-xs"
+            className="flex items-center justify-between gap-3 p-2.5 rounded border border-slate-800 bg-slate-950/40 text-sm"
           >
-            <span className="min-w-0 truncate text-slate-300">{titleById.get(r.id) ?? `#${r.id}`}</span>
-            <span className={`shrink-0 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider ${r.grade.passed ? "text-emerald-300" : "text-amber-300"}`}>
+            <span className="min-w-0 min-w-0 break-words text-slate-300">{titleById.get(r.id) ?? `#${r.id}`}</span>
+            <span className={`shrink-0 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider ${r.grade.passed ? "text-emerald-300" : "text-amber-300"}`}>
               {r.grade.passed ? <Check className="w-3 h-3" aria-hidden="true" /> : <X className="w-3 h-3" aria-hidden="true" />}
               {t("pbq.scoreLine", { correct: r.grade.correct, total: r.grade.total })}
             </span>

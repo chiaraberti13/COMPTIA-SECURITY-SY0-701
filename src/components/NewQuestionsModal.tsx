@@ -22,7 +22,7 @@ export default function NewQuestionsModal({ questions, onClose, onStart }: {
         <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950" id="new_questions_modal_header">
           <div>
             <h2 className="text-sm font-bold text-slate-100" id="new_questions_modal_title">{t("modal.title")}</h2>
-            <p className="text-[10px] text-slate-400">{t("modal.subtitle")}</p>
+            <p className="text-sm text-slate-400">{t("modal.subtitle")}</p>
           </div>
           <button
             type="button"
@@ -39,14 +39,14 @@ export default function NewQuestionsModal({ questions, onClose, onStart }: {
           {questions.map((q, idx) => (
             <div key={q.id} className="p-4 bg-slate-950/40 border border-slate-800/80 rounded-lg space-y-3" id={`modal_q_${q.id}`}>
               <div className="flex items-center justify-between gap-2 border-b border-slate-800/60 pb-1.5">
-                <span className="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded uppercase">{t("modal.questionN", { i: idx + 1, id: q.id })}</span>
-                <span className="text-[10px] font-mono text-slate-400">{t("modal.topic", { topic: q.topic })}</span>
+                <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded uppercase">{t("modal.questionN", { i: idx + 1, id: q.id })}</span>
+                <span className="text-xs font-mono text-slate-400">{t("modal.topic", { topic: q.topic })}</span>
               </div>
               <div className="space-y-2">
                 {q.scenario?.trim() && (
-                  <p className="text-xs text-slate-400 italic bg-slate-950/30 p-2.5 rounded border-l border-cyan-500/30 leading-relaxed"><strong>{t("modal.scenario")}</strong> <InlineText text={q.scenario} /></p>
+                  <p className="text-sm text-slate-400 italic bg-slate-950/30 p-2.5 rounded border-l border-cyan-500/30 leading-relaxed"><strong>{t("modal.scenario")}</strong> <InlineText text={q.scenario} /></p>
                 )}
-                <p className="text-xs font-semibold text-slate-200">{q.question}</p>
+                <p className="text-sm font-semibold text-slate-200">{q.question}</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {q.options.map((opt, optIdx) => (
@@ -59,7 +59,7 @@ export default function NewQuestionsModal({ questions, onClose, onStart }: {
                   </div>
                 ))}
               </div>
-              <div className="text-[11px] bg-slate-950/80 p-3 rounded border border-slate-800/60 text-slate-300 leading-relaxed space-y-1">
+              <div className="text-sm bg-slate-950/80 p-3 rounded border border-slate-800/60 text-slate-300 leading-relaxed space-y-1">
                 <strong className="text-cyan-400 block text-xs">{t("modal.detailedExplanation")}</strong>
                 <MarkdownText text={q.explanation} />
               </div>

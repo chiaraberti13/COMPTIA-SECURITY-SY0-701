@@ -95,7 +95,7 @@ export default function DataControls() {
         <HardDrive className="w-4 h-4" aria-hidden="true" />
         {t("data.title")}
       </h3>
-      <p className="text-[11px] text-slate-400 leading-relaxed">{t("data.intro")}</p>
+      <p className="text-sm text-slate-400 leading-relaxed">{t("data.intro")}</p>
 
       <div className="flex flex-wrap gap-2">
         <button
@@ -142,7 +142,7 @@ export default function DataControls() {
 
       {pending && (
         <div className="border border-slate-700 rounded p-3 space-y-2 bg-slate-900/60" id="data_confirm_box">
-          <p className="text-[11px] text-slate-300 leading-relaxed">
+          <p className="text-sm text-slate-300 leading-relaxed">
             {pending.kind === "import"
               ? t("data.importSummary", {
                   date: summaryDate(pending.exportedAt),
@@ -177,7 +177,7 @@ export default function DataControls() {
         </div>
       )}
 
-      <p role="status" aria-live="polite" id="data_status" className={`text-[11px] ${message?.error ? "text-rose-300" : "text-slate-400"}`}>
+      <p role="status" aria-live="polite" id="data_status" className={`text-sm ${message?.error ? "text-rose-300" : "text-slate-400"}`}>
         {message?.text ?? ""}
       </p>
     </section>

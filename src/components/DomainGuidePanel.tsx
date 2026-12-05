@@ -22,13 +22,13 @@ export function GuideFlowDiagram({ flow, id }: { flow: GuideFlow; id: string }) 
         {flow.steps.map((step, index) => (
           <li key={step.title} className="relative min-w-0 rounded-lg border border-cyan-900 bg-slate-950/70 p-3">
             <span aria-hidden="true" className="text-xs font-mono text-cyan-400">{index + 1}</span>
-            <p className="text-xs font-semibold text-slate-200 break-words">{step.title}</p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-300 break-words">{step.detail}</p>
+            <p className="text-sm font-semibold text-slate-200 break-words">{step.title}</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300 break-words">{step.detail}</p>
             {index < flow.steps.length - 1 && <ArrowRight aria-hidden="true" className="absolute -bottom-5 left-1/2 -translate-x-1/2 rotate-90 lg:rotate-0 lg:bottom-auto lg:top-1/2 lg:left-auto lg:-right-5 lg:translate-x-0 w-5 h-5 text-cyan-400" />}
           </li>
         ))}
       </ol>
-      <figcaption className="text-xs leading-relaxed text-slate-300">{flow.textEquivalent}</figcaption>
+      <figcaption className="text-sm leading-relaxed text-slate-300">{flow.textEquivalent}</figcaption>
     </figure>
   );
 }
@@ -56,8 +56,8 @@ function AttackChainList({ chain }: { chain: AttackChain }) {
   ] as const;
   return (
     <div className="mt-3 space-y-1.5">
-      <div className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider">{t("study.attackChain")}</div>
-      <dl className="grid sm:grid-cols-[10rem_1fr] gap-x-3 gap-y-1.5 text-xs leading-relaxed">
+      <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">{t("study.attackChain")}</div>
+      <dl className="grid sm:grid-cols-[10rem_1fr] gap-x-3 gap-y-1.5 text-sm leading-relaxed">
         {steps.map(([label, text]) => (
           <div key={label} className="contents">
             <dt className="font-bold text-slate-300">{t(label)}</dt>
@@ -89,7 +89,7 @@ function SourcesSection({ guide }: { guide: DomainGuide }) {
   const list = (items: Source[]) => (
     <ul className="space-y-1">
       {items.map((source) => (
-        <li key={source.url} className="text-xs text-slate-300 leading-relaxed">
+        <li key={source.url} className="text-sm text-slate-300 leading-relaxed">
           <ExternalAnchor href={source.url}>{source.title}</ExternalAnchor>
           <span className="text-slate-400"> — {source.publisher}</span>
         </li>
@@ -110,16 +110,16 @@ function SourcesSection({ guide }: { guide: DomainGuide }) {
         </>
       }
     >
-        <p className="text-xs text-slate-400 leading-relaxed">{t("study.sourcesNote")}</p>
+        <p className="text-sm text-slate-400 leading-relaxed">{t("study.sourcesNote")}</p>
         <div className="space-y-2">
-          <h4 className="text-[11px] font-bold text-cyan-300">{t("study.primarySources")}</h4>
+          <h4 className="text-xs font-bold text-cyan-300">{t("study.primarySources")}</h4>
           {list(sources.filter((s) => s.kind !== "reference"))}
         </div>
         <div className="space-y-2">
-          <h4 className="text-[11px] font-bold text-cyan-300">{t("study.secondarySources")}</h4>
+          <h4 className="text-xs font-bold text-cyan-300">{t("study.secondarySources")}</h4>
           {list(sources.filter((s) => s.kind === "reference"))}
         </div>
-        <p className="text-xs"><ExternalAnchor href={ISSUES_URL}>{t("study.reportError")}</ExternalAnchor></p>
+        <p className="text-sm"><ExternalAnchor href={ISSUES_URL}>{t("study.reportError")}</ExternalAnchor></p>
     </Disclosure>
   );
 }
@@ -143,7 +143,7 @@ function RouteList({
       <ul className="space-y-2">
         {steps.map((step) => (
           <li key={step.text} className="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-950/40 border border-slate-800 rounded-md p-3">
-            <p className="flex-1 text-xs text-slate-300 leading-relaxed">{step.text}</p>
+            <p className="flex-1 text-sm text-slate-300 leading-relaxed">{step.text}</p>
             {step.action && (
               <button
                 type="button"
@@ -244,19 +244,19 @@ export default function DomainGuidePanel({
     { target: `guide_next_${d}_title`, label: t("study.routeNext") },
   ];
   return (
-    <details className="group bg-slate-900 border border-cyan-900/50 rounded-lg shadow-md overflow-hidden" id={`domain_guide_${guide.domainId}`}>
+    <details className="group bg-slate-900 border border-cyan-900/50 rounded-lg overflow-hidden" id={`domain_guide_${guide.domainId}`}>
       <summary id={`domain_guide_${guide.domainId}_summary`} className="cursor-pointer list-none p-5 flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500">
         <div className="flex items-center gap-3 min-w-0">
           <div className="p-2 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shrink-0">
             <GraduationCap className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest">{t("study.domainGuide")}</div>
-            <h2 className="text-base font-bold text-slate-100 truncate">{guide.title}</h2>
+            <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest">{t("study.domainGuide")}</div>
+            <h2 className="text-lg font-bold text-slate-100 min-w-0 break-words">{guide.title}</h2>
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden sm:inline-flex text-[10px] font-mono font-bold text-cyan-300 bg-cyan-950/40 border border-cyan-900 px-2.5 py-1 rounded-full">
+          <span className="hidden sm:inline-flex text-xs font-mono font-bold text-cyan-300 bg-cyan-950/40 border border-cyan-900 px-2.5 py-1 rounded-full">
             {t("study.officialWeight", { weight: guide.weight })}
           </span>
           <ChevronRight className="w-4 h-4 text-slate-400 transition-transform group-open:rotate-90" />
@@ -285,11 +285,11 @@ export default function DomainGuidePanel({
               >
                 <span className="font-mono font-bold text-cyan-400 text-xs shrink-0">{objective.code}</span>
                 <div className="min-w-0 space-y-2">
-                  <p className="text-xs text-slate-300 leading-relaxed">{objective.outcome}</p>
+                  <p className="text-sm text-slate-300 leading-relaxed">{objective.outcome}</p>
                   {objective.keyTopics && objective.keyTopics.length > 0 && (
                     <ul className="flex flex-wrap gap-1.5" aria-label={t("study.keyTopics", { code: objective.code })}>
                       {objective.keyTopics.map((topic) => (
-                        <li key={topic} className="text-[11px] text-slate-400 bg-slate-900 border border-slate-800 rounded px-2 py-0.5 leading-snug">{topic}</li>
+                        <li key={topic} className="text-sm text-slate-400 bg-slate-900 border border-slate-800 rounded px-2 py-0.5 leading-snug">{topic}</li>
                       ))}
                     </ul>
                   )}
@@ -311,7 +311,7 @@ export default function DomainGuidePanel({
             {guide.studyPath.map((step) => (
               <div key={step.title} className="bg-slate-950/40 border border-slate-800 rounded-md p-3.5">
                 <h4 className="text-xs font-bold text-cyan-300 mb-1.5">{step.title}</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">{step.rationale}</p>
+                <p className="text-sm text-slate-400 leading-relaxed">{step.rationale}</p>
               </div>
             ))}
           </div>
@@ -321,7 +321,7 @@ export default function DomainGuidePanel({
           <h3 {...headingProps("patterns")} className="focus:outline-none text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">{t("study.decisionPatterns")}</h3>
           <ul className="space-y-2">
             {guide.decisionPatterns.map((pattern) => (
-              <li key={pattern} className="flex gap-2 text-xs text-slate-300 leading-relaxed">
+              <li key={pattern} className="flex gap-2 text-sm text-slate-300 leading-relaxed">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-400 mt-0.5 shrink-0" />
                 <span>{pattern}</span>
               </li>
@@ -332,7 +332,7 @@ export default function DomainGuidePanel({
         <Disclosure variant="deepen" id={`guide_h_connections_${d}`} summary={<DeepenSummary title={t("study.connections")} />}>
           <ul className="space-y-2">
             {guide.connections.map((connection) => (
-              <li key={connection} className="flex gap-2 text-xs text-slate-300 leading-relaxed">
+              <li key={connection} className="flex gap-2 text-sm text-slate-300 leading-relaxed">
                 <ArrowRight className="w-3.5 h-3.5 text-cyan-400 mt-0.5 shrink-0" />
                 <span>{connection}</span>
               </li>
@@ -380,10 +380,10 @@ export default function DomainGuidePanel({
               {guide.commonTraps.map((trap) => (
                 <li key={trap.misconception}>
                   <Callout kind="mistake" title={t("study.commonMistake")}>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-sm text-slate-300 leading-relaxed">
                       <span className="font-bold text-rose-300">{t("study.trapWrong")}:</span> {trap.misconception}
                     </p>
-                    <p className="flex gap-2 mt-2 text-xs text-slate-400 leading-relaxed">
+                    <p className="flex gap-2 mt-2 text-sm text-slate-400 leading-relaxed">
                       <CheckSquare className="w-3.5 h-3.5 text-cyan-400 mt-0.5 shrink-0" aria-hidden="true" />
                       <span><span className="font-bold text-cyan-300">{t("study.trapRight")}:</span> {trap.correction}</span>
                     </p>
@@ -396,7 +396,7 @@ export default function DomainGuidePanel({
 
         {has(guide.examVsPractice) && (
           <Disclosure variant="deepen" id={`guide_h_practice_gap_${d}`} summary={<DeepenSummary title={t("study.examVsPractice")} />}>
-            <p className="text-xs text-slate-400 leading-relaxed">{t("study.examVsPracticeIntro")}</p>
+            <p className="text-sm text-slate-400 leading-relaxed">{t("study.examVsPracticeIntro")}</p>
             <ul className="space-y-4" id={`guide_exam_vs_practice_${d}`}>
               {guide.examVsPractice!.map((item) => (
                 <li key={item.topic} className="space-y-2">
@@ -417,12 +417,12 @@ export default function DomainGuidePanel({
             <h3 {...headingProps("scenario")} className="focus:outline-none text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">{t("study.appliedScenario")} · {guide.appliedScenario.title}</h3>
           </div>
           <div className="space-y-1">
-            <div className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider">{t("study.scenarioChallenge")}</div>
-            <p className="text-xs text-slate-300 leading-relaxed">{guide.appliedScenario.prompt}</p>
+            <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">{t("study.scenarioChallenge")}</div>
+            <p className="text-sm text-slate-300 leading-relaxed">{guide.appliedScenario.prompt}</p>
           </div>
           <div className="space-y-1 border-t border-slate-800 pt-3">
-            <div className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider">{t("study.scenarioReasoning")}</div>
-            <p className="text-xs text-slate-400 leading-relaxed">{guide.appliedScenario.reasoning}</p>
+            <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">{t("study.scenarioReasoning")}</div>
+            <p className="text-sm text-slate-400 leading-relaxed">{guide.appliedScenario.reasoning}</p>
             {guide.appliedScenario.attackChain && <AttackChainList chain={guide.appliedScenario.attackChain} />}
           </div>
         </section>
@@ -434,13 +434,13 @@ export default function DomainGuidePanel({
               {guide.practiceScenarios.map((scenario) => (
                 <div key={scenario.title} className="bg-slate-950/70 border border-slate-800 rounded-lg p-4 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono font-bold text-[10px] text-cyan-300 bg-cyan-950/40 border border-cyan-900 px-2 py-0.5 rounded-full">{t("study.objectiveTag", { code: scenario.objective })}</span>
+                    <span className="font-mono font-bold text-xs text-cyan-300 bg-cyan-950/40 border border-cyan-900 px-2 py-0.5 rounded-full">{t("study.objectiveTag", { code: scenario.objective })}</span>
                     <h4 className="text-xs font-bold text-slate-200">{scenario.title}</h4>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">{scenario.prompt}</p>
+                  <p className="text-sm text-slate-300 leading-relaxed">{scenario.prompt}</p>
                   {/* The reasoning stays folded so the learner commits to an answer first. */}
                   <Disclosure variant="answer" summary={t("study.showReasoning")}>
-                    <p className="text-xs text-slate-400 leading-relaxed">{scenario.reasoning}</p>
+                    <p className="text-sm text-slate-400 leading-relaxed">{scenario.reasoning}</p>
                     {scenario.attackChain && <AttackChainList chain={scenario.attackChain} />}
                   </Disclosure>
                 </div>

@@ -132,7 +132,7 @@ export default function RemediationScreen({
       </div>
       {/* Identify dynamically generated questions next to each one. */}
       <p
-        className="flex gap-2 text-[11px] text-slate-400 leading-snug"
+        className="flex gap-2 text-sm text-slate-400 leading-snug"
         id="remediation_ai_notice"
       >
         <Sparkles
@@ -150,10 +150,10 @@ export default function RemediationScreen({
           className="bg-slate-950/80 p-4 border-l-2 border-rose-500 rounded-r space-y-2"
           id="remediation_scenario_box"
         >
-          <span className="text-[10px] font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded uppercase font-semibold">
+          <span className="text-xs font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded uppercase font-semibold">
             {t("rem.analysisScenario")}
           </span>
-          <p className="text-xs text-slate-400 leading-relaxed italic">
+          <p className="text-sm text-slate-400 leading-relaxed italic">
             <InlineText
               text={remediationQuestions[remediationIndex].scenario}
             />
@@ -172,7 +172,7 @@ export default function RemediationScreen({
       {isMultiResponse(remediationQuestions[remediationIndex]) && (
         <p
           id="remediation_multi_hint"
-          className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded px-2.5 py-1.5"
+          className="text-sm font-mono font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded px-2.5 py-1.5"
         >
           {t("quiz.selectN", {
             n: requiredSelections(remediationQuestions[remediationIndex]),
@@ -232,7 +232,7 @@ export default function RemediationScreen({
               onClick={() => handleRemediationSelect(oIdx)}
               className={`w-full text-left p-3.5 rounded border text-xs transition-all duration-200 ${optionStyle}`}
             >
-              <span className="font-mono text-[10px] text-slate-400 mr-2 select-none">
+              <span className="font-mono text-xs text-slate-400 mr-2 select-none">
                 {oIdx + 1}
               </span>
               <InlineText text={opt} />
@@ -288,7 +288,7 @@ export default function RemediationScreen({
                 </>
               )}
             </h3>
-            <div className="text-xs text-slate-400 leading-relaxed">
+            <div className="text-sm text-slate-400 leading-relaxed">
               <MarkdownText
                 text={remediationQuestions[remediationIndex].explanation}
               />

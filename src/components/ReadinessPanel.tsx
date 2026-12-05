@@ -44,10 +44,10 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
           <Gauge className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
           <span className="min-w-0">
             <span className="block text-sm font-bold text-slate-100">{t("ready.title")}</span>
-            <span className="block text-[11px] text-slate-400">{t("ready.subtitle")}</span>
+            <span className="block text-xs text-slate-400">{t("ready.subtitle")}</span>
           </span>
         </span>
-        <span className="flex items-center gap-2 text-[11px] font-mono">
+        <span className="flex items-center gap-2 text-xs font-mono">
           <span className="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-200" id="readiness_accuracy">
             {t("ready.accuracy")}: <strong>{pct(weightedAccuracy)}</strong>
           </span>
@@ -59,25 +59,25 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
       </summary>
 
       <div className="border-t border-slate-800 p-4 space-y-5">
-        <p className="text-[11px] text-slate-400 leading-relaxed">{t("ready.explain", { pass: Math.round(PASS_RATIO * 100) })}</p>
+        <p className="text-sm text-slate-400 leading-relaxed">{t("ready.explain", { pass: Math.round(PASS_RATIO * 100) })}</p>
 
         {practisedQuestions === 0 && (
-          <p className="text-xs text-slate-300 bg-slate-900 border border-slate-800 rounded p-3" id="readiness_empty">{t("ready.empty")}</p>
+          <p className="text-sm text-slate-300 bg-slate-900 border border-slate-800 rounded p-3" id="readiness_empty">{t("ready.empty")}</p>
         )}
 
         {/* Phones: one card per domain, the same figures as the table below. */}
         <ul className="sm:hidden space-y-2" id="readiness_domain_cards" aria-label={t("ready.domainsCaption")}>
           {domains.map(d => (
             <li key={d.domain} className="bg-slate-900 border border-slate-800 rounded-md p-3 space-y-2">
-              <p className="text-xs font-semibold text-slate-200">{t(`domainMeta.${d.domain}.name` as UIKey)}</p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-sm font-semibold text-slate-200">{t(`domainMeta.${d.domain}.name` as UIKey)}</p>
+              <p className="text-sm text-slate-400">
                 {t("ready.colWeight")}: <span className="font-mono">{d.weight}%</span> · {t("ready.colDue")}: <span className="font-mono">{d.due}</span>
               </p>
-              <div className="space-y-1 text-[11px] text-slate-300">
+              <div className="space-y-1 text-xs text-slate-300">
                 <p>{t("ready.colSeen")}: {seenOf(d)}</p>
                 <Bar value={d.coverage} tone="cyan" />
               </div>
-              <div className="space-y-1 text-[11px] text-slate-300">
+              <div className="space-y-1 text-xs text-slate-300">
                 <p>{t("ready.colAccuracy")}: <span className="font-mono">{pct(d.accuracy)}</span></p>
                 <Bar value={d.accuracy ?? 0} tone={toneOf(d.accuracy)} />
               </div>
@@ -116,9 +116,9 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
             <Target className="w-3.5 h-3.5 text-rose-400" aria-hidden="true" />
             {t("ready.weakTitle")}
           </h3>
-          <p className="text-[11px] text-slate-400">{t("ready.weakHint", { n: MIN_ATTEMPTS_FOR_SIGNAL })}</p>
+          <p className="text-sm text-slate-400">{t("ready.weakHint", { n: MIN_ATTEMPTS_FOR_SIGNAL })}</p>
           {weakestObjectives.length === 0 ? (
-            <p className="text-xs text-slate-400" id="readiness_weak_none">{t("ready.weakNone")}</p>
+            <p className="text-sm text-slate-400" id="readiness_weak_none">{t("ready.weakNone")}</p>
           ) : (
             <ul className="space-y-2" id="readiness_weak_list">
               {weakestObjectives.map(o => (
@@ -138,7 +138,7 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
               ))}
             </ul>
           )}
-          <p className="text-[11px] text-slate-400" id="readiness_untouched">
+          <p className="text-sm text-slate-400" id="readiness_untouched">
             {t("ready.untouched", { n: untouchedObjectives.length, total: objectives.length })}
           </p>
         </section>

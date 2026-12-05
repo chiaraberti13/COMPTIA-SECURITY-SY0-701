@@ -181,7 +181,7 @@ export default function StudyContent({
 
               {/* Topic Header Card */}
               <div
-                className="bg-slate-900 border border-slate-800 p-6 rounded-lg relative overflow-hidden shadow-md"
+                className="bg-slate-900 border border-slate-800 p-6 rounded-lg relative overflow-hidden"
                 id="topic_hero_card"
               >
                 <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl" />
@@ -270,7 +270,7 @@ export default function StudyContent({
                         id={`concept_hdr_${sub.checklistKey}`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-950/40 px-2 py-1 border border-cyan-900 rounded select-none">
+                          <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-950/40 px-2 py-1 border border-cyan-900 rounded select-none">
                             {t("study.conceptOf", {
                               i: idx + 1,
                               n: totalInGroup,
@@ -302,7 +302,7 @@ export default function StudyContent({
                           className="flex items-center gap-2"
                           id={`concept_check_wrapper_${sub.checklistKey}`}
                         >
-                          <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider hidden sm:inline">
+                          <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider hidden sm:inline">
                             {t("study.completed")}
                           </span>
                           <button
@@ -313,11 +313,15 @@ export default function StudyContent({
                               name: sub.name,
                             })}
                             onClick={() => handleToggleCheck(sub.checklistKey)}
-                            className={`w-5 h-5 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? "bg-cyan-500 border-cyan-500 text-(color:--on-accent)" : "border-slate-700 hover:border-slate-500 bg-slate-950"}`}
+                            className="group/check w-11 h-11 flex items-center justify-center shrink-0 rounded focus-visible:outline-2 focus-visible:outline-cyan-500"
                           >
-                            {isChecked && (
-                              <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            )}
+                            <span
+                              className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${isChecked ? "bg-cyan-500 border-cyan-500 text-(color:--on-accent)" : "border-slate-700 group-hover/check:border-slate-500 bg-slate-950"}`}
+                            >
+                              {isChecked && (
+                                <Check className="w-3.5 h-3.5 stroke-[3]" />
+                              )}
+                            </span>
                           </button>
                         </div>
                       </div>
@@ -332,7 +336,7 @@ export default function StudyContent({
                         </p>
                         {sub.canonical && (
                           <p
-                            className="text-[11px] text-slate-400 mt-1.5"
+                            className="text-sm text-slate-400 mt-1.5"
                             id={`concept_canonical_${sub.checklistKey}`}
                           >
                             {t("study.canonicalDefinition", {
@@ -371,7 +375,7 @@ export default function StudyContent({
                             {sub.keyFormulas.map((f, fIdx) => (
                               <li
                                 key={fIdx}
-                                className="text-xs font-mono text-slate-300 flex items-start gap-2 bg-slate-950 p-2 rounded border border-slate-800"
+                                className="text-sm font-mono text-slate-300 flex items-start gap-2 bg-slate-950 p-2 rounded border border-slate-800"
                               >
                                 <span className="text-cyan-400 font-bold select-none">
                                   {fIdx + 1}.
@@ -409,7 +413,7 @@ export default function StudyContent({
                                       <th
                                         key={hIdx}
                                         scope="col"
-                                        className="px-3 py-2.5 text-slate-400 uppercase font-mono text-[11px]"
+                                        className="px-3 py-2.5 text-slate-400 uppercase font-mono text-xs"
                                       >
                                         {h}
                                       </th>

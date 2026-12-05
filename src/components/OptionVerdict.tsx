@@ -10,7 +10,7 @@ export default function OptionVerdict({ isCorrect, isSelected }: { isCorrect: bo
   const { t } = useLang();
   if (!isCorrect && !isSelected) return null;
   return (
-    <span className="ml-2 inline-flex flex-wrap items-center gap-1.5 align-middle text-[10px] font-mono uppercase tracking-wider">
+    <span className="ml-2 inline-flex flex-wrap items-center gap-1.5 align-middle text-xs font-mono uppercase tracking-wider">
       {isCorrect && (
         <span className="inline-flex items-center gap-0.5 text-emerald-300">
           <Check className="w-3 h-3" aria-hidden="true" />

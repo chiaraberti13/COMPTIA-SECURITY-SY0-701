@@ -38,18 +38,18 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
       {completed && (
         <section id="exam_results" className="space-y-4" aria-label={t("exam.results")}>
           <p id="exam_score" className="text-xl font-bold text-cyan-300">{report.score} / {report.total} · {t(hasPassedRun(report.score, report.total) ? "quiz.passed" : "quiz.failed")}</p>
-          <p className="text-xs text-slate-400">{t("exam.scoring")}</p>
+          <p className="text-sm text-slate-400">{t("exam.scoring")}</p>
           {session.timeUp && <p role="status" className="text-amber-300 text-sm">{t("quiz.timeUpTitle")}</p>}
-          <p className="text-xs text-slate-300">{t("exam.unanswered", { n: report.unanswered })}</p>
+          <p className="text-sm text-slate-300">{t("exam.unanswered", { n: report.unanswered })}</p>
           <h3 className="font-bold text-sm text-slate-200">{t("exam.byDomain")}</h3>
           <ul className="space-y-1 text-xs text-slate-300" id="exam_domains">
             {report.domains.map(d => <li key={d.code}>{t("sidebar.domShort", { n: d.code })}: {d.correct}/{d.total} ({d.accuracy}%)</li>)}
           </ul>
           <h3 className="font-bold text-sm text-slate-200">{t("quiz.runByObjectiveTitle")}</h3>
-          <p className="text-xs text-slate-400">{t("exam.objectiveHint")}</p>
+          <p className="text-sm text-slate-400">{t("exam.objectiveHint")}</p>
           <ul className="space-y-2" id="exam_objectives">
             {report.objectives.map((o) => (
-              <li key={o.code} className="text-xs text-slate-300 space-y-1">
+              <li key={o.code} className="text-sm text-slate-300 space-y-1">
                 <p>
                   {o.code} · {t(`objective.${o.code}` as UIKey)}: {o.correct}/
                   {o.total} ({o.accuracy}%)
@@ -79,9 +79,9 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
       )}
       {!completed && (
         <>
-          <p className="text-xs text-slate-400">{t("exam.inProgress")}</p>
+          <p className="text-sm text-slate-400">{t("exam.inProgress")}</p>
           {session.secondsLeft !== null && <p id="exam_timer" role="timer" className="text-sm font-mono text-amber-300">{t("exam.remaining", { min: Math.floor(session.secondsLeft / 60), sec: String(session.secondsLeft % 60).padStart(2, "0") })}</p>}
-          <p id="exam_unanswered" className="text-xs text-slate-300">{t("exam.unanswered", { n: report.unanswered })}</p>
+          <p id="exam_unanswered" className="text-sm text-slate-300">{t("exam.unanswered", { n: report.unanswered })}</p>
         </>
       )}
       <nav aria-label={t("exam.navigation")} className="flex flex-wrap gap-1.5" id="exam_navigation">
@@ -127,13 +127,13 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
         ))}
       </nav>
       <section id="exam_current" className="space-y-4 border-t border-slate-700 pt-4" aria-label={t("exam.jump", { i: session.index + 1 })}>
-        <p className="text-xs font-mono text-cyan-300">{session.index + 1}/{session.items.length} · {t("sidebar.domShort", { n: current.domain })} · {current.kind === "pbq" ? "PBQ" : "MCQ"}</p>
-        <p className="text-xs text-slate-400 leading-relaxed"><InlineText text={current.kind === "pbq" ? current.pbq.scenario : current.question.scenario} /></p>
+        <p className="text-sm font-mono text-cyan-300">{session.index + 1}/{session.items.length} · {t("sidebar.domShort", { n: current.domain })} · {current.kind === "pbq" ? "PBQ" : "MCQ"}</p>
+        <p className="text-sm text-slate-400 leading-relaxed"><InlineText text={current.kind === "pbq" ? current.pbq.scenario : current.question.scenario} /></p>
         {current.kind === "pbq" ? <PbqEvidence pbq={current.pbq} /> : null}
         <h3 ref={heading} tabIndex={-1} className="text-sm text-slate-100 font-bold">{current.kind === "pbq" ? current.pbq.prompt : current.question.question}</h3>
         {current.kind === "question" ? (
           <>
-            <p className="text-xs text-slate-400">{t("exam.choose", { n: requiredSelections(current.question) })}</p>
+            <p className="text-sm text-slate-400">{t("exam.choose", { n: requiredSelections(current.question) })}</p>
             <div className="space-y-2">
               {current.question.options.map((option, i) => (
                 <button
@@ -151,7 +151,7 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
                 </button>
               ))}
             </div>
-            {completed && <p className="text-xs text-emerald-300">{t("quiz.reviewCorrectAnswer")}: <InlineText text={correctIndexes(current.question).map(i => current.question.options[i]).join(" · ")} /></p>}
+            {completed && <p className="text-sm text-emerald-300">{t("quiz.reviewCorrectAnswer")}: <InlineText text={correctIndexes(current.question).map(i => current.question.options[i]).join(" · ")} /></p>}
           </>
         ) : current.pbq.mechanic === "ordering"
           ? <OrderingTask session={taskSession} pbq={current.pbq} />

@@ -15,7 +15,7 @@ export default function ConceptSources({ domainId, checklistKey }: { domainId: n
   if (!citations?.length) return null;
   return (
     <section className="space-y-1.5" aria-label={t("study.sources")} id={`concept_sources_${checklistKey}`}>
-      <h4 className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+      <h4 className="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
         <ScrollText className="w-3.5 h-3.5" aria-hidden="true" />
         {t("study.sources")}
       </h4>

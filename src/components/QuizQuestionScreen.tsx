@@ -36,7 +36,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
       {/* Progress Header */}
       <div className="space-y-2" id="quiz_progress_container">
         <div className="flex justify-between items-center gap-2 text-xs font-mono text-slate-400" id="quiz_progress_text">
-          <span className="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-[10px] uppercase font-bold truncate">{activeQuestions[currentQuestionIndex].topic}</span>
+          <span className="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-xs uppercase font-bold min-w-0 break-words">{activeQuestions[currentQuestionIndex].topic}</span>
           <span className="flex items-center gap-2 shrink-0">
             {secondsLeft !== null && (
               <>
@@ -44,7 +44,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
                   id="quiz_timer"
                   role="timer"
                   aria-live="off"
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold tabular-nums border ${secondsLeft <= 60 ? "border-rose-500/40 bg-rose-500/10 text-rose-300" : "border-slate-700 bg-slate-900 text-slate-300"}`}
+                  className={`px-2 py-0.5 rounded text-xs font-bold tabular-nums border ${secondsLeft <= 60 ? "border-rose-500/40 bg-rose-500/10 text-rose-300" : "border-slate-700 bg-slate-900 text-slate-300"}`}
                   title={t("quiz.timerLabel")}
                 >
                   {formatClock(secondsLeft)}
@@ -71,8 +71,8 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
       {/* Scenario box */}
       {activeQuestions[currentQuestionIndex].scenario?.trim() && (
         <div className="bg-slate-950/80 p-4 border-l-2 border-cyan-500 rounded-r space-y-2" id="quiz_scenario_box">
-          <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded uppercase font-semibold">{t("quiz.businessScenario")}</span>
-          <p className="text-xs text-slate-400 leading-relaxed italic"><InlineText text={activeQuestions[currentQuestionIndex].scenario} /></p>
+          <span className="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded uppercase font-semibold">{t("quiz.businessScenario")}</span>
+          <p className="text-sm text-slate-400 leading-relaxed italic"><InlineText text={activeQuestions[currentQuestionIndex].scenario} /></p>
         </div>
       )}
 
@@ -86,7 +86,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
       {isMultiResponse(activeQuestions[currentQuestionIndex]) && (
         <p
           id="quiz_multi_hint"
-          className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded px-2.5 py-1.5"
+          className="text-sm font-mono font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded px-2.5 py-1.5"
         >
           {t("quiz.selectN", { n: requiredSelections(activeQuestions[currentQuestionIndex]) })}
         </p>
@@ -126,7 +126,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
               onClick={() => handleSelectOption(oIdx)}
               className={`w-full text-left p-3.5 rounded border text-xs transition-all duration-200 ${optionStyle}`}
             >
-              <span className="font-mono text-[10px] text-slate-400 mr-2 select-none">{oIdx + 1}</span>
+              <span className="font-mono text-xs text-slate-400 mr-2 select-none">{oIdx + 1}</span>
               <InlineText text={opt} />
               {showFeedback && <OptionVerdict isCorrect={isCorrect} isSelected={isSelected} />}
             </button>
@@ -155,7 +155,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
                 <><X className="w-4 h-4 text-rose-400" aria-hidden="true" /> <span className="text-rose-400">{t("quiz.distractor")}</span></>
               )}
             </h3>
-            <div className="text-xs text-slate-400 leading-relaxed">
+            <div className="text-sm text-slate-400 leading-relaxed">
               <MarkdownText text={activeQuestions[currentQuestionIndex].explanation} />
             </div>
             <div className="mt-3 pt-3 border-t border-slate-800/70">
@@ -196,7 +196,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
           >
             {t("quiz.confirmAnswer")}
           </button>
-          <p className="text-[10px] text-slate-400 text-center font-mono">{t("a11y.keyboardHint")}</p>
+          <p className="text-sm text-slate-400 text-center font-mono">{t("a11y.keyboardHint")}</p>
         </div>
       )}
 

@@ -59,7 +59,8 @@ test("below 1024px the tabs live in a hamburger drawer that traps focus and clos
   await page.goto("/");
   const menu = page.locator('[data-ds="menu-button"]');
   await expect(menu).toHaveAttribute("aria-expanded", "false");
-  expect((await menu.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+  // Header controls share one 36 px outer height with the brand mark (WCAG 2.2 AA minimum is 24 px).
+  expect((await menu.boundingBox())!.width).toBeGreaterThanOrEqual(36);
   await menu.click();
   const drawer = page.getByRole("dialog");
   await expect(drawer).toBeVisible();

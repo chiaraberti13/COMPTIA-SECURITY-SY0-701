@@ -653,7 +653,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                   <h2 className="text-xl md:text-2xl font-extrabold text-slate-50 tracking-tight">
                     {t("gloss.heroTitle")}
                   </h2>
-                  <p className="text-xs md:text-sm text-slate-400 mt-1 max-w-3xl">
+                  <p className="text-sm md:text-sm text-slate-400 mt-1 max-w-3xl">
                     {t("gloss.heroSubtitle")}
                   </p>
                 </div>
@@ -766,7 +766,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                         className="ds-btn ds-btn--sm"
                       >
                         <span>{t("sidebar.domShort", { n: domNum })}</span>
-                        <span className="text-[10px] opacity-75">
+                        <span className="text-xs opacity-75">
                           ({count})
                         </span>
                       </button>
@@ -806,7 +806,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                         className="ds-btn ds-btn--sm"
                       >
                         <span>{catLabel(catName)}</span>
-                        <span className="text-[10px] opacity-75">
+                        <span className="text-xs opacity-75">
                           ({count})
                         </span>
                       </button>
@@ -883,7 +883,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                   <h3 className="text-lg font-bold text-slate-200">
                     {t("gloss.noTermsTitle")}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+                  <p className="text-sm text-slate-400 mt-1 max-w-md mx-auto">
                     {t("gloss.noTermsDesc", { query: searchTerm })}
                   </p>
                   <button
@@ -923,21 +923,21 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                             <div className="flex flex-wrap items-center gap-1.5">
                               {/* Domain Badge */}
                               <span
-                                className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase border ${domStyle.bg} ${domStyle.color} ${domStyle.border}`}
+                                className={`px-2 py-0.5 rounded text-xs font-extrabold uppercase border ${domStyle.bg} ${domStyle.color} ${domStyle.border}`}
                               >
                                 {t("sidebar.domShort", { n: item.domainId })}
                               </span>
 
                               {/* Category Badge */}
                               <span
-                                className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase border ${catStyle.badge}`}
+                                className={`px-2 py-0.5 rounded text-xs font-semibold uppercase border ${catStyle.badge}`}
                               >
                                 {catLabel(item.category)}
                               </span>
 
                               {/* Acronym Pill */}
                               {item.isAcronym && (
-                                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-950 text-purple-300 border border-purple-800/80">
+                                <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-purple-950 text-purple-300 border border-purple-800/80">
                                   {t("gloss.acronym")}
                                 </span>
                               )}
@@ -970,7 +970,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                             <span>{item.term}</span>
                           </h3>
 
-                          <div className="text-[11px] text-slate-400 font-medium mt-0.5 mb-2">
+                          <div className="text-xs text-slate-400 font-medium mt-0.5 mb-2">
                             {t("gloss.group", { title: item.groupTitle })}
                             {item.alsoIn.length > 0 && (
                               <span
@@ -987,30 +987,30 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                           </div>
 
                           {/* SHORT DEFINITION */}
-                          <div className="text-xs text-slate-300 leading-relaxed font-normal bg-slate-950/60 p-3 rounded-lg border border-slate-800/60 my-2">
+                          <div className="text-sm text-slate-300 leading-relaxed font-normal bg-slate-950/60 p-3 rounded-lg border border-slate-800/60 my-2">
                             {item.definition}
                           </div>
 
                           {/* EXPANDABLE DETAILS */}
                           {isExpanded && (
                             <div className="mt-3 text-xs text-slate-300 space-y-2 border-t border-slate-800 pt-3 animate-fade-in">
-                              <div className="font-semibold text-slate-200 text-[11px] uppercase tracking-wider text-cyan-400">
+                              <div className="font-semibold text-slate-200 text-xs uppercase tracking-wider text-cyan-400">
                                 {t("gloss.detailsHeading")}
                               </div>
-                              <div className="text-slate-300 whitespace-pre-line leading-relaxed text-[11px] bg-slate-950/40 p-2.5 rounded border border-slate-800/40">
+                              <div className="text-slate-300 whitespace-pre-line leading-relaxed text-sm bg-slate-950/40 p-2.5 rounded border border-slate-800/40">
                                 {item.details}
                               </div>
 
                               {item.keyFormulas &&
                                 item.keyFormulas.length > 0 && (
-                                  <div className="bg-emerald-950/30 border border-emerald-500/30 p-2.5 rounded text-[11px] text-emerald-300 space-y-1">
+                                  <div className="bg-emerald-950/30 border border-emerald-500/30 p-2.5 rounded text-xs text-emerald-300 space-y-1">
                                     <span className="font-bold text-emerald-400">
                                       {t("gloss.keyFormulasShort")}
                                     </span>
                                     {item.keyFormulas.map((f, idx) => (
                                       <div
                                         key={idx}
-                                        className="font-mono text-[10px] bg-slate-950/80 p-1 rounded border border-emerald-500/20"
+                                        className="font-mono text-xs bg-slate-950/80 p-1 rounded border border-emerald-500/20"
                                       >
                                         {f}
                                       </div>
@@ -1022,10 +1022,10 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
                           {/* EXAM TIP BOX */}
                           {item.examTip && (
-                            <div className="mt-3 bg-amber-950/20 border border-amber-500/20 rounded-lg p-2.5 text-[11px] text-amber-300/90 flex items-start gap-2">
+                            <div className="mt-3 bg-amber-950/20 border border-amber-500/20 rounded-lg p-2.5 text-xs text-amber-300/90 flex items-start gap-2">
                               <GraduationCap className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                               <div>
-                                <strong className="text-amber-400 font-semibold block text-[10px] uppercase tracking-wider">
+                                <strong className="text-amber-400 font-semibold block text-xs uppercase tracking-wider">
                                   {t("gloss.examTipShort")}
                                 </strong>
                                 <span>{item.examTip}</span>

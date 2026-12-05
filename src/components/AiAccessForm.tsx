@@ -22,11 +22,11 @@ export default function AiAccessForm({ onSaved }: { onSaved: () => void }) {
       }}
       className="p-3 border-t border-amber-900/50 bg-amber-950/20 space-y-2"
     >
-      <label htmlFor="ai_access_input" className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200">
+      <label htmlFor="ai_access_input" className="flex items-center gap-1.5 text-xs font-bold text-amber-200">
         <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
         {t("chat.accessLabel")}
       </label>
-      <p id="ai_access_hint" className="text-[10px] text-slate-400 leading-relaxed">{t("chat.accessHint")}</p>
+      <p id="ai_access_hint" className="text-sm text-slate-400 leading-relaxed">{t("chat.accessHint")}</p>
       <div className="flex gap-2">
         <input
           id="ai_access_input"

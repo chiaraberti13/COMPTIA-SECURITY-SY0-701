@@ -54,7 +54,7 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
       id="portfolio_mode"
       open={open}
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
-      className="group bg-slate-900 border border-slate-800 rounded-lg shadow-md overflow-hidden"
+      className="group bg-slate-900 border border-slate-800 rounded-lg overflow-hidden"
     >
       <summary className="cursor-pointer list-none p-5 flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500">
         <div className="flex items-center gap-3 min-w-0">
@@ -62,8 +62,8 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
             <FileText className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-slate-100">{t("portfolio.title")}</h2>
-            <p className="text-xs text-slate-400">{t("portfolio.subtitle")}</p>
+            <h2 className="text-lg font-bold text-slate-100">{t("portfolio.title")}</h2>
+            <p className="text-sm text-slate-400">{t("portfolio.subtitle")}</p>
           </div>
         </div>
         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
@@ -83,7 +83,7 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
               }}
               className="ds-btn ds-btn--sm text-left"
             >
-              <span className="block uppercase tracking-wide text-[10px] text-cyan-400/80">
+              <span className="block uppercase tracking-wide text-xs text-cyan-400/80">
                 {t(`portfolio.kind.${a.kind}` as UIKey)}
               </span>
               {a.title}
@@ -140,7 +140,7 @@ export default function PortfolioPanel({ onAction }: { onAction: (action: StudyA
             ))}
           </div>
 
-          <p className="text-xs text-slate-400 border-l-2 border-amber-500/60 pl-3">{t("portfolio.note")}</p>
+          <p className="text-sm text-slate-400 border-l-2 border-amber-500/60 pl-3">{t("portfolio.note")}</p>
 
           <div className="flex flex-wrap gap-2">
             <button

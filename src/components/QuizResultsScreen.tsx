@@ -51,7 +51,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
         </div>
         <div className="space-y-1">
           <h2 className="text-xl font-bold text-slate-100" id="completed_title">{t("quiz.completedTitle")}</h2>
-          <p className="text-slate-400 font-mono text-xs">{t("quiz.resultFor")}</p>
+          <p className="text-slate-400 font-mono text-sm">{t("quiz.resultFor")}</p>
         </div>
 
         <div className="inline-block bg-slate-950 px-6 py-4 rounded border border-slate-800 shadow-inner" id="score_badge_box">
@@ -71,7 +71,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
           <AlertTriangle className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-amber-400 font-mono">{t("quiz.timeUpTitle")}</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">{t("quiz.timeUpDesc")}</p>
+            <p className="text-sm text-slate-300 leading-relaxed">{t("quiz.timeUpDesc")}</p>
           </div>
         </div>
       )}
@@ -83,7 +83,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
             <AlertTriangle className="w-5 h-5 text-rose-400 mt-0.5 flex-shrink-0" />
             <div className="space-y-1">
               <h3 className="text-sm font-bold text-rose-400 font-mono" id="remediation_title">{t("quiz.weaknessAnalysis")}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed" id="remediation_desc">
+              <p className="text-sm text-slate-400 leading-relaxed" id="remediation_desc">
                 {t("quiz.weaknessDesc")}
               </p>
             </div>
@@ -98,7 +98,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
           </div>
 
           <div className="pt-2 border-t border-slate-800 flex flex-col sm:flex-row justify-between sm:items-center gap-4" id="remediation_actions">
-            <p className="text-xs text-slate-400 max-w-[340px]">
+            <p className="text-sm text-slate-400 max-w-[340px]">
               {online ? t("quiz.remediationOffer") : t("offline.ai")}
             </p>
             <div className="flex flex-col sm:flex-row gap-2 shrink-0">
@@ -134,7 +134,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
           </div>
 
           {remediationError && (
-            <p className="text-xs text-rose-400 font-mono mt-1 flex items-start gap-1.5" id="remediation_err_text" role="alert">
+            <p className="text-sm text-rose-400 font-mono mt-1 flex items-start gap-1.5" id="remediation_err_text" role="alert">
               <AlertTriangle className="w-3.5 h-3.5 mt-px flex-shrink-0" aria-hidden="true" />
               <span>{remediationError}</span>
             </p>
@@ -142,11 +142,11 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
         </div>
       ) : (
         /* Passed Message */
-        <div className="bg-cyan-950/20 border border-cyan-900/50 p-5 rounded flex gap-3 shadow-md" id="passed_box">
+        <div className="bg-cyan-950/20 border border-cyan-900/50 p-5 rounded flex gap-3" id="passed_box">
           <Award className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-cyan-400 font-mono" id="passed_title">{t("quiz.excellentTitle")}</h3>
-            <p className="text-xs text-slate-300 leading-relaxed" id="passed_desc">
+            <p className="text-sm text-slate-300 leading-relaxed" id="passed_desc">
               {t("quiz.excellentDesc")}
             </p>
           </div>
@@ -165,15 +165,15 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
             <h3 id="run_objectives_title" className="text-xs font-bold text-slate-200">
               {t("quiz.runByObjectiveTitle")}
             </h3>
-            <p className="text-[11px] text-slate-400 leading-relaxed">{t("quiz.runByObjectiveDesc")}</p>
+            <p className="text-sm text-slate-400 leading-relaxed">{t("quiz.runByObjectiveDesc")}</p>
           </div>
           <ul className="space-y-2.5">
             {runObjectives.map((o) => {
               const domain = Number(o.code[0]) as 1 | 2 | 3 | 4 | 5;
               return (
                 <li key={o.code} className="space-y-1.5" id={`run_objective_${o.code.replace(".", "_")}`}>
-                  <div className="flex items-center justify-between gap-3 text-[11px]">
-                    <span className="text-slate-300 truncate">
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span className="text-slate-300 min-w-0 break-words">
                       <span className="font-mono text-cyan-400">{o.code}</span>{" "}
                       {t(`objective.${o.code}` as UIKey)}
                     </span>
@@ -250,7 +250,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
             </div>
 
             {reviewQuestions.length === 0 ? (
-              <p className="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded p-4">
+              <p className="text-sm text-slate-400 bg-slate-950 border border-slate-800 rounded p-4">
                 {t("quiz.reviewAllCorrect")}
               </p>
             ) : (
@@ -267,7 +267,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                       id={`review_q_${q.id}`}
                       className={`p-4 rounded border space-y-2.5 ${correct ? "border-emerald-500/25 bg-emerald-500/[0.02]" : "border-rose-500/25 bg-rose-500/[0.02]"}`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono">
                         <span className="text-slate-400 uppercase tracking-wider">
                           {t("quiz.reviewQuestionN", { i: position })} · {q.topic}
                         </span>
@@ -284,9 +284,9 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                         )}
                       </div>
 
-                      <p className="text-xs font-semibold text-slate-200 leading-relaxed">{q.question}</p>
+                      <p className="text-sm font-semibold text-slate-200 leading-relaxed">{q.question}</p>
 
-                      <div className="space-y-1 text-[11px]">
+                      <div className="space-y-1 text-xs">
                         <p className={correct ? "text-emerald-300" : "text-rose-300"}>
                           <span className="text-slate-400 font-mono uppercase mr-1">{t("quiz.reviewYourAnswer")}:</span>
                           {answered ? <InlineText text={given.map(i => q.options[i]).join(" · ")} /> : t("quiz.reviewNoAnswer")}
@@ -299,7 +299,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
                         )}
                       </div>
 
-                      <div className="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800/70 pt-2">
+                      <div className="text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-2">
                         <MarkdownText text={q.explanation} />
                       </div>
                     </div>
@@ -317,7 +317,7 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
           <h3 className="text-xs font-bold text-cyan-300">
             {t("quiz.objectiveDoneTitle", { code: activeObjective, name: t(`objective.${activeObjective}` as UIKey) })}
           </h3>
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-sm text-slate-400 leading-relaxed">
             {t("quiz.objectiveDoneText", { n: Number(activeObjective[0]) })}
           </p>
           <button

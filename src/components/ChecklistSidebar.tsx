@@ -52,7 +52,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
     <aside className="w-full md:w-80 md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/30 p-4 flex flex-col shrink-0" id="checklist_sidebar">
       <div className="mb-4 pb-2 border-b border-slate-800/60" id="checklist_header">
         <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t("sidebar.browseChecklist")}</h2>
-        <p className="text-[11px] text-slate-400 mt-1 mb-3">{t("sidebar.selectAndCheck")}</p>
+        <p className="text-sm text-slate-400 mt-1 mb-3">{t("sidebar.selectAndCheck")}</p>
         <div className="grid grid-cols-5 gap-1 p-1 bg-slate-950 rounded-lg border border-slate-800/80">
           <button
             aria-pressed={activeDomain === 1}
@@ -97,7 +97,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
           <div key={groupIdx} className="space-y-1.5" id={`group_${groupIdx}`}>
             <div className="flex items-center gap-2 px-2 py-0.5" id={`group_title_${groupIdx}`}>
               {getTopicIcon(group.icon)}
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider truncate">{group.title}</span>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider min-w-0 break-words">{group.title}</span>
             </div>
 
             <div className="space-y-3 pl-1" id={`group_subtopics_${groupIdx}`}>
@@ -147,7 +147,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
                           className={`group flex items-center gap-1 p-1 rounded border border-transparent transition-all ${isSelected ? "bg-cyan-500/10 border-l-2 border-l-cyan-500 text-cyan-50 font-medium" : "text-xs text-slate-400 hover:text-slate-300 hover:bg-slate-900/30"}`}
                         >
                           {/* Checklist checkbox for bulk selection of all subtopics in subgroup.
-                              The button is 24px (WCAG 2.2 target size); the visible box stays 16px. */}
+                              The button is 44px (touch target); the visible box stays 16px. */}
                           <button 
                             id={`unit_check_box_${groupIdx}_${unit.key}`}
                             type="button"
@@ -155,7 +155,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
                             aria-checked={isAllChecked ? true : isSomeChecked ? "mixed" : false}
                             aria-label={t("a11y.toggleCheck", { name: unit.name })}
                             onClick={() => handleToggleGroupCheck(unit.subtopics.map(s => s.checklistKey))}
-                            className="w-6 h-6 flex items-center justify-center shrink-0 rounded focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-500"
+                            className="w-11 h-11 flex items-center justify-center shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                           >
                             <span className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${isAllChecked ? "bg-cyan-500 border-cyan-500 text-(color:--on-accent)" : isSomeChecked ? "border-cyan-600 bg-cyan-950/40 text-cyan-400" : "border-slate-700 hover:border-slate-500 bg-slate-950"}`}>
                               {isAllChecked ? (
@@ -171,14 +171,14 @@ export default function ChecklistSidebar({ study, domainTopics }: {
                             id={`unit_label_${groupIdx}_${unit.key}`}
                             aria-current={isSelected}
                             onClick={() => setSelectedSubtopic(unit.subtopics[0])}
-                            className="flex items-center justify-between gap-2 min-w-0 flex-1 p-1 text-left rounded cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan-500"
+                            className="flex items-center justify-between gap-2 min-w-0 min-h-11 flex-1 px-2 py-1 text-left rounded cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                           >
                             <span className="flex flex-col min-w-0" id={`unit_text_${unit.key}`}>
-                              <span className="truncate text-xs text-slate-300 group-hover:text-cyan-200 transition-colors font-medium leading-tight">
+                              <span className="break-words text-sm text-slate-300 group-hover:text-cyan-200 transition-colors font-medium leading-tight">
                                 {unit.name}
                               </span>
                               {totalCount > 1 && (
-                                <span className="text-[9px] font-mono text-slate-400 group-hover:text-slate-300 transition-colors leading-none mt-0.5">
+                                <span className="text-xs font-mono text-slate-400 group-hover:text-slate-300 transition-colors leading-none mt-0.5">
                                   {t("common.completedOf", { done: completedCount, total: totalCount })}
                                 </span>
                               )}
@@ -198,7 +198,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
 
       {/* Progress Tracker Widget inspired by Design HTML */}
       <div className="mt-4 p-4 rounded-lg bg-slate-900 border border-slate-800" id="checklist_progress_box">
-        <div className="flex justify-between text-[10px] text-slate-400 mb-2">
+        <div className="flex justify-between text-xs text-slate-400 mb-2">
           <span className="uppercase font-semibold font-mono tracking-wider">{t("sidebar.domainProgress", { n: activeDomain })}</span>
           <span className="font-mono font-bold text-cyan-400">
             {(() => {
@@ -220,7 +220,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
             }}
           ></div>
         </div>
-        <p className="text-[10px] text-slate-400 mt-2.5 italic">{t("sidebar.passingScore")}</p>
+        <p className="text-sm text-slate-400 mt-2.5 italic">{t("sidebar.passingScore")}</p>
       </div>
     </aside>
   );

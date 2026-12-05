@@ -76,11 +76,11 @@ export default function AiTrainerPanel({
           </div>
 
           {/* Transparency notice (OWASP LLM09 overreliance): always visible. */}
-          <p className="flex gap-2 px-4 py-2 text-[11px] leading-snug text-slate-400 border-b border-slate-800 bg-slate-950/60" id="ai_disclaimer">
+          <p className="flex gap-2 px-4 py-2 text-sm leading-snug text-slate-400 border-b border-slate-800 bg-slate-950/60" id="ai_disclaimer">
             <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
             <span>{t("chat.disclaimer")}</span>
           </p>
-          {!online && <p id="ai_offline_notice" role="status" className="px-4 py-2 text-xs text-amber-200 bg-slate-950">{t("offline.ai")}</p>}
+          {!online && <p id="ai_offline_notice" role="status" className="px-4 py-2 text-sm text-amber-200 bg-slate-950">{t("offline.ai")}</p>}
 
           {/* Offline-study readiness flag (moved here from the app footer). */}
           <OfflineStatus offline={offline} />
@@ -107,14 +107,14 @@ export default function AiTrainerPanel({
                 >
                   <div 
                     id={`msg_bubble_${i}`}
-                    className={`max-w-[85%] rounded p-3 text-xs leading-relaxed ${isTrainer ? "bg-slate-950 text-slate-300 border border-slate-800" : isSystem ? "bg-amber-500/10 border border-amber-500/20 text-amber-300 font-mono text-center" : "bg-cyan-700 text-white font-medium shadow-md shadow-cyan-600/10"}`}
+                    className={`max-w-[85%] rounded p-3 text-sm leading-relaxed ${isTrainer ? "bg-slate-950 text-slate-300 border border-slate-800" : isSystem ? "bg-amber-500/10 border border-amber-500/20 text-amber-300 font-mono text-center" : "bg-cyan-700 text-white font-medium shadow-md shadow-cyan-600/10"}`}
                   >
                     {isTrainer ? (
                       <MarkdownText text={msg.text} />
                     ) : (
                       <p>{msg.text}</p>
                     )}
-                    <span className={`block text-[9px] mt-1 text-right font-mono select-none ${!isTrainer && !isSystem ? "text-white" : "text-slate-400"}`}>
+                    <span className={`block text-xs mt-1 text-right font-mono select-none ${!isTrainer && !isSystem ? "text-white" : "text-slate-400"}`}>
                       {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export default function AiTrainerPanel({
 
           {/* Suggested chips based on context */}
           <div className="px-3 py-2 border-t border-slate-800/60 bg-slate-950/40" id="suggested_chips_box">
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-1.5 pl-1">{t("chat.askTrainer")}</span>
+            <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block mb-1.5 pl-1">{t("chat.askTrainer")}</span>
             <div className="flex flex-wrap gap-1.5" id="suggested_chips_list">
               <button 
                 id="chip_threats"

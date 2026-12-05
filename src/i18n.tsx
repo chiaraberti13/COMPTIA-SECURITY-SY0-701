@@ -107,7 +107,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         aria-live="polite"
       >
         <div className="w-10 h-10 rounded border-2 border-cyan-500/30 border-t-cyan-400 animate-spin" />
-        <p className="text-xs font-mono uppercase tracking-widest">
+        <p className="text-sm font-mono uppercase tracking-widest">
           {translate(initialLang, "lang.loadingDataset")}
         </p>
       </div>

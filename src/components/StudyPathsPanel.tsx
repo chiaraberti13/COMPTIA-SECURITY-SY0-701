@@ -26,7 +26,7 @@ export default function StudyPathsPanel({
       id="study_paths"
       open={open}
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
-      className="group bg-slate-900 border border-slate-800 rounded-lg shadow-md overflow-hidden"
+      className="group bg-slate-900 border border-slate-800 rounded-lg overflow-hidden"
     >
       <summary className="cursor-pointer list-none p-5 flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500">
         <div className="flex items-center gap-3 min-w-0">
@@ -34,8 +34,8 @@ export default function StudyPathsPanel({
             <Compass className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-slate-100">{t("paths.title")}</h2>
-            <p className="text-xs text-slate-400">{t("paths.subtitle")}</p>
+            <h2 className="text-lg font-bold text-slate-100">{t("paths.title")}</h2>
+            <p className="text-sm text-slate-400">{t("paths.subtitle")}</p>
           </div>
         </div>
         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function StudyPathsPanel({
           {path.steps.map((step, i) => (
             <li key={`${path.id}-${i}`} className="flex gap-3">
               <span
-                className="shrink-0 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-mono font-bold text-cyan-300 flex items-center justify-center"
+                className="shrink-0 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 text-xs font-mono font-bold text-cyan-300 flex items-center justify-center"
                 aria-hidden="true"
               >
                 {i + 1}

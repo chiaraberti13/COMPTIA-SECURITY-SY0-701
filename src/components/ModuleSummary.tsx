@@ -28,7 +28,7 @@ export default function ModuleSummary({ guide, headingProps }: { guide: DomainGu
     setTicked(next);
   };
 
-  const subheading = "text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-wider";
+  const subheading = "text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider";
   return (
     <section aria-labelledby={headingProps.id} className="bg-cyan-950/20 border border-cyan-900/40 rounded-lg p-4 space-y-5">
       <h3 {...headingProps} className="focus:outline-none text-xs font-mono font-bold text-cyan-300 uppercase tracking-wider">
@@ -37,7 +37,7 @@ export default function ModuleSummary({ guide, headingProps }: { guide: DomainGu
 
       <div className="space-y-2">
         <h4 className={subheading}>{t("study.keyPoints")}</h4>
-        <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-300 leading-relaxed marker:text-cyan-600">
+        <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-300 leading-relaxed marker:text-cyan-600">
           {guide.keyPoints.map((point) => (
             <li key={point}>{point}</li>
           ))}
@@ -46,7 +46,7 @@ export default function ModuleSummary({ guide, headingProps }: { guide: DomainGu
 
       <div className="space-y-2">
         <h4 className={subheading}>{t("study.acronyms")}</h4>
-        <dl className="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto_1fr] gap-x-3 gap-y-1 text-xs leading-relaxed">
+        <dl className="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto_1fr] gap-x-3 gap-y-1 text-sm leading-relaxed">
           {guide.acronyms.map(({ acronym, expansion }) => (
             <div key={acronym} className="contents">
               <dt className="font-mono font-bold text-slate-200">{acronym}</dt>
@@ -59,7 +59,7 @@ export default function ModuleSummary({ guide, headingProps }: { guide: DomainGu
       {guide.commonTraps && guide.commonTraps.length > 0 && (
         <div className="space-y-2">
           <h4 className={subheading}>{t("study.summaryTraps")}</h4>
-          <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-300 leading-relaxed marker:text-cyan-600">
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-300 leading-relaxed marker:text-cyan-600">
             {guide.commonTraps.map((trap) => (
               <li key={trap.correction}>{trap.correction}</li>
             ))}
@@ -69,11 +69,11 @@ export default function ModuleSummary({ guide, headingProps }: { guide: DomainGu
 
       <fieldset className="space-y-2">
         <legend className={subheading}>{t("study.readiness")}</legend>
-        <p className="text-xs text-slate-400 leading-relaxed">{t("study.selfAssessmentIntro")}</p>
+        <p className="text-sm text-slate-400 leading-relaxed">{t("study.selfAssessmentIntro")}</p>
         <ul className="grid sm:grid-cols-2 gap-2">
           {guide.readinessChecks.map((check, i) => (
             <li key={ids[i]}>
-              <label className="flex gap-2 text-xs text-slate-300 leading-relaxed cursor-pointer">
+              <label className="flex gap-2 text-sm text-slate-300 leading-relaxed cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(ticked[ids[i]])}
@@ -85,7 +85,7 @@ export default function ModuleSummary({ guide, headingProps }: { guide: DomainGu
             </li>
           ))}
         </ul>
-        <p role="status" className="text-xs font-bold text-cyan-300">
+        <p role="status" className="text-sm font-bold text-cyan-300">
           {done === ids.length ? t("study.selfAssessmentDone") : t("study.selfAssessmentStatus", { done, total: ids.length })}
         </p>
       </fieldset>

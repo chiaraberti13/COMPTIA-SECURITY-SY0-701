@@ -5,6 +5,7 @@
 @import "./ds/tokens.css";
 @import "./theme-bridge.css";
 @import "./ds/components.css" layer(components);
+@import "./ds/content.css";
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;

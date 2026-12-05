@@ -19,7 +19,7 @@ export default function OfflineStatus({ offline }: { offline: OfflineStudy }) {
     : state.phase === "ready" ? "offline.ready" : state.phase === "unavailable" ? "offline.unavailable" : "offline.preparing";
   const Icon = online ? state.phase === "ready" ? CloudCheck : Download : CloudOff;
   return (
-    <div id="offline_status" role="status" aria-live="polite" aria-atomic="true" className="shrink-0 border-b border-slate-800 bg-slate-950/60 px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] leading-snug text-slate-300">
+    <div id="offline_status" role="status" aria-live="polite" aria-atomic="true" className="shrink-0 border-b border-slate-800 bg-slate-950/60 px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-snug text-slate-300">
       <Icon className="w-4 h-4 shrink-0 text-cyan-400" aria-hidden="true" />
       <span>{t(message)}</span>
       {state.updateAvailable && (

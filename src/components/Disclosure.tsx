@@ -32,7 +32,7 @@ export default function Disclosure({
   if (variant === "answer") {
     return (
       <details id={id} className={`group/answer border-t border-slate-800 pt-2 ${className}`}>
-        <summary className="cursor-pointer list-none inline-flex items-center gap-1.5 text-[11px] font-bold text-cyan-400 hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded">
+        <summary className="cursor-pointer list-none inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded">
           <ChevronRight className="w-3.5 h-3.5 transition-transform group-open/answer:rotate-90" aria-hidden="true" />
           {summary}
         </summary>
@@ -55,7 +55,7 @@ export default function Disclosure({
 /** The "Deepening" tag that opens every `deepen` summary. */
 export function DeepenTag({ children }: { children: ReactNode }) {
   return (
-    <span className="text-[10px] font-mono font-bold text-cyan-300 bg-cyan-950/40 border border-cyan-900 px-2 py-0.5 rounded-full uppercase tracking-wider">
+    <span className="text-xs font-mono font-bold text-cyan-300 bg-cyan-950/40 border border-cyan-900 px-2 py-0.5 rounded-full uppercase tracking-wider">
       {children}
     </span>
   );

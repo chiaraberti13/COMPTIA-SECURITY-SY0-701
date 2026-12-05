@@ -76,14 +76,14 @@ function FlashcardSetup({ session, deck }: { session: FlashcardSession; deck: Ac
           {t("flash.title")}
         </h2>
       </div>
-      <p className="text-xs text-slate-400 leading-relaxed" id="flash_intro">
+      <p className="text-sm text-slate-400 leading-relaxed" id="flash_intro">
         {t("flash.intro")}
       </p>
 
       {/* Filters */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="space-y-1">
-          <label htmlFor="flash_domain" className="block text-[10px] font-mono uppercase tracking-wider text-slate-400">
+          <label htmlFor="flash_domain" className="block text-xs font-mono uppercase tracking-wider text-slate-400">
             {t("flash.filterDomain")}
           </label>
           <select
@@ -101,7 +101,7 @@ function FlashcardSetup({ session, deck }: { session: FlashcardSession; deck: Ac
           </select>
         </div>
         <div className="space-y-1">
-          <label htmlFor="flash_objective" className="block text-[10px] font-mono uppercase tracking-wider text-slate-400">
+          <label htmlFor="flash_objective" className="block text-xs font-mono uppercase tracking-wider text-slate-400">
             {t("flash.filterObjective")}
           </label>
           <select
@@ -123,7 +123,7 @@ function FlashcardSetup({ session, deck }: { session: FlashcardSession; deck: Ac
 
       {/* Direction */}
       <fieldset className="space-y-2">
-        <legend className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{t("flash.direction")}</legend>
+        <legend className="text-xs font-mono uppercase tracking-wider text-slate-400">{t("flash.direction")}</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-label={t("flash.direction")}>
           {([
             ["acronymToExpansion", "flash.dirAcronym"],
@@ -158,13 +158,13 @@ function FlashcardSetup({ session, deck }: { session: FlashcardSession; deck: Ac
         ] as const).map(([key, value]) => (
           <div key={key} className="p-2 rounded border border-slate-800 bg-slate-950/40">
             <dd className="text-lg font-bold text-cyan-400 tabular-nums">{value}</dd>
-            <dt className="text-[9px] font-mono uppercase tracking-wider text-slate-400">{t(key)}</dt>
+            <dt className="text-xs font-mono uppercase tracking-wider text-slate-400">{t(key)}</dt>
           </div>
         ))}
       </dl>
 
       {filtered.length === 0 ? (
-        <p className="text-xs text-amber-300" id="flash_empty" role="status">
+        <p className="text-sm text-amber-300" id="flash_empty" role="status">
           {t("flash.emptyDeck")}
         </p>
       ) : (
@@ -186,7 +186,7 @@ function FlashcardSetup({ session, deck }: { session: FlashcardSession; deck: Ac
             {t("flash.startAll", { n: filtered.length })}
           </button>
           {stats.due === 0 && (
-            <p className="text-[11px] text-slate-400" id="flash_none_due">
+            <p className="text-sm text-slate-400" id="flash_none_due">
               {t("flash.noneDue")}
             </p>
           )}
@@ -245,7 +245,7 @@ function FlashcardActive({
   return (
     <div className="space-y-6" id="flash_active">
       <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-400" id="flash_progress">
-        <span className="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-[10px] uppercase font-bold truncate">
+        <span className="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-xs uppercase font-bold min-w-0 break-words">
           {acronymIsPrompt ? t("flash.dirAcronym") : t("flash.dirExpansion")}
         </span>
         <span className="shrink-0">{t("flash.progress", { i: session.index + 1, n: session.cards.length })}</span>
@@ -258,7 +258,7 @@ function FlashcardActive({
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-slate-400" id="flash_card_meta">
+      <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400" id="flash_card_meta">
         <span className="bg-slate-800/60 px-2 py-0.5 rounded">{t("flash.domainOption", { id: card.domainId, name: domainName })}</span>
         {card.objectives.map((code) => (
           <span key={code} className="bg-slate-800/60 px-2 py-0.5 rounded">{t("flash.objectiveOption", { code })}</span>
@@ -267,13 +267,13 @@ function FlashcardActive({
 
       {/* Prompt side */}
       <div className="p-5 rounded-lg border border-slate-800 bg-slate-950/60 text-center space-y-1" id="flash_prompt_box">
-        <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+        <p className="text-sm font-mono uppercase tracking-wider text-slate-400">
           {acronymIsPrompt ? t("flash.acronymLabel") : t("flash.answerLabel")}
         </p>
         <p className={`font-bold text-slate-100 ${acronymIsPrompt ? "text-3xl tracking-wide" : "text-xl leading-snug"}`} id="flash_prompt">
           {prompt}
         </p>
-        <p className="text-[11px] text-slate-400">
+        <p className="text-sm text-slate-400">
           {acronymIsPrompt ? t("flash.promptAcronym") : t("flash.promptExpansion")}
         </p>
       </div>
@@ -286,7 +286,7 @@ function FlashcardActive({
       {session.revealed ? (
         <div className="space-y-4" id="flash_answer">
           <div className="p-4 rounded-lg border border-cyan-500/30 bg-cyan-500/[0.04] text-center space-y-1" id="flash_answer_box">
-            <p className="text-[10px] font-mono uppercase tracking-wider text-cyan-400">
+            <p className="text-sm font-mono uppercase tracking-wider text-cyan-400">
               {acronymIsPrompt ? t("flash.answerLabel") : t("flash.acronymLabel")}
             </p>
             <p className={`font-bold text-cyan-200 ${acronymIsPrompt ? "text-xl leading-snug" : "text-3xl tracking-wide"}`} id="flash_answer_text">
@@ -294,10 +294,10 @@ function FlashcardActive({
             </p>
           </div>
 
-          <div className="text-xs text-slate-400 leading-relaxed space-y-2" id="flash_answer_detail">
+          <div className="text-sm text-slate-400 leading-relaxed space-y-2" id="flash_answer_detail">
             <p><InlineText text={card.definition} /></p>
             {card.examTip && (
-              <p className="text-[11px] text-amber-200/90 bg-amber-500/[0.06] border border-amber-500/20 rounded p-2.5">
+              <p className="text-sm text-amber-200/90 bg-amber-500/[0.06] border border-amber-500/20 rounded p-2.5">
                 <span className="font-semibold text-amber-300">{t("flash.examTipLabel")} </span>
                 <InlineText text={card.examTip} />
               </p>
@@ -375,18 +375,18 @@ function FlashcardSummary({ session, deck }: { session: FlashcardSession; deck: 
       </h2>
       <div className="p-4 rounded border border-slate-800 bg-slate-950/40 text-center space-y-1" id="flash_summary_score">
         <p className="text-2xl font-bold text-cyan-400 tabular-nums">{t("flash.summaryScore", { knew, total })}</p>
-        <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">{t("flash.summaryNote")}</p>
+        <p className="text-sm font-mono uppercase tracking-wider text-slate-400">{t("flash.summaryNote")}</p>
       </div>
 
       {missed.length > 0 && (
         <div className="space-y-2" id="flash_missed">
-          <h3 className="text-[11px] font-mono uppercase tracking-wider text-rose-300">{t("flash.missedTitle")}</h3>
+          <h3 className="text-xs font-mono uppercase tracking-wider text-rose-300">{t("flash.missedTitle")}</h3>
           <ul className="space-y-1.5">
             {missed.map((r) => {
               const card = byId.get(r.id);
               if (!card) return null;
               return (
-                <li key={r.id} className="flex items-center gap-2 p-2 rounded border border-slate-800 bg-slate-950/40 text-xs">
+                <li key={r.id} className="flex items-center gap-2 p-2 rounded border border-slate-800 bg-slate-950/40 text-sm">
                   <span className="font-bold text-slate-200 w-24 shrink-0">{card.acronym}</span>
                   <ArrowRight className="w-3 h-3 text-slate-600 shrink-0" aria-hidden="true" />
                   <span className="min-w-0 text-slate-400">{card.expansion}</span>

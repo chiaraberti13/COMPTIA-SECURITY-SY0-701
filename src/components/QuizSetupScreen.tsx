@@ -81,7 +81,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         </div>
         <div className="space-y-1">
           <h2 className="text-xl font-bold text-slate-100" id="start_screen_title">{t("quiz.title")}</h2>
-          <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
             {t("quiz.subtitle")}
           </p>
         </div>
@@ -97,11 +97,11 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
             <div className="flex items-center gap-2">
               <RefreshCw className="w-4 h-4 text-cyan-400" aria-hidden="true" />
               <h3 className="text-xs font-bold text-cyan-300">{t("quiz.smartReviewTitle")}</h3>
-              <span className="rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 text-[10px] font-mono text-cyan-300">
+              <span className="rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 text-xs font-mono text-cyan-300">
                 {dueReviewQuestions.length}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed">
               {dueReviewQuestions.length > 0
                 ? t("quiz.smartReviewReady", { n: dueReviewQuestions.length })
                 : t("quiz.smartReviewEmpty")}
@@ -132,7 +132,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
               <Layers className="w-4 h-4 text-cyan-400" aria-hidden="true" />
               <h3 id="objective_review_title" className="text-xs font-bold text-cyan-300">{t("quiz.objReviewTitle")}</h3>
             </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">{t("quiz.objReviewDesc")}</p>
+            <p className="text-sm text-slate-400 leading-relaxed">{t("quiz.objReviewDesc")}</p>
           </div>
           <ul className="space-y-2" id="objective_review_list">
             {reviewObjectives.map((o) => {
@@ -145,7 +145,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                       <span className="font-mono font-bold text-cyan-400 mr-1.5">{o.code}</span>
                       {t(`objective.${o.code}` as UIKey)}
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                    <span className="text-xs font-mono text-slate-400 shrink-0">
                       {t("quiz.objReviewMeta", { due: o.due, acc: o.accuracy ?? 0 })}
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                   </div>
                   {subtopics.length > 0 && (
                     <Disclosure variant="answer" summary={t("quiz.objReviewSubtopics")}>
-                      <ul className="list-disc pl-5 space-y-1 text-[11px] text-slate-400 leading-relaxed">
+                      <ul className="list-disc pl-5 space-y-1 text-sm text-slate-400 leading-relaxed">
                         {subtopics.map((topic, i) => (
                           <li key={i}>{topic}</li>
                         ))}
@@ -200,15 +200,15 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
             <h3 id="weak_topics_summary_title" className="text-xs font-bold text-slate-200">
               {t("quiz.weakTopicsTitle")}
             </h3>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed">
               {t("quiz.weakTopicsDesc")}
             </p>
           </div>
           <ul className="space-y-2">
             {weakTopicSummary.map(item => (
               <li key={item.topic} className="space-y-1.5">
-                <div className="flex items-center justify-between gap-3 text-[11px]">
-                  <span className="text-slate-300 truncate" title={item.topic}>{item.topic}</span>
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="text-slate-300 min-w-0 break-words" title={item.topic}>{item.topic}</span>
                   <span className="font-mono text-slate-400 shrink-0">
                     {t("quiz.weakTopicsAccuracy", { percent: item.accuracy, n: item.attempts })}
                   </span>
@@ -220,7 +220,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                   />
                 </div>
                 {item.due > 0 && (
-                  <span className="block text-[10px] font-mono text-cyan-400">
+                  <span className="block text-xs font-mono text-cyan-400">
                     {t("quiz.weakTopicsDue", { n: item.due })}
                   </span>
                 )}
@@ -235,10 +235,10 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[9px] font-mono font-extrabold text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded uppercase tracking-wider">{t("quiz.newBadge")}</span>
+              <span className="text-xs font-mono font-extrabold text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded uppercase tracking-wider">{t("quiz.newBadge")}</span>
             </div>
             <h3 className="text-xs font-bold text-slate-200">{t("quiz.newTitle")}</h3>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed">
               {t("quiz.newDesc")}
             </p>
           </div>
@@ -263,7 +263,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
 
       {/* Preset Configurations */}
       <div className="space-y-2 bg-slate-950/40 border border-slate-800/60 p-4 rounded-md" id="presets_container">
-        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono block mb-2">{t("quiz.selectPreset")}</label>
+        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono block mb-2">{t("quiz.selectPreset")}</label>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <button
             aria-pressed={quizFocus === "mini"}
@@ -300,7 +300,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         </div>
 
         <div className="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-800/40">
-          <span className="text-[9px] text-slate-400 font-mono flex items-center mr-1">{t("quiz.onlyDomain")}</span>
+          <span className="text-xs text-slate-400 font-mono flex items-center mr-1">{t("quiz.onlyDomain")}</span>
           {[1, 2, 3, 4, 5].map(domNum => (
             <button
               key={domNum}
@@ -316,7 +316,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
 
         {/* Drill one official objective, e.g. after a weak score on it. */}
         <div className="mt-2 pt-2 border-t border-slate-800/40 space-y-2" id="objective_quiz_box">
-          <label htmlFor="objective_select" className="text-[9px] text-slate-400 font-mono block">
+          <label htmlFor="objective_select" className="text-xs text-slate-400 font-mono block">
             {t("quiz.onlyObjective")}
           </label>
           <div className="flex flex-col sm:flex-row gap-2">
@@ -352,7 +352,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
               {t("quiz.startObjective")}
             </button>
           </div>
-          <p id="objective_hint" className="text-[10px] text-slate-400">{t("quiz.objectiveHint")}</p>
+          <p id="objective_hint" className="text-sm text-slate-400">{t("quiz.objectiveHint")}</p>
         </div>
       </div>
 
@@ -367,7 +367,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
             <Clock className="w-4 h-4 text-cyan-400" aria-hidden="true" />
             <h3 id="exam_simulation_title" className="text-xs font-bold text-slate-200">{t("quiz.blueprintTitle")}</h3>
           </div>
-          <p className="text-[11px] text-slate-400 leading-relaxed">{t("quiz.blueprintDesc")}</p>
+          <p className="text-sm text-slate-400 leading-relaxed">{t("quiz.blueprintDesc")}</p>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-labelledby="exam_simulation_title">
           {simulationLengths.map((total) => {
@@ -390,7 +390,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
 
       {/* Domain-specific Question Count Sliders */}
       <div className="space-y-4" id="domain_sliders_list">
-        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono block">{t("quiz.customizePerDomain")}</label>
+        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono block">{t("quiz.customizePerDomain")}</label>
         <div className="space-y-3">
           {domainMetadata.map((dom) => {
             const maxVal = maxQuestionsByDomain[dom.id] || 0;
@@ -413,9 +413,9 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                 <div className="flex justify-between items-start gap-2">
                   <div className="space-y-0.5">
                     <span className="text-xs font-bold text-slate-200 block">{dom.name}</span>
-                    <span className="text-[10px] text-slate-400 block leading-relaxed">{dom.desc}</span>
+                    <span className="text-sm text-slate-400 block leading-relaxed">{dom.desc}</span>
                   </div>
-                  <div className="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-[11px] font-mono font-bold text-cyan-400 whitespace-nowrap">
+                  <div className="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-xs font-mono font-bold text-cyan-400 whitespace-nowrap">
                     {currentVal} / {maxVal}
                   </div>
                 </div>
@@ -470,24 +470,24 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
           />
           <span className="space-y-0.5">
             <span className="text-xs font-bold text-slate-200 block">{t("quiz.timerEnable")}</span>
-            <span className="text-[10px] text-slate-400 block leading-relaxed">{t("quiz.timerHint")}</span>
+            <span className="text-sm text-slate-400 block leading-relaxed">{t("quiz.timerHint")}</span>
           </span>
         </label>
       </div>
 
       <section id="exam_mode_setup" aria-labelledby="exam_mode_title" className="p-4 rounded border border-cyan-500/30 bg-cyan-950/20 space-y-3">
         <h3 id="exam_mode_title" className="text-sm font-bold text-cyan-300">{t("exam.title")}</h3>
-        <p className="text-xs text-slate-400">{t("exam.description")}</p>
+        <p className="text-sm text-slate-400">{t("exam.description")}</p>
         <label htmlFor="exam_pbq_count" className="block text-xs text-slate-200">{t("exam.pbqCount")}</label>
         <select id="exam_pbq_count" value={Math.min(setup.examPbqCount, examPbqAvailable)} onChange={e => setup.setExamPbqCount(Number(e.target.value))}
           aria-describedby="exam_pbq_available" className="min-h-11 w-full rounded bg-slate-900 border border-slate-700 text-slate-200 px-3 text-sm">
           {Array.from({ length: examPbqAvailable + 1 }, (_, n) => <option key={n} value={n}>{n}</option>)}
         </select>
-        <p id="exam_pbq_available" className="text-xs text-slate-400">{t("exam.availability", { n: examPbqAvailable })}</p>
-        <p className="text-xs text-slate-400">{t("exam.timing")}</p>
-        <p className="text-xs text-slate-400">{t("exam.scoring")}</p>
+        <p id="exam_pbq_available" className="text-sm text-slate-400">{t("exam.availability", { n: examPbqAvailable })}</p>
+        <p className="text-sm text-slate-400">{t("exam.timing")}</p>
+        <p className="text-sm text-slate-400">{t("exam.scoring")}</p>
         {(totalQuestionsSelected < 1 || totalQuestionsSelected > 90) && (
-          <p className="text-xs text-amber-300">{t("exam.sizeHint")}</p>
+          <p className="text-sm text-amber-300">{t("exam.sizeHint")}</p>
         )}
         <button
           type="button"
@@ -506,7 +506,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
           <div className="text-sm font-bold text-slate-100 font-sans">
             <span className="text-cyan-400 font-mono text-lg">{totalQuestionsSelected}</span> {t("quiz.highStakesSelected")}
           </div>
-          <div className="text-[10px] text-slate-400 font-mono">
+          <div className="text-xs text-slate-400 font-mono">
             {t("quiz.thresholdTime", { min: Math.ceil((totalQuestionsSelected * SECONDS_PER_QUESTION) / 60) })}
           </div>
         </div>
@@ -552,10 +552,10 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         </div>
 
         {quizHistory.length === 0 ? (
-          <p className="text-[11px] text-slate-400 italic">{t("quiz.historyEmpty")}</p>
+          <p className="text-sm text-slate-400 italic">{t("quiz.historyEmpty")}</p>
         ) : (
           <>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] font-mono text-slate-400">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-slate-400">
               <span>{t("quiz.historyBest", { percent: bestHistoryPercent })}</span>
               <span>{t("quiz.historyAvg", { n: recentHistory.length, percent: avgHistoryPercent })}</span>
             </div>
@@ -565,7 +565,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
                 return (
                   <li
                     key={r.at}
-                    className="flex items-center justify-between gap-3 text-[11px] font-mono bg-slate-900/60 border border-slate-800 rounded px-2.5 py-1.5"
+                    className="flex items-center justify-between gap-3 text-sm font-mono bg-slate-900/60 border border-slate-800 rounded px-2.5 py-1.5"
                   >
                     <span className="text-slate-400">
                       {new Date(r.at).toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", {

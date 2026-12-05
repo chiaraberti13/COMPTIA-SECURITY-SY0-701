@@ -851,7 +851,7 @@ export default function App() {
         README, so the statement has to live where the study happens.
       */}
         <footer
-          className="shrink-0 border-t border-slate-800 bg-slate-900/50 px-3 sm:px-6 py-1.5 flex items-start gap-2 text-[10px] leading-snug text-slate-400"
+          className="shrink-0 border-t border-slate-800 bg-slate-900/50 px-3 sm:px-6 py-1.5 flex items-start gap-2 text-xs leading-snug text-slate-400"
           id="app_disclaimer"
         >
           <Info
@@ -874,7 +874,7 @@ export default function App() {
             role="alert"
           >
             <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-400" />
-            <p className="text-xs leading-relaxed flex-1">{toast}</p>
+            <p className="text-sm leading-relaxed flex-1">{toast}</p>
             <button
               type="button"
               onClick={() => setToast(null)}
