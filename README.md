@@ -1,3 +1,6 @@
+<p align="center"><img src="assets/project-icon.svg" alt="COMPTIA-SECURITY-SY0-701 project icon" width="48"></p>
+<p align="center"><sub>Icon: <a href="https://fontawesome.com/">Font Awesome Free</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · color adapted</sub></p>
+
 <p align="center">
   <img src="assets/banner.svg" alt="Security+ Training Studio: bilingual hands-on preparation for CompTIA Security+ SY0-701" width="100%">
 </p>
