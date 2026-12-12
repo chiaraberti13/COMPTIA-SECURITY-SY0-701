@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Product-identity layer for CompTIA Security+ SY0-701 (the "Study Console").
+   This repository is the CANONICAL source of the Studio Design System, so the
+   vendored ds/* files define the shared look and are NOT touched here (ds:check
+   / ds:contrast keep passing). This layer adds the family's interaction and
+   motion identity on top, using ONLY canonical tokens and the callout's own
+   per-kind colour variable. CompTIA keeps the shared cyan palette (that is what
+   aligns the suite); its personality comes from the EXAM / OBJECTIVE motif —
+   exam-trap callouts that glow, crisp focus, and severity/mastery chips —
+   rather than from a different colour.
+
+   Motion contract: every transition and animation lives inside
+   `@media (prefers-reduced-motion: no-preference)`, so reduced-motion users (and
+   any e2e "no motion" assertion) see a fully static interface. No new fonts, no
+   network requests; JetBrains Mono is already bundled.
+   ========================================================================== */
+
+/* ---- System callouts: keep the DS left rule + tint, add a soft inner glow in
+   the callout's own hue so exam traps / warnings read as deliberate signals,
+   not plain boxes. `--_ink` is set per data-kind by the DS. ---- */
+.ds-callout,
+.ds-alert{box-shadow:inset 3px 0 14px -8px var(--_ink)}
+
+/* ==========================================================================
+   SOC/exam status language — severity / priority / mastery chips, built on the
+   canonical semantic token pairs (ink + soft, asserted by ds:contrast) with a
+   glowing dot. Opt-in utility, shared verbatim with the other apps.
+   ========================================================================== */
+.sev{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font-family:'JetBrains Mono Variable',ui-monospace,monospace;font-weight:700;
+  font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:var(--ds-radius-pill);
+  border:1px solid var(--ds-stroke-strong);color:var(--ds-ink-2);background:transparent}
+.sev::before{content:"";width:8px;height:8px;border-radius:50%;
+  background:currentColor;box-shadow:0 0 8px currentColor}
+.sev-critical{color:var(--ds-danger);border-color:var(--ds-danger);background:var(--ds-danger-soft)}
+.sev-high{color:var(--ds-warning);border-color:var(--ds-warning);background:var(--ds-warning-soft)}
+.sev-medium{color:var(--ds-info);border-color:var(--ds-info);background:var(--ds-info-soft)}
+.sev-low{color:var(--ds-success);border-color:var(--ds-success);background:var(--ds-success-soft)}
+.sev-info{color:var(--ds-violet);border-color:var(--ds-violet);background:var(--ds-violet-soft)}
+
+.mono{font-family:'JetBrains Mono Variable',ui-monospace,monospace}
+
+/* ==========================================================================
+   Motion & focus — full-motion users only; nothing here applies under reduced
+   motion. Adds the family's focus glow and a gentle control affordance without
+   layout shift on the dense study toolbars.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference){
+  /* Focus glow, additive to the canonical focus outline. */
+  .ds-btn:focus-visible,
+  input:focus-visible,select:focus-visible,textarea:focus-visible,
+  [role="button"]:focus-visible{box-shadow:0 0 0 4px var(--ds-accent-soft)}
+
+  /* Gentle hover affordance on secondary buttons, path chips and tabs (not the
+     primary CTA or icon-only toolbar buttons, which stay put in dense rows). */
+  .ds-btn:not(.ds-btn-primary):not(.ds-btn--icon),
+  .ds-tab,.ds-seg{transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease,background-color .14s ease,color .14s ease}
+  .ds-btn:not(.ds-btn-primary):not(.ds-btn--icon):hover:not(:disabled){
+    transform:translateY(-1px);border-color:var(--ds-stroke-strong);
+    box-shadow:0 8px 20px -14px var(--ds-accent)}
+
+  /* Press feedback: every button settles with a quick, tactile scale — an
+     interaction animation, not a layout move. */
+  .ds-btn{transition:transform .1s ease}
+  .ds-btn:active:not(:disabled){transform:translateY(0) scale(.97)}
+
+  /* The primary CTA gets a soft accent pulse on hover to draw the eye. */
+  .ds-btn-primary:hover:not(:disabled){box-shadow:0 0 0 3px var(--ds-accent-soft),0 10px 24px -16px var(--ds-accent)}
+
+  /* Callout rule comes alive on hover for interactive study blocks. */
+  .ds-callout{transition:box-shadow .16s ease}
+  .ds-callout:hover{box-shadow:inset 3px 0 18px -6px var(--_ink)}
+}
