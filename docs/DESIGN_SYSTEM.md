@@ -106,6 +106,22 @@ truncated.
 Card padding follows the nesting level and the content: 20 px for main cards, 16 px for intermediate ones, 12 px for nested
 boxes and 8 px for compact rows; nothing is cropped, content wraps.
 
+**Page standard (kit v2.1.0).** Every primary view uses the same frame and the same head, so the applications read as one
+family:
+
+- Frame: `.ds-page` (same `--ds-content-max` and horizontal padding as `.ds-header-inner`). The content's left edge lines up
+  with the brand mark, its right edge with the last header control. Long text is limited by `max-width` on the text itself,
+  never by narrowing the page.
+- Head: `.ds-page-head` = `.ds-eyebrow` (sentence-case accent kicker, 14 px semibold sans) + `h1.ds-h1` (30 px, 40 px from 1024 px,
+  -0.025em, balanced) + `.ds-lead` (18 px from 640 px, max 62ch); 48 px below the head and above each section head, optional
+  `.ds-page-head-meta`; `.ds-page-head--split` adds page-level tools on the right (`.ds-page-head-actions`). The head is
+  never wrapped in a card and never carries a side rail.
+- Landing view only: `.ds-hero` replaces the page head (one per application): wash, 4 px accent→primary left rail, dotted
+  grid; `.ds-hero-title` (the only display size, 30 → 40 px from 1024 px), `.ds-hero-lead`, `.ds-hero-note`,
+  `.ds-hero-actions` (stacked full width below 640 px). `.ds-hero--split` takes two children, a main column and an `<aside>`.
+- Sections: `.ds-section-head` = `h2.ds-h2` (+ one muted line) (+ a trailing count or action).
+- The header navigation group hugs its tabs (`width: fit-content`); the navigation slot still pushes the tools right.
+
 **Interaction states and action labels.** A selected control (`aria-pressed`, `aria-selected`, `aria-current`) always keeps its
 solid primary fill: hover rules never apply to a selected control and are wrapped in `@media (hover: hover)`, so a tap on a
 touch screen can never leave a sticky grey hover over the selection. Action buttons carry one summarising word ("Copy",
@@ -373,6 +389,19 @@ sono riservati a didascalie, badge ed etichette, e il testo dei contenuti va a c
 
 Il padding delle card segue il livello di annidamento e il contenuto: 20 px per le card principali, 16 px per quelle intermedie,
 12 px per i riquadri annidati e 8 px per le righe compatte; nulla viene tagliato, il contenuto va a capo.
+
+**Standard di pagina (kit v2.1.0).** Ogni vista principale usa la stessa cornice e la stessa intestazione, così le
+applicazioni si leggono come un'unica famiglia: cornice `.ds-page` (stessa larghezza massima e stesso padding orizzontale di
+`.ds-header-inner`: il bordo sinistro del contenuto è allineato al logo, il destro all'ultimo controllo dell'header; i testi
+lunghi si limitano con `max-width` sul testo, mai restringendo la pagina); intestazione `.ds-page-head` = `.ds-eyebrow`
+(occhiello in accento, sans 14 px semibold, senza maiuscoletto) + `h1.ds-h1` (30 px, 40 px da 1024 px, -0,025em) +
+`.ds-lead` (18 px da 640 px, max 62ch), con 48 px di respiro sotto l'intestazione e sopra ogni sezione, con `.ds-page-head-meta` facoltativo e
+`.ds-page-head--split` per gli strumenti di pagina a destra; l'intestazione non sta mai dentro una card né ha barra laterale.
+Solo nella vista di atterraggio `.ds-hero` sostituisce l'intestazione (uno per applicazione): velatura, barra laterale
+accento→primario da 4 px, griglia puntinata; `.ds-hero-title` (unica misura «display», 30 → 40 px da 1024 px),
+`.ds-hero-lead`, `.ds-hero-note`, `.ds-hero-actions` (impilate a tutta larghezza sotto 640 px); `.ds-hero--split` accetta
+due figli, colonna principale e `<aside>`. Sezioni: `.ds-section-head` = `h2.ds-h2` (+ una riga attenuata) (+ conteggio o
+azione in coda). Il gruppo della navigazione nell'header si adatta alle sue schede (`width: fit-content`).
 
 ### Contratto dell'header
 
