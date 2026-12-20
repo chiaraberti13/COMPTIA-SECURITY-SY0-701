@@ -1,4 +1,5 @@
 import ExamScreen from "./components/ExamScreen";
+import ScrollDock from "./components/ScrollDock";
 import { useExamSession } from "./hooks/useExamSession";
 import { assembleExam, availableExamPbqs } from "./exam";
 import React, { useState, useEffect, useEffectEvent, useMemo } from "react";
@@ -897,6 +898,7 @@ export default function App() {
             </button>
           </div>
         )}
+        <ScrollDock scroller="main" />
       </div>
     </MotionConfig>
   );
