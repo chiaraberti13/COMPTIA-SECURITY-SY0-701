@@ -1,0 +1,152 @@
+import { BookOpen, Activity, FileText, Compass, ArrowRight, Target } from "lucide-react";
+import { useLang, type UIKey } from "../i18n";
+import { OFFICIAL_OBJECTIVES } from "../questionObjectives";
+import type { Readiness } from "../readiness";
+import type { StudyAction } from "../studyPaths";
+import type { AppTab } from "./AppHeader";
+import ReadinessPanel from "./ReadinessPanel";
+import StudyPathsPanel from "./StudyPathsPanel";
+
+/**
+ * The Panoramica (Overview) home, aligned with the sibling apps' first section.
+ * It orients a beginner before any study: where to start, a snapshot of
+ * readiness, shortcut cards to the other sections, and — restoring the
+ * per-objective manual the learner expects — an index of every official
+ * SY0-701 objective that jumps straight into that objective's chapter of the
+ * Manual (reusing the shared guide anchors).
+ */
+export default function OverviewPanel({
+  readiness,
+  onTrainObjective,
+  onStudyAction,
+  onNavigate,
+}: {
+  readiness: Readiness;
+  onTrainObjective: (code: string) => void;
+  onStudyAction: (action: StudyAction) => void;
+  onNavigate: (tab: AppTab) => void;
+}) {
+  const { t } = useLang();
+
+  const shortcuts: {
+    tab: AppTab;
+    icon: typeof BookOpen;
+    title: UIKey;
+    desc: UIKey;
+  }[] = [
+    { tab: "studio", icon: BookOpen, title: "ov.cardManualTitle", desc: "ov.cardManualDesc" },
+    { tab: "quiz", icon: Activity, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
+    { tab: "glossary", icon: FileText, title: "ov.cardGlossaryTitle", desc: "ov.cardGlossaryDesc" },
+  ];
+
+  const domainMeta = [1, 2, 3, 4, 5] as const;
+
+  return (
+    <main
+      className="flex-1 overflow-y-auto bg-slate-950 p-3 sm:p-6"
+      id="overview_layout"
+      aria-labelledby="overview_title"
+    >
+      <div className="mx-auto w-full max-w-5xl space-y-6">
+        {/* Intro */}
+        <header className="space-y-2">
+          <div className="flex items-center gap-2 text-cyan-400">
+            <Compass className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider">
+              {t("ov.eyebrow")}
+            </span>
+          </div>
+          <h2 id="overview_title" className="text-2xl font-bold text-slate-100">
+            {t("ov.title")}
+          </h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-400">
+            {t("ov.subtitle")}
+          </p>
+        </header>
+
+        {/* Shortcut cards to the other sections */}
+        <nav aria-label={t("ov.sectionsLabel")} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {shortcuts.map(({ tab, icon: Icon, title, desc }) => (
+            <button
+              key={tab}
+              type="button"
+              id={`overview_card_${tab}`}
+              onClick={() => onNavigate(tab)}
+              className="group flex flex-col items-start gap-2 rounded-lg border border-slate-800 bg-slate-900 p-4 text-left transition-colors hover:border-cyan-500/50 hover:bg-slate-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+            >
+              <span className="flex items-center gap-2 text-cyan-400">
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="text-sm font-bold text-slate-100">{t(title)}</span>
+              </span>
+              <span className="text-sm leading-relaxed text-slate-400">{t(desc)}</span>
+              <span className="mt-auto flex items-center gap-1 text-xs font-mono text-cyan-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                {t("ov.open")}
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
+        </nav>
+
+        {/* Where do I start? */}
+        <StudyPathsPanel defaultOpen={false} onAction={onStudyAction} />
+
+        {/* Readiness snapshot from the saved progress */}
+        <section aria-labelledby="overview_readiness_title" className="space-y-3">
+          <h3 id="overview_readiness_title" className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+            {t("ov.readinessTitle")}
+          </h3>
+          <ReadinessPanel readiness={readiness} onTrainObjective={onTrainObjective} />
+        </section>
+
+        {/* Per-objective manual index: jump straight into the Manual at an objective */}
+        <section
+          aria-labelledby="overview_objectives_title"
+          className="space-y-3 rounded-lg border border-slate-800 bg-slate-900 p-4"
+          id="overview_objectives"
+        >
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-cyan-400">
+              <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <h3 id="overview_objectives_title" className="text-sm font-bold text-slate-100">
+                {t("ov.objectivesTitle")}
+              </h3>
+            </div>
+            <p className="text-sm leading-relaxed text-slate-400">{t("ov.objectivesSubtitle")}</p>
+          </div>
+
+          <div className="space-y-4">
+            {domainMeta.map((domain) => (
+              <div key={domain} className="space-y-2">
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+                  {t(`domainMeta.${domain}.name` as UIKey)}
+                </h4>
+                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {OFFICIAL_OBJECTIVES[domain].map((code) => (
+                    <li key={code}>
+                      <button
+                        type="button"
+                        id={`overview_objective_${code.replace(".", "_")}`}
+                        onClick={() =>
+                          onStudyAction({ kind: "guide", domain, objective: code })
+                        }
+                        className="flex w-full items-start gap-2.5 rounded-md border border-slate-800 bg-slate-950/40 px-3 py-2 text-left transition-colors hover:border-cyan-500/50 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                      >
+                        <span className="shrink-0 font-mono text-xs font-bold text-cyan-400">
+                          {code}
+                        </span>
+                        <span className="min-w-0 flex-1 text-sm leading-snug text-slate-300">
+                          {t(`objective.${code}` as UIKey)}
+                        </span>
+                        <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-600" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

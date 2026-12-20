@@ -1,10 +1,11 @@
-import { Activity, FileText, BookOpen, MessageSquare } from "lucide-react";
+import { Activity, FileText, BookOpen, LayoutGrid, MessageSquare } from "lucide-react";
 import { AppHeader as ShellHeader, Icon, type NavItem } from "../ds";
 import { useLang, type UIKey } from "../i18n";
 
-export type AppTab = "studio" | "quiz" | "glossary";
+export type AppTab = "overview" | "studio" | "quiz" | "glossary";
 
 const TABS: { id: AppTab; label: UIKey; icon: typeof BookOpen }[] = [
+  { id: "overview", label: "tab.overviewShort", icon: LayoutGrid },
   { id: "studio", label: "tab.studioShort", icon: BookOpen },
   { id: "glossary", label: "tab.glossaryShort", icon: FileText },
   { id: "quiz", label: "tab.quizShort", icon: Activity },

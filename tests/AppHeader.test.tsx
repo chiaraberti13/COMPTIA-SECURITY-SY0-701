@@ -59,20 +59,23 @@ describe("AppHeader language switch", () => {
 });
 
 describe("AppHeader navigation", () => {
-  it("keeps AI and language controls outside the three study tabs", () => {
+  it("keeps AI and language controls outside the study tabs", () => {
     renderHeader();
     const tablist = screen.getByRole("tablist");
-    expect(tablist.querySelectorAll('[role="tab"]')).toHaveLength(3);
+    expect(tablist.querySelectorAll('[role="tab"]')).toHaveLength(4);
     expect(tablist.querySelectorAll("button:not([role='tab'])")).toHaveLength(0);
     expect(screen.getByRole("button", { name: "AI Trainer" }).getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByRole("group", { name: "Lingua" })).toBeTruthy();
-    expect(screen.getByRole("tab", { name: "Studio" }).tabIndex).toBe(0);
+    // renderHeader passes activeTab="studio", shown as "Manuale".
+    expect(screen.getByRole("tab", { name: "Manuale" }).tabIndex).toBe(0);
+    expect(screen.getByRole("tab", { name: "Panoramica" }).tabIndex).toBe(-1);
     expect(screen.getByRole("tab", { name: "Esame" }).tabIndex).toBe(-1);
   });
 
   it("moves focus and activates adjacent or endpoint tabs from the keyboard", () => {
     const change = vi.fn();
     renderHeader(change);
+    // Tab order: Panoramica (overview), Manuale (studio), Glossario (glossary), Esame (quiz).
     const tabs = screen.getAllByRole("tab");
     const last = tabs.length - 1;
     tabs[0].focus();
@@ -81,12 +84,12 @@ describe("AppHeader navigation", () => {
     expect(change).toHaveBeenLastCalledWith("quiz");
     fireEvent.keyDown(tabs[last], { key: "ArrowRight" });
     expect(document.activeElement).toBe(tabs[0]);
-    expect(change).toHaveBeenLastCalledWith("studio");
+    expect(change).toHaveBeenLastCalledWith("overview");
     fireEvent.keyDown(tabs[0], { key: "End" });
     expect(document.activeElement).toBe(tabs[last]);
     fireEvent.keyDown(tabs[last], { key: "Home" });
     expect(document.activeElement).toBe(tabs[0]);
     fireEvent.click(tabs[1]);
-    expect(change).toHaveBeenLastCalledWith("glossary");
+    expect(change).toHaveBeenLastCalledWith("studio");
   });
 });

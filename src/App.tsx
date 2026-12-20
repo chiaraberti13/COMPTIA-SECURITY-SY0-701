@@ -33,6 +33,7 @@ import NewQuestionsModal from "./components/NewQuestionsModal";
 import AppHeader, { type AppTab } from "./components/AppHeader";
 import ChecklistSidebar from "./components/ChecklistSidebar";
 import StudyContent from "./components/StudyContent";
+import OverviewPanel from "./components/OverviewPanel";
 import PbqScreen from "./components/PbqScreen";
 import { usePbqSession } from "./hooks/usePbqSession";
 import { getPbqScenarios } from "./localizedPbq";
@@ -106,7 +107,8 @@ export default function App() {
   );
 
   // Navigation & General App State
-  const [activeTab, setActiveTab] = useState<AppTab>("studio");
+  // Panoramica (Overview) is the home: it orients a beginner before any study.
+  const [activeTab, setActiveTab] = useState<AppTab>("overview");
   // Inside the Simulator tab: the full timed exam, or the PBQ practice drill
   // (the former standalone "Pratica" tab, folded in here).
   const [simMode, setSimMode] = useState<"exam" | "practice">("exam");
@@ -645,6 +647,16 @@ export default function App() {
           className="flex-1 flex overflow-hidden relative"
           id="main_split_layout"
         >
+          {/* TAB 0: PANORAMICA (home / overview) */}
+          {activeTab === "overview" && (
+            <OverviewPanel
+              readiness={readiness}
+              onTrainObjective={handleTrainObjective}
+              onStudyAction={runStudyAction}
+              onNavigate={setActiveTab}
+            />
+          )}
+
           {/* TAB 1: STUDIO & CHECKLIST */}
           {activeTab === "studio" && (
             <div

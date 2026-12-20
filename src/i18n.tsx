@@ -178,17 +178,39 @@ const it = {
 
   // Header
   "header.subtitle": "Senior Cybersecurity Trainer Interface v4.2",
-  "tab.studio": "Checklist & Studio",
+  "tab.overview": "Panoramica",
+  "tab.studio": "Manuale di studio",
   "tab.glossary": "Glossario SY0-701",
   "tab.quiz": "Esame simulato",
   "tab.aiTrainer": "AI Trainer",
-  "tab.studioShort": "Studio",
+  "tab.overviewShort": "Panoramica",
+  "tab.studioShort": "Manuale",
   "tab.glossaryShort": "Glossario",
   "tab.quizShort": "Esame",
   "sim.modeSwitcher": "Modalità esame: simulazione o pratica PBQ",
   "sim.modeExam": "Simulazione",
   "sim.modePractice": "Pratica PBQ",
   "tab.aiShort": "Trainer AI",
+  // Panoramica (home)
+  "ov.eyebrow": "Da qui si comincia",
+  "ov.title": "Panoramica del percorso",
+  "ov.subtitle":
+    "Il tuo punto di partenza per la CompTIA Security+ SY0-701: scegli da dove iniziare, controlla la tua preparazione e apri il manuale direttamente sull'obiettivo che ti interessa.",
+  "ov.sectionsLabel": "Sezioni dell'app",
+  "ov.open": "Apri",
+  "ov.cardManualTitle": "Manuale di studio",
+  "ov.cardManualDesc":
+    "Guida ragionata dei cinque domini, obiettivo per obiettivo, con concetti, confronti e trappole d'esame.",
+  "ov.cardExamTitle": "Esame",
+  "ov.cardExamDesc":
+    "Simulazione d'esame a tempo e verifica mirata con quiz per obiettivo, ripasso e scenari pratici (PBQ).",
+  "ov.cardGlossaryTitle": "Glossario",
+  "ov.cardGlossaryDesc":
+    "Termini e acronimi SY0-701 spiegati, con flashcard per memorizzarli.",
+  "ov.readinessTitle": "La tua preparazione",
+  "ov.objectivesTitle": "Manuale per obiettivo",
+  "ov.objectivesSubtitle":
+    "Ogni voce apre il manuale sul capitolo dell'obiettivo ufficiale corrispondente.",
   "lang.switchTo": "English",
   "lang.label": "Lingua",
   "lang.loadingDataset": "Caricamento contenuti...",
@@ -768,17 +790,39 @@ const en: Record<UIKey, string> = {
 
   // Header
   "header.subtitle": "Senior Cybersecurity Trainer Interface v4.2",
-  "tab.studio": "Checklist & Study",
+  "tab.overview": "Overview",
+  "tab.studio": "Study manual",
   "tab.glossary": "SY0-701 Glossary",
   "tab.quiz": "Simulated exam",
   "tab.aiTrainer": "AI Trainer",
-  "tab.studioShort": "Study",
+  "tab.overviewShort": "Overview",
+  "tab.studioShort": "Manual",
   "tab.glossaryShort": "Glossary",
   "tab.quizShort": "Exam",
   "sim.modeSwitcher": "Exam mode: simulation or PBQ practice",
   "sim.modeExam": "Simulation",
   "sim.modePractice": "PBQ practice",
   "tab.aiShort": "AI Trainer",
+  // Overview (home)
+  "ov.eyebrow": "Start here",
+  "ov.title": "Study overview",
+  "ov.subtitle":
+    "Your starting point for CompTIA Security+ SY0-701: choose where to begin, check your readiness, and open the manual straight at the objective you need.",
+  "ov.sectionsLabel": "App sections",
+  "ov.open": "Open",
+  "ov.cardManualTitle": "Study manual",
+  "ov.cardManualDesc":
+    "A reasoned guide to the five domains, objective by objective, with concepts, comparisons and exam traps.",
+  "ov.cardExamTitle": "Exam",
+  "ov.cardExamDesc":
+    "Timed exam simulation and focused practice with per-objective quizzes, review and hands-on scenarios (PBQ).",
+  "ov.cardGlossaryTitle": "Glossary",
+  "ov.cardGlossaryDesc":
+    "SY0-701 terms and acronyms explained, with flashcards to memorize them.",
+  "ov.readinessTitle": "Your readiness",
+  "ov.objectivesTitle": "Manual by objective",
+  "ov.objectivesSubtitle":
+    "Each entry opens the manual at the chapter for the matching official objective.",
   "lang.switchTo": "Italiano",
   "lang.label": "Language",
   "lang.loadingDataset": "Loading content...",
