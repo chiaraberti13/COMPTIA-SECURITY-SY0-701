@@ -308,7 +308,7 @@ function Feedback({ session }: { session: PbqSession }) {
   const grade = session.grade!;
   const last = session.index === session.scenarios.length - 1;
   return (
-    <div className="space-y-4" id="pbq_feedback">
+    <div className="space-y-4 cs-reveal" id="pbq_feedback">
       <p className="sr-only" role="status" aria-live="polite" id="pbq_feedback_announcer">
         {grade.passed ? t("pbq.allCorrect") : t("pbq.scoreLine", { correct: grade.correct, total: grade.total })}
       </p>

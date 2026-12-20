@@ -146,7 +146,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
 
       {/* Feedback Box & Next Actions */}
       {showFeedback ? (
-        <div className="space-y-4" id="quiz_feedback_box">
+        <div className="space-y-4 cs-reveal" id="quiz_feedback_box">
           <div className={`p-4 rounded border ${isSelectionCorrect(activeQuestions[currentQuestionIndex], selectedOptions) ? "bg-emerald-500/[0.02] border-emerald-500/20 text-slate-300" : "bg-rose-500/[0.02] border-rose-500/20 text-slate-300"}`} id="quiz_feedback_details">
             <h3 className="text-xs font-mono font-bold uppercase mb-2 tracking-wider flex items-center gap-1.5 text-slate-200">
               {isSelectionCorrect(activeQuestions[currentQuestionIndex], selectedOptions) ? (
