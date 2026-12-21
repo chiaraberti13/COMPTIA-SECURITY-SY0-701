@@ -32,12 +32,12 @@ export default function ScrollDock({ scroller }: { scroller?: string } = {}) {
     // Capture phase catches scrolls from an inner container too (scroll does not bubble).
     document.addEventListener("scroll", update, true);
     window.addEventListener("resize", update, { passive: true });
-    const ro = new ResizeObserver(update);
-    ro.observe(document.documentElement);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    ro?.observe(document.documentElement);
     return () => {
       document.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
-      ro.disconnect();
+      ro?.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scroller]);
