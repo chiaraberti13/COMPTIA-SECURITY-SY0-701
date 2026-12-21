@@ -31,7 +31,6 @@ export default function AppHeader({ activeTab, onTabChange, sidebarOpen, onToggl
   return (
     <ShellHeader
       id="app_header"
-      fluid
       lang={lang}
       onLangChange={setLang}
       langDisabled={{ en: isLoadingLang }}
