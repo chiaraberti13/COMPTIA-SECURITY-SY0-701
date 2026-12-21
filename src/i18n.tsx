@@ -178,12 +178,12 @@ const it = {
 
   // Header
   "header.subtitle": "Senior Cybersecurity Trainer Interface v4.2",
-  "tab.overview": "Panoramica",
+  "tab.overview": "Dashboard",
   "tab.studio": "Manuale di studio",
   "tab.glossary": "Glossario SY0-701",
   "tab.quiz": "Esame simulato",
   "tab.aiTrainer": "AI Trainer",
-  "tab.overviewShort": "Panoramica",
+  "tab.overviewShort": "Dashboard",
   "tab.studioShort": "Manuale",
   "tab.glossaryShort": "Glossario",
   "tab.quizShort": "Esame",
@@ -792,12 +792,12 @@ const en: Record<UIKey, string> = {
 
   // Header
   "header.subtitle": "Senior Cybersecurity Trainer Interface v4.2",
-  "tab.overview": "Overview",
+  "tab.overview": "Dashboard",
   "tab.studio": "Study manual",
   "tab.glossary": "SY0-701 Glossary",
   "tab.quiz": "Simulated exam",
   "tab.aiTrainer": "AI Trainer",
-  "tab.overviewShort": "Overview",
+  "tab.overviewShort": "Dashboard",
   "tab.studioShort": "Manual",
   "tab.glossaryShort": "Glossary",
   "tab.quizShort": "Exam",

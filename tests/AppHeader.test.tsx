@@ -68,14 +68,14 @@ describe("AppHeader navigation", () => {
     expect(screen.getByRole("group", { name: "Lingua" })).toBeTruthy();
     // renderHeader passes activeTab="studio", shown as "Manuale".
     expect(screen.getByRole("tab", { name: "Manuale" }).tabIndex).toBe(0);
-    expect(screen.getByRole("tab", { name: "Panoramica" }).tabIndex).toBe(-1);
+    expect(screen.getByRole("tab", { name: "Dashboard" }).tabIndex).toBe(-1);
     expect(screen.getByRole("tab", { name: "Esame" }).tabIndex).toBe(-1);
   });
 
   it("moves focus and activates adjacent or endpoint tabs from the keyboard", () => {
     const change = vi.fn();
     renderHeader(change);
-    // Tab order: Panoramica (overview), Manuale (studio), Glossario (glossary), Esame (quiz).
+    // Tab order: Dashboard (overview), Manuale (studio), Glossario (glossary), Esame (quiz).
     const tabs = screen.getAllByRole("tab");
     const last = tabs.length - 1;
     tabs[0].focus();
