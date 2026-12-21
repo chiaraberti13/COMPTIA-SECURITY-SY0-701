@@ -42,7 +42,6 @@ export default function AppHeader({ activeTab, onTabChange, sidebarOpen, onToggl
         title: "CompTIA Security+ SY0-701",
         titleAs: "h1",
         titleId: "header_title",
-        subtitle: t("header.subtitle"),
       }}
       items={items}
       navVariant="tabs"
