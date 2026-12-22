@@ -24,7 +24,7 @@ export default function AiTrainerPanel({
   open: boolean;
   onClose: () => void;
   chat: AiChat;
-  offline: OfflineStudy;
+  offline?: OfflineStudy;
 }) {
   const { t } = useLang();
   const online = useOnline();
@@ -83,7 +83,7 @@ export default function AiTrainerPanel({
           {!online && <p id="ai_offline_notice" role="status" className="px-4 py-2 text-sm text-amber-200 bg-slate-950">{t("offline.ai")}</p>}
 
           {/* Offline-study readiness flag (moved here from the app footer). */}
-          <OfflineStatus offline={offline} />
+          {offline && <OfflineStatus offline={offline} />}
 
           {/* Chat messages */}
           <div

@@ -1,5 +1,5 @@
-import { Activity, FileText, BookOpen, LayoutGrid, MessageSquare } from "lucide-react";
-import { AppHeader as ShellHeader, Icon, type NavItem } from "../ds";
+import { ClipboardCheck, Library, BookOpen, LayoutGrid } from "lucide-react";
+import { AppHeader as ShellHeader, type NavItem } from "../ds";
 import { useLang, type UIKey } from "../i18n";
 
 export type AppTab = "overview" | "studio" | "quiz" | "glossary";
@@ -7,16 +7,16 @@ export type AppTab = "overview" | "studio" | "quiz" | "glossary";
 const TABS: { id: AppTab; label: UIKey; icon: typeof BookOpen }[] = [
   { id: "overview", label: "tab.overviewShort", icon: LayoutGrid },
   { id: "studio", label: "tab.studioShort", icon: BookOpen },
-  { id: "glossary", label: "tab.glossaryShort", icon: FileText },
-  { id: "quiz", label: "tab.quizShort", icon: Activity },
+  { id: "quiz", label: "tab.quizShort", icon: ClipboardCheck },
+  { id: "glossary", label: "tab.glossaryShort", icon: Library },
 ];
 
 /** Studio shell header: brand · tabs · AI trainer · IT|EN · sun|moon · hamburger. */
-export default function AppHeader({ activeTab, onTabChange, sidebarOpen, onToggleSidebar }: {
+export default function AppHeader({ activeTab, onTabChange }: {
   activeTab: AppTab;
   onTabChange: (tab: AppTab) => void;
-  sidebarOpen: boolean;
-  onToggleSidebar: () => void;
+  sidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
 }) {
   const { t, lang, setLang, isLoadingLang } = useLang();
   const items: NavItem[] = TABS.map(({ id, label, icon }) => ({
@@ -45,19 +45,6 @@ export default function AppHeader({ activeTab, onTabChange, sidebarOpen, onToggl
       items={items}
       navVariant="tabs"
       navLabel={t("a11y.mainNavigation")}
-      actions={
-        <button
-          id="toggle_sidebar_btn"
-          type="button"
-          className="ds-btn"
-          aria-label={t("tab.aiTrainer")}
-          aria-pressed={sidebarOpen}
-          onClick={onToggleSidebar}
-        >
-          <Icon icon={MessageSquare} />
-          <span className="ds-btn-label">{t("tab.aiShort")}</span>
-        </button>
-      }
     />
   );
 }

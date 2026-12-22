@@ -186,7 +186,7 @@ const it = {
   "tab.overviewShort": "Dashboard",
   "tab.studioShort": "Manuale",
   "tab.glossaryShort": "Glossario",
-  "tab.quizShort": "Esame",
+  "tab.quizShort": "Verifica",
   "sim.modeSwitcher": "Modalità esame: simulazione o pratica PBQ",
   "sim.modeExam": "Simulazione",
   "sim.modePractice": "Pratica PBQ",
@@ -201,7 +201,7 @@ const it = {
   "ov.cardManualTitle": "Manuale di studio",
   "ov.cardManualDesc":
     "Guida ragionata dei cinque domini, obiettivo per obiettivo, con concetti, confronti e trappole d'esame.",
-  "ov.cardExamTitle": "Esame",
+  "ov.cardExamTitle": "Verifica",
   "ov.cardExamDesc":
     "Simulazione d'esame a tempo e verifica mirata con quiz per obiettivo, ripasso e scenari pratici (PBQ).",
   "ov.cardGlossaryTitle": "Glossario",
@@ -800,7 +800,7 @@ const en: Record<UIKey, string> = {
   "tab.overviewShort": "Dashboard",
   "tab.studioShort": "Manual",
   "tab.glossaryShort": "Glossary",
-  "tab.quizShort": "Exam",
+  "tab.quizShort": "Assessment",
   "sim.modeSwitcher": "Exam mode: simulation or PBQ practice",
   "sim.modeExam": "Simulation",
   "sim.modePractice": "PBQ practice",
@@ -815,7 +815,7 @@ const en: Record<UIKey, string> = {
   "ov.cardManualTitle": "Study manual",
   "ov.cardManualDesc":
     "A reasoned guide to the five domains, objective by objective, with concepts, comparisons and exam traps.",
-  "ov.cardExamTitle": "Exam",
+  "ov.cardExamTitle": "Assessment",
   "ov.cardExamDesc":
     "Timed exam simulation and focused practice with per-objective quizzes, review and hands-on scenarios (PBQ).",
   "ov.cardGlossaryTitle": "Glossary",

@@ -49,39 +49,39 @@ describe("AppHeader language switch", () => {
   it("translates the interface in place", async () => {
     const onTabChange = vi.fn();
     const { en } = renderHeader(onTabChange);
-    const tabs = () => screen.getAllByRole("button").map((b) => b.textContent?.trim() ?? "");
+    const tabs = () => screen.getAllByRole("tab").map((b) => b.textContent?.trim() ?? "");
     const italian = tabs();
     fireEvent.click(en);
     await waitFor(() => expect(en.getAttribute("aria-pressed")).toBe("true"));
     expect(tabs()).not.toEqual(italian);
-    expect(tabs()).toContain("EN");
+    expect(tabs()).toContain("Assessment");
   });
 });
 
 describe("AppHeader navigation", () => {
-  it("keeps AI and language controls outside the study tabs", () => {
+  it("keeps language controls outside the study tabs and removes the persistent AI button", () => {
     renderHeader();
     const tablist = screen.getByRole("tablist");
     expect(tablist.querySelectorAll('[role="tab"]')).toHaveLength(4);
     expect(tablist.querySelectorAll("button:not([role='tab'])")).toHaveLength(0);
-    expect(screen.getByRole("button", { name: "AI Trainer" }).getAttribute("aria-pressed")).toBe("false");
+    expect(screen.queryByRole("button", { name: "AI Trainer" })).toBeNull();
     expect(screen.getByRole("group", { name: "Lingua" })).toBeTruthy();
     // renderHeader passes activeTab="studio", shown as "Manuale".
     expect(screen.getByRole("tab", { name: "Manuale" }).tabIndex).toBe(0);
     expect(screen.getByRole("tab", { name: "Dashboard" }).tabIndex).toBe(-1);
-    expect(screen.getByRole("tab", { name: "Esame" }).tabIndex).toBe(-1);
+    expect(screen.getByRole("tab", { name: "Verifica" }).tabIndex).toBe(-1);
   });
 
   it("moves focus and activates adjacent or endpoint tabs from the keyboard", () => {
     const change = vi.fn();
     renderHeader(change);
-    // Tab order: Dashboard (overview), Manuale (studio), Glossario (glossary), Esame (quiz).
+    // Tab order: Dashboard (overview), Manuale (studio), Verifica (quiz), Glossario (glossary).
     const tabs = screen.getAllByRole("tab");
     const last = tabs.length - 1;
     tabs[0].focus();
     fireEvent.keyDown(tabs[0], { key: "ArrowLeft" });
     expect(document.activeElement).toBe(tabs[last]);
-    expect(change).toHaveBeenLastCalledWith("quiz");
+    expect(change).toHaveBeenLastCalledWith("glossary");
     fireEvent.keyDown(tabs[last], { key: "ArrowRight" });
     expect(document.activeElement).toBe(tabs[0]);
     expect(change).toHaveBeenLastCalledWith("overview");

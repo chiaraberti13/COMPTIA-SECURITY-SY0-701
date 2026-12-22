@@ -10,8 +10,6 @@ import {
   HelpCircle,
   ArrowRight,
   Info,
-  ArrowUp,
-  ArrowDown,
   Link2,
 } from "lucide-react";
 import type { Subtopic } from "../types";
@@ -92,38 +90,14 @@ export default function StudyContent({
     }
   }, [selectedSubtopic]);
 
-  // Scroll study panel to top/bottom
-  const scrollToPanelTop = () => {
-    if (studyPanelRef.current) {
-      try {
-        studyPanelRef.current.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (e) {
-        studyPanelRef.current.scrollTop = 0;
-      }
-    }
-  };
-
-  const scrollToPanelBottom = () => {
-    if (studyPanelRef.current) {
-      try {
-        studyPanelRef.current.scrollTo({
-          top: studyPanelRef.current.scrollHeight,
-          behavior: "smooth",
-        });
-      } catch (e) {
-        studyPanelRef.current.scrollTop = studyPanelRef.current.scrollHeight;
-      }
-    }
-  };
-
   return (
     <div
-      className="flex-none h-full md:flex-1 md:min-w-0 flex flex-col overflow-hidden relative"
+      className="min-w-0 relative"
       id="study_panel_wrapper"
     >
       <main
         ref={studyPanelRef}
-        className="flex-1 overflow-y-auto bg-slate-950 p-4 sm:p-8 pb-24"
+        className="bg-slate-950 p-4 sm:p-8 pb-24"
         id="study_panel"
       >
         <div
@@ -159,15 +133,9 @@ export default function StudyContent({
 
           return (
             <div
-              className="max-w-3xl mx-auto space-y-8"
+              className="max-w-5xl mx-auto space-y-8"
               id="study_content_container"
             >
-              {/* "Where do I start?": open until the learner has any progress. */}
-              <StudyPathsPanel
-                defaultOpen={isNewLearner}
-                onAction={runStudyAction}
-              />
-
               {/* Domain-level learning guide: orientation before individual concepts. */}
               <DomainGuidePanel
                 guide={DOMAIN_GUIDE}
@@ -175,9 +143,6 @@ export default function StudyContent({
                 onAction={runStudyAction}
                 glossaryIndex={GLOSSARY_INDEX}
               />
-
-              {/* Portfolio mode: sanitized, professionally reusable write-ups from the labs. */}
-              <PortfolioPanel onAction={runStudyAction} />
 
               {/* Topic Header Card */}
               <div
@@ -538,33 +503,20 @@ export default function StudyContent({
                   );
                 })}
               </div>
+              {/* "Where do I start?": open until the learner has any progress. */}
+              <StudyPathsPanel
+                defaultOpen={isNewLearner}
+                onAction={runStudyAction}
+              />
+
+              {/* Portfolio mode: sanitized, professionally reusable write-ups from the labs. */}
+              <PortfolioPanel onAction={runStudyAction} />
+
             </div>
           );
         })()}
       </main>
 
-      {/* Pulsanti di scorrimento rapido (Su/Giù) */}
-      <div
-        className="absolute bottom-6 right-6 flex flex-col gap-2.5 z-30"
-        id="scroll_controls"
-      >
-        <button
-          onClick={scrollToPanelTop}
-          className="ds-btn"
-          title={t("study.scrollTop")}
-          aria-label={t("study.scrollTop")}
-        >
-          <ArrowUp className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
-        </button>
-        <button
-          onClick={scrollToPanelBottom}
-          className="ds-btn"
-          title={t("study.scrollBottom")}
-          aria-label={t("study.scrollBottom")}
-        >
-          <ArrowDown className="w-5 h-5 transition-transform group-hover:translate-y-0.5" />
-        </button>
-      </div>
     </div>
   );
 }

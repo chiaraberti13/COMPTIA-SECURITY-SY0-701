@@ -1,5 +1,6 @@
 import { BookOpen, Activity, FileText, Compass, ArrowRight, Target } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
+import { getDomainTopics, getDomainQuestions } from "../localizedData";
 import { OFFICIAL_OBJECTIVES } from "../questionObjectives";
 import type { Readiness } from "../readiness";
 import type { StudyAction } from "../studyPaths";
@@ -26,7 +27,7 @@ export default function OverviewPanel({
   onStudyAction: (action: StudyAction) => void;
   onNavigate: (tab: AppTab) => void;
 }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const shortcuts: {
     tab: AppTab;
@@ -47,23 +48,31 @@ export default function OverviewPanel({
       id="overview_layout"
       aria-labelledby="overview_title"
     >
-      <div className="mx-auto w-full max-w-5xl space-y-6">
+      <div className="mx-auto w-full max-w-7xl space-y-6">
         {/* Intro */}
-        <header className="space-y-2">
+        <header className="ds-hero">
           <div className="flex items-center gap-2 text-cyan-400">
             <Compass className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider">
               {t("ov.eyebrow")}
             </span>
           </div>
-          <h2 id="overview_title" className="text-2xl font-bold text-slate-100">
+          <h2 id="overview_title" className="ds-hero-title">
             {t("ov.title")}
           </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-400">
+          <p className="ds-hero-lead">
             {t("ov.subtitle")}
           </p>
         </header>
 
+        <div className="cs-kpis">
+          {[
+            [domainMeta.length, lang === "it" ? "Domini" : "Domains"],
+            [Object.values(OFFICIAL_OBJECTIVES).flat().length, lang === "it" ? "Obiettivi" : "Objectives"],
+            [domainMeta.reduce((n, d) => n + getDomainTopics(d, lang).reduce((a, g) => a + g.subtopics.length, 0), 0), lang === "it" ? "Concetti" : "Concepts"],
+            [domainMeta.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0), lang === "it" ? "Domande" : "Questions"]
+          ].map(([value, name]) => <div key={name}><strong>{value}</strong><span>{name}</span></div>)}
+        </div>
         {/* Shortcut cards to the other sections */}
         <nav aria-label={t("ov.sectionsLabel")} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {shortcuts.map(({ tab, icon: Icon, title, desc }) => (

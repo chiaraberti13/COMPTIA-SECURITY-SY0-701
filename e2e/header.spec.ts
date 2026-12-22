@@ -7,7 +7,7 @@ import { test, expect } from "@playwright/test";
 // rightmost control.
 const ALWAYS_COMPACT_PX = 768;
 const ALWAYS_INLINE_PX = 1280;
-const always = ["toggle_sidebar_btn", "lang_btn_it", "lang_btn_en"];
+const always = ["lang_btn_it", "lang_btn_en"];
 const tabs = ["tab_btn_studio", "tab_btn_glossary", "tab_btn_quiz"];
 
 // Notebook widths straddle the collapse breakpoint, where the header must neither wrap,
@@ -151,17 +151,17 @@ test("header navigation works by keyboard with visible selected state and access
   await page.goto("/");
   await page.locator("#tab_btn_studio").focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#tab_btn_glossary")).toBeFocused();
-  await expect(page.locator("#tab_btn_glossary")).toHaveAttribute(
+  await expect(page.locator("#tab_btn_quiz")).toBeFocused();
+  await expect(page.locator("#tab_btn_quiz")).toHaveAttribute(
     "aria-selected",
     "true",
   );
-  await expect(page.locator("#glossary_root")).toBeVisible();
-  await page.keyboard.press("End");
-  await expect(page.locator("#tab_btn_quiz")).toBeFocused();
   await expect(page.locator("#quiz_layout")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.locator("#tab_btn_glossary")).toBeFocused();
+  await expect(page.locator("#glossary_root")).toBeVisible();
   await page.keyboard.press("Tab");
-  await expect(page.locator("#toggle_sidebar_btn")).toBeFocused();
+  await expect(page.locator("#lang_btn_it")).toBeFocused();
   const { violations } = await new AxeBuilder({ page })
     .include("#app_header")
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

@@ -103,3 +103,22 @@
   .ds-header-nav .ds-tab{ padding-left: 7px; padding-right: 7px; }
   .ds-header-utilities .ds-btn-label{ display: none; }
 }
+
+/* Unified manual layout: no permanent side rail; all original concept content stays mounted in the index. */
+.cs-manual-shell { max-width: 76rem; margin: auto; padding: 1.25rem 1rem 0; }
+.cs-domain-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .75rem; }
+.cs-domain-card { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:.6rem; padding:1rem; border:1px solid var(--ds-stroke); border-radius:var(--ds-radius-card); color:var(--ds-ink); background:linear-gradient(125deg,var(--ds-accent-soft),transparent 80%),var(--ds-surface); cursor:pointer; }
+.cs-domain-card strong { font-size:1rem; line-height:1.35; }
+.cs-domain-card > span:last-child { color:var(--ds-ink-muted); font-size:.8rem; }
+.cs-domain-card[aria-pressed=true] { border-color:var(--ds-accent); outline:2px solid var(--ds-accent); outline-offset:-2px; }
+.cs-domain-weight { font-weight:700; color:var(--ds-accent); }
+.cs-manual-toolbar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-start; margin-top:1rem; }
+.cs-manual-index { flex:1 1 16rem; background:var(--ds-surface); border:1px solid var(--ds-stroke); border-radius:var(--ds-radius-card); min-width:0; }
+.cs-manual-index summary { cursor:pointer; padding:.75rem 1rem; font-weight:600; }
+.cs-manual-index #checklist_sidebar { width:100%; height:auto; border:0; }
+.cs-manual-index #checklist_topics_list { max-height:24rem; overflow:auto; }
+.cs-kpis { display:grid; gap:.65rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+.cs-kpis > div { background:var(--ds-surface); border:1px solid var(--ds-stroke); border-radius:var(--ds-radius-card); padding:1rem; display:grid; }
+.cs-kpis strong { font-size:1.65rem; font-variant-numeric:tabular-nums; color:var(--ds-accent); }
+.cs-kpis span { color:var(--ds-ink-muted); font-size:.8rem; }
+@media(prefers-reduced-motion:no-preference){.cs-domain-card{transition:transform .18s,border-color .18s,box-shadow .18s}.cs-domain-card:hover{transform:translateY(-3px);border-color:var(--ds-accent);box-shadow:var(--ds-shadow-card)}}

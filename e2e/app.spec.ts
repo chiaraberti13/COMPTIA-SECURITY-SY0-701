@@ -7,6 +7,7 @@ const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 async function openApp(page: Page) {
   await page.goto("/");
+  await openTab(page, "studio");
   await expect(page.locator("#domain_guide_1")).toBeVisible();
   // The bundled fonts use font-display: swap, so the layout reflows when they
   // arrive: a click aimed before the swap can land beside its button.
@@ -114,12 +115,12 @@ test.describe("layout: main menu", () => {
     if (wide) {
       const nav = page.locator("#app_header .ds-header-nav");
       expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
-      for (const id of ["#tab_btn_studio", "#tab_btn_glossary", "#tab_btn_quiz", "#toggle_sidebar_btn", "#lang_btn_en"]) {
+      for (const id of ["#tab_btn_studio", "#tab_btn_glossary", "#tab_btn_quiz", "#lang_btn_en"]) {
         await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
       }
       await expect(page.getByRole("tab", { name: /Glossario/ })).toBeVisible();
     } else {
-      for (const id of ['[data-ds="menu-button"]', "#toggle_sidebar_btn", "#lang_btn_en"]) {
+      for (const id of ['[data-ds="menu-button"]', "#lang_btn_en"]) {
         await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
       }
       await page.locator('[data-ds="menu-button"]').click();
@@ -303,7 +304,7 @@ test.describe("AI transparency", () => {
   test("the AI Trainer always shows its limits and a privacy warning", async ({ page }) => {
     await openApp(page);
     // The panel starts open on wide screens and closed on phones.
-    if (!(await page.locator("#ai_sidebar").isVisible())) await page.locator("#toggle_sidebar_btn").click();
+    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
     await expect(page.locator("#ai_disclaimer")).toContainText("possono contenere errori");
     await expect(page.locator("#ai_disclaimer")).toContainText("dati personali");
   });
@@ -472,7 +473,7 @@ test.describe("AI access code", () => {
     });
 
     await openApp(page);
-    if (!(await page.locator("#ai_sidebar").isVisible())) await page.locator("#toggle_sidebar_btn").click();
+    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
     await expect(page.locator("#ai_access_form")).toHaveCount(0);
 
     await page.locator("#chat_text_input").fill("Che cos'è l'ALE?");
@@ -537,7 +538,7 @@ test.describe("AI output is untrusted", () => {
     await page.route("**/api/chat", (route) => route.fulfill({ status: 200, json: { reply: hostile } }));
 
     await openApp(page);
-    if (!(await page.locator("#ai_sidebar").isVisible())) await page.locator("#toggle_sidebar_btn").click();
+    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
     await page.locator("#chat_text_input").fill("Explain XSS");
     await page.locator("#chat_submit_btn").click();
 
@@ -551,7 +552,7 @@ test.describe("AI output is untrusted", () => {
     await page.route("**/api/chat", (route) => route.fulfill({ status: 200, json: { reply: { html: "<b>x</b>" } } }));
 
     await openApp(page);
-    if (!(await page.locator("#ai_sidebar").isVisible())) await page.locator("#toggle_sidebar_btn").click();
+    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
     await page.locator("#chat_text_input").fill("Explain XSS");
     await page.locator("#chat_submit_btn").click();
 

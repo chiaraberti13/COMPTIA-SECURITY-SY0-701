@@ -9,7 +9,7 @@ import {initTheme} from './ds';
 
 // Upgrade progress saved by an older version before any component reads it.
 migrateStorage();
-// Theme: saved choice, else the system preference (public/ds-theme-init.js already did the first paint).
+// Theme: saved choice, else Light (public/ds-theme-init.js already did the first paint).
 initTheme();
 
 createRoot(document.getElementById('root')!).render(

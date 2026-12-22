@@ -32,6 +32,7 @@ import RemediationScreen from "./components/RemediationScreen";
 import QuizQuestionScreen from "./components/QuizQuestionScreen";
 import NewQuestionsModal from "./components/NewQuestionsModal";
 import AppHeader, { type AppTab } from "./components/AppHeader";
+import OfflineStatus from "./components/OfflineStatus";
 import ChecklistSidebar from "./components/ChecklistSidebar";
 import StudyContent from "./components/StudyContent";
 import OverviewPanel from "./components/OverviewPanel";
@@ -132,9 +133,7 @@ export default function App() {
   );
   // The AI panel is 380px wide: opening it by default on a phone would leave
   // no room for the content it is supposed to comment on.
-  const [sidebarOpen, setSidebarOpen] = useState(
-    () => typeof window === "undefined" || window.innerWidth >= 1024,
-  );
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // The AI Trainer conversation, shared by the panel, the study view and the glossary.
   const chat = useAiChat();
@@ -541,6 +540,21 @@ export default function App() {
   };
 
   /** Performs the jump behind a step of the "Where do I start?" paths. */
+  const openDomainPractice = (domain: 1 | 2 | 3 | 4 | 5) => {
+    setActiveTab("quiz");
+    // Never discard a running quiz, exam or PBQ when opening a manual link.
+    if ((exam.items.length > 0 && !exam.completed) ||
+        (quizStarted && !quizCompleted) ||
+        (simMode === "practice" && pbq.started && !pbq.finished)) {
+      setToast(lang === "it" ? "Completa la sessione in corso prima di iniziare una nuova esercitazione." : "Finish the current session before starting new practice.");
+      return;
+    }
+    if (exam.items.length > 0) exam.exit();
+    setup.applyCounts(Object.fromEntries([1, 2, 3, 4, 5].map(d => [d, d === domain ? Math.min(10, maxQuestionsByDomain[d]) : 0])));
+    setSimMode("exam");
+    beginQuizRun(shuffle(getDomainQuestions(domain, lang)).slice(0, 10));
+  };
+
   const runStudyAction = (action: StudyAction) => {
     switch (action.kind) {
       case "guide": {
@@ -660,12 +674,34 @@ export default function App() {
 
           {/* TAB 1: STUDIO & CHECKLIST */}
           {activeTab === "studio" && (
-            <div
-              className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden w-full md:h-full"
-              id="studio_layout"
-            >
-              {/* Left Sidebar Checklist Tree - Sleek Interface Style */}
-              <ChecklistSidebar study={study} domainTopics={STUDY_TOPICS} />
+            <div className="flex-1 min-w-0 overflow-y-auto" id="studio_layout">
+              <div className="cs-manual-shell">
+                <header className="ds-page-head">
+                  <h2 className="ds-h1">{lang === "it" ? "Manuale Security+" : "Security+ manual"}</h2>
+                  <p className="ds-lead">{lang === "it" ? "Seleziona un dominio, consulta obiettivi e concetti e poi esercitati sulle domande corrispondenti." : "Choose a domain, read objectives and concepts, then practise the corresponding questions."}</p>
+                </header>
+                <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="cs-domain-grid">
+                  {([1, 2, 3, 4, 5] as const).map(domain => {
+                    const guide = getDomainGuide(domain, lang);
+                    const topics = getDomainTopics(domain, lang).flatMap(group => group.subtopics);
+                    const studied = topics.filter(topic => study.checkedItems[topic.checklistKey]).length;
+                    return <button key={domain} type="button" className="cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
+                      <span className="cs-domain-weight">{guide.weight}%</span>
+                      <strong>{domain} · {guide.title}</strong>
+                      <span>{studied}/{topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
+                    </button>;
+                  })}
+                </nav>
+                <div className="cs-manual-toolbar">
+                  <details className="cs-manual-index">
+                    <summary>{lang === "it" ? "Obiettivi e concetti · indice" : "Objectives and concepts · index"}</summary>
+                    <ChecklistSidebar study={study} domainTopics={STUDY_TOPICS} />
+                  </details>
+                  <button type="button" className="ds-btn ds-btn-primary" onClick={() => openDomainPractice(activeDomain)}>
+                    {lang === "it" ? "Esercitazione · Dominio" : "Practice · Domain"} {activeDomain}
+                  </button>
+                </div>
+              </div>
 
               {/* Right Pane Study Core - Sleek Interface Style */}
               {/* On phones the layout stacks and scrolls: flex-none keeps the panel a
@@ -680,6 +716,10 @@ export default function App() {
                 onStudyAction={runStudyAction}
                 onAskTrainer={askTrainer}
               />
+              <details className="cs-manual-shell pb-4" id="optional_study_support">
+                <summary>{lang === "it" ? "Supporto allo studio facoltativo" : "Optional study support"}</summary>
+                <button type="button" className="ds-btn mt-2" id="toggle_sidebar_btn" aria-pressed={sidebarOpen} onClick={() => setSidebarOpen(!sidebarOpen)}>{t("tab.aiTrainer")}</button>
+              </details>
             </div>
           )}
 
@@ -694,7 +734,7 @@ export default function App() {
               id="quiz_layout"
             >
               <div
-                className="w-full max-w-2xl my-auto bg-slate-900 border border-slate-800 rounded-lg p-4 sm:p-8 relative overflow-hidden shadow-2xl"
+                className="w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-lg p-4 sm:p-8 relative overflow-hidden shadow-2xl"
                 id="quiz_panel_container"
               >
                 {/* Animated subtle backdrop blur blobs */}
@@ -842,7 +882,6 @@ export default function App() {
             open={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
             chat={chat}
-            offline={offline}
           />
 
           {/* Modal per visualizzare i testi delle nuove domande tradotte */}
@@ -863,6 +902,7 @@ export default function App() {
         The READMEs already say this, but nobody using the app reads the
         README, so the statement has to live where the study happens.
       */}
+        <OfflineStatus offline={offline} />
         <footer
           className="shrink-0 border-t border-slate-800 bg-slate-900/50 px-3 sm:px-6 py-1.5 flex items-start gap-2 text-xs leading-snug text-slate-400"
           id="app_disclaimer"
@@ -898,7 +938,7 @@ export default function App() {
             </button>
           </div>
         )}
-        <ScrollDock scroller="main" />
+        <ScrollDock scroller={activeTab === "studio" ? "#studio_layout" : "main"} />
       </div>
     </MotionConfig>
   );
