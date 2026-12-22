@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   Search,
@@ -632,51 +633,11 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
         {(!hasAcronymDrill || view === "terms") && (
           <>
-            {/* TOP HERO HEADER */}
-            <div
-              className="bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl relative overflow-hidden"
-              id="glossary_hero"
-            >
-              <div className="absolute -right-10 -bottom-10 w-60 h-60 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
-
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-                <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5" />
-                      {t("gloss.badge")}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-                      {t("gloss.termsCount", { n: allTerms.length })}
-                    </span>
-                  </div>
-                  <h2 className="text-xl md:text-2xl font-extrabold text-slate-50 tracking-tight">
-                    {t("gloss.heroTitle")}
-                  </h2>
-                  <p className="text-sm md:text-sm text-slate-400 mt-1 max-w-3xl">
-                    {t("gloss.heroSubtitle")}
-                  </p>
-                </div>
-
-                {/* Quick Stat Pill */}
-                <div className="flex items-center gap-3 bg-slate-950/60 border border-slate-800 p-3 rounded-lg shrink-0">
-                  <div className="p-2.5 bg-cyan-700/20 text-cyan-400 rounded-md border border-cyan-500/30">
-                    <BookmarkCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400">
-                      {t("gloss.savedTerms")}
-                    </div>
-                    <div className="text-base font-bold text-slate-50">
-                      {bookmarkedIds.length}{" "}
-                      <span className="text-xs font-normal text-slate-400">
-                        {t("gloss.inBookmarks")}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+            <header className="eco-hero"><span className="eco-tile"><BookOpen aria-hidden="true"/></span><div><h2>{t("gloss.heroTitle")}</h2><p>{t("gloss.heroSubtitle")}</p></div></header>
+            <div className="eco-stats">
+              {[[allTerms.length,lang==="it"?"Termini":"Terms"],[allTerms.filter(x=>x.isAcronym).length,lang==="it"?"Acronimi":"Acronyms"],[allTerms.filter(x=>x.examTip).length,lang==="it"?"Suggerimenti esame":"Exam tips"],[bookmarkedIds.length,lang==="it"?"Preferiti":"Bookmarks"]].map(([n,label])=><div key={label} className="eco-stat"><strong>{n}</strong><span>{label}</span></div>)}
+            </div>
+            <div className="eco-controls" id="glossary_hero">
               {/* MAIN SEARCH BAR */}
               <div className="mt-6 relative" id="glossary_search_container">
                 <div className="relative flex items-center">

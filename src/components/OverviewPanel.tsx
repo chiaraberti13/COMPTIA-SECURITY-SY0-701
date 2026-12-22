@@ -1,3 +1,4 @@
+import { EcosystemFlow } from './EcosystemFlow';
 import { BookOpen, Activity, FileText, Compass, ArrowRight, Target } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
@@ -50,7 +51,7 @@ export default function OverviewPanel({
     >
       <div className="mx-auto w-full max-w-7xl space-y-6">
         {/* Intro */}
-        <header className="ds-hero">
+        <header className="ds-hero eco-dashboard-hero"><div>
           <div className="flex items-center gap-2 text-cyan-400">
             <Compass className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider">
@@ -63,6 +64,8 @@ export default function OverviewPanel({
           <p className="ds-hero-lead">
             {t("ov.subtitle")}
           </p>
+          <div className="eco-actions"><button className="ds-btn ds-btn-primary" onClick={()=>onNavigate("studio")}>{lang==="it"?"Apri manuale":"Open manual"}</button><button className="ds-btn" onClick={()=>onNavigate("quiz")}>{lang==="it"?"Verifica":"Assessment"}</button></div></div>
+          <EcosystemFlow lang={lang} steps={shortcuts.map(({tab,icon:Icon,title,desc})=>({title:t(title),description:t(desc),icon:<Icon/>,action:<button className="ds-btn" onClick={()=>onNavigate(tab)}>{t("ov.open")}</button>}))}/>
         </header>
 
         <div className="cs-kpis">
@@ -73,6 +76,7 @@ export default function OverviewPanel({
             [domainMeta.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0), lang === "it" ? "Domande" : "Questions"]
           ].map(([value, name]) => <div key={name}><strong>{value}</strong><span>{name}</span></div>)}
         </div>
+        <div className="eco-grid">{domainMeta.map((domain,i)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{[12,22,18,28,20][i]}%</span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><span>{t("ov.open")} →</span></button>)}</div>
         {/* Shortcut cards to the other sections */}
         <nav aria-label={t("ov.sectionsLabel")} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {shortcuts.map(({ tab, icon: Icon, title, desc }) => (

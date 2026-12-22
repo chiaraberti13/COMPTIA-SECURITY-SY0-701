@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import type { QuizSession } from "../hooks/useQuizSession";
 import type { DomainCounts, QuizSetup } from "../hooks/useQuizSetup";
 import React from "react";
@@ -264,7 +265,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
       {/* Preset Configurations */}
       <div className="space-y-2 bg-slate-950/40 border border-slate-800/60 p-4 rounded-md" id="presets_container">
         <label className="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono block mb-2">{t("quiz.selectPreset")}</label>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <div className="eco-assessment-options grid grid-cols-2 md:grid-cols-4 gap-2">
           <button
             aria-pressed={quizFocus === "mini"}
             type="button"
