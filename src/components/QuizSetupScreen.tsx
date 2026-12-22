@@ -75,194 +75,19 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
 
   return (
     /* Start Quiz Panel */
-    <div className="text-left space-y-6" id="quiz_start_screen">
-      <div className="text-center space-y-3">
-        <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-500/30 rounded-full flex items-center justify-center mx-auto shadow-inner" id="start_icon_box">
+    <div className="eco-assessment-shell text-left" id="quiz_start_screen">
+      <div className="eco-assessment-head space-y-3">
+        <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-500/30 rounded-full flex items-center justify-center shadow-inner" id="start_icon_box">
           <Activity className="w-8 h-8 text-cyan-400" />
         </div>
         <div className="space-y-1">
           <h2 className="text-xl font-bold text-slate-100" id="start_screen_title">{t("quiz.title")}</h2>
-          <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-slate-400 leading-relaxed">
             {t("quiz.subtitle")}
           </p>
         </div>
       </div>
 
-      {/* Accuracy and coverage by domain and objective, from the saved progress. */}
-      <ReadinessPanel readiness={readiness} onTrainObjective={onTrainObjective} />
-
-      {/* Local, privacy-first spaced repetition queue. */}
-      <div className="bg-cyan-950/20 border border-cyan-500/25 p-4 rounded-lg" id="smart_review_box">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <RefreshCw className="w-4 h-4 text-cyan-400" aria-hidden="true" />
-              <h3 className="text-xs font-bold text-cyan-300">{t("quiz.smartReviewTitle")}</h3>
-              <span className="rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 text-xs font-mono text-cyan-300">
-                {dueReviewQuestions.length}
-              </span>
-            </div>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              {dueReviewQuestions.length > 0
-                ? t("quiz.smartReviewReady", { n: dueReviewQuestions.length })
-                : t("quiz.smartReviewEmpty")}
-            </p>
-          </div>
-          <button
-            type="button"
-            id="smart_review_start_btn"
-            onClick={handleStartSmartReview}
-            disabled={dueReviewQuestions.length === 0}
-            className="ds-btn ds-btn-primary w-full sm:w-auto shrink-0"
-          >
-            {t("quiz.smartReviewStart")}
-          </button>
-        </div>
-      </div>
-
-      {/* Spaced review by objective: the weakest objectives that are due now,
-          each reviewable on its own, with the official sub-topics to re-read. */}
-      {reviewObjectives.length > 0 && (
-        <section
-          className="bg-cyan-950/10 border border-cyan-500/20 p-4 rounded-lg space-y-3"
-          id="objective_review_box"
-          aria-labelledby="objective_review_title"
-        >
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-cyan-400" aria-hidden="true" />
-              <h3 id="objective_review_title" className="text-xs font-bold text-cyan-300">{t("quiz.objReviewTitle")}</h3>
-            </div>
-            <p className="text-sm text-slate-400 leading-relaxed">{t("quiz.objReviewDesc")}</p>
-          </div>
-          <ul className="space-y-2" id="objective_review_list">
-            {reviewObjectives.map((o) => {
-              const slug = o.code.replace(".", "_");
-              const subtopics = objectiveSubtopics[o.code] ?? [];
-              return (
-                <li key={o.code} className="bg-slate-900 border border-slate-800 rounded p-3 space-y-2">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span className="text-xs text-slate-300">
-                      <span className="font-mono font-bold text-cyan-400 mr-1.5">{o.code}</span>
-                      {t(`objective.${o.code}` as UIKey)}
-                    </span>
-                    <span className="text-xs font-mono text-slate-400 shrink-0">
-                      {t("quiz.objReviewMeta", { due: o.due, acc: o.accuracy ?? 0 })}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      id={`objective_review_start_${slug}`}
-                      onClick={() => onReviewObjective(o.code)}
-                      className="ds-btn ds-btn-primary ds-btn--sm"
-                    >
-                      {t("quiz.objReviewStart")}
-                    </button>
-                    <button
-                      type="button"
-                      id={`objective_review_reread_${slug}`}
-                      onClick={() =>
-                        onStudyAction({
-                          kind: "guide",
-                          domain: o.domain as 1 | 2 | 3 | 4 | 5,
-                          objective: o.code,
-                        })
-                      }
-                      className="ds-btn ds-btn--sm"
-                    >
-                      {t("quiz.objReviewReread", { code: o.code })}
-                      <ChevronRight className="w-3 h-3" aria-hidden="true" />
-                    </button>
-                  </div>
-                  {subtopics.length > 0 && (
-                    <Disclosure variant="answer" summary={t("quiz.objReviewSubtopics")}>
-                      <ul className="list-disc pl-5 space-y-1 text-sm text-slate-400 leading-relaxed">
-                        {subtopics.map((topic, i) => (
-                          <li key={i}>{topic}</li>
-                        ))}
-                      </ul>
-                    </Disclosure>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
-      {weakTopicSummary.length > 0 && (
-        <section
-          className="bg-slate-950/60 border border-slate-800 p-4 rounded-lg space-y-3"
-          id="weak_topics_summary"
-          aria-labelledby="weak_topics_summary_title"
-        >
-          <div className="space-y-1">
-            <h3 id="weak_topics_summary_title" className="text-xs font-bold text-slate-200">
-              {t("quiz.weakTopicsTitle")}
-            </h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              {t("quiz.weakTopicsDesc")}
-            </p>
-          </div>
-          <ul className="space-y-2">
-            {weakTopicSummary.map(item => (
-              <li key={item.topic} className="space-y-1.5">
-                <div className="flex items-center justify-between gap-3 text-xs">
-                  <span className="text-slate-300 min-w-0 break-words" title={item.topic}>{item.topic}</span>
-                  <span className="font-mono text-slate-400 shrink-0">
-                    {t("quiz.weakTopicsAccuracy", { percent: item.accuracy, n: item.attempts })}
-                  </span>
-                </div>
-                <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden" aria-hidden="true">
-                  <div
-                    className={`h-full rounded-full ${item.accuracy >= 80 ? "bg-cyan-500" : item.accuracy >= 60 ? "bg-amber-500" : "bg-rose-500"}`}
-                    style={{ width: `${item.accuracy}%` }}
-                  />
-                </div>
-                {item.due > 0 && (
-                  <span className="block text-xs font-mono text-cyan-400">
-                    {t("quiz.weakTopicsDue", { n: item.due })}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* Highlight: Nuove Domande Caricate */}
-      <div className="bg-slate-950/60 border border-cyan-500/20 p-4 rounded-lg space-y-3 shadow-inner" id="new_questions_highlight_box">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-extrabold text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded uppercase tracking-wider">{t("quiz.newBadge")}</span>
-            </div>
-            <h3 className="text-xs font-bold text-slate-200">{t("quiz.newTitle")}</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              {t("quiz.newDesc")}
-            </p>
-          </div>
-          <div className="flex flex-row sm:flex-col gap-2 shrink-0 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={onStartNewQuestions}
-              className="ds-btn ds-btn-primary flex-1"
-            >
-              {t("quiz.startTest10")}
-            </button>
-            <button
-              type="button"
-              onClick={onShowNewQuestions}
-              className="ds-btn ds-btn--sm flex-1"
-            >
-              {t("quiz.readTexts")}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Preset Configurations */}
       <div className="space-y-2 bg-slate-950/40 border border-slate-800/60 p-4 rounded-md" id="presets_container">
         <label className="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono block mb-2">{t("quiz.selectPreset")}</label>
         <div className="eco-assessment-options grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -533,6 +358,181 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         <p className="text-slate-400">{t("quiz.rule3")}</p>
       </div>
 
+      {/* Accuracy and coverage by domain and objective, from the saved progress. */}
+      <ReadinessPanel readiness={readiness} onTrainObjective={onTrainObjective} />
+
+      {/* Local, privacy-first spaced repetition queue. */}
+      <div className="bg-cyan-950/20 border border-cyan-500/25 p-4 rounded-lg" id="smart_review_box">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <RefreshCw className="w-4 h-4 text-cyan-400" aria-hidden="true" />
+              <h3 className="text-xs font-bold text-cyan-300">{t("quiz.smartReviewTitle")}</h3>
+              <span className="rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 text-xs font-mono text-cyan-300">
+                {dueReviewQuestions.length}
+              </span>
+            </div>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              {dueReviewQuestions.length > 0
+                ? t("quiz.smartReviewReady", { n: dueReviewQuestions.length })
+                : t("quiz.smartReviewEmpty")}
+            </p>
+          </div>
+          <button
+            type="button"
+            id="smart_review_start_btn"
+            onClick={handleStartSmartReview}
+            disabled={dueReviewQuestions.length === 0}
+            className="ds-btn ds-btn-primary w-full sm:w-auto shrink-0"
+          >
+            {t("quiz.smartReviewStart")}
+          </button>
+        </div>
+      </div>
+
+      {/* Spaced review by objective: the weakest objectives that are due now,
+          each reviewable on its own, with the official sub-topics to re-read. */}
+      {reviewObjectives.length > 0 && (
+        <section
+          className="bg-cyan-950/10 border border-cyan-500/20 p-4 rounded-lg space-y-3"
+          id="objective_review_box"
+          aria-labelledby="objective_review_title"
+        >
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <Layers className="w-4 h-4 text-cyan-400" aria-hidden="true" />
+              <h3 id="objective_review_title" className="text-xs font-bold text-cyan-300">{t("quiz.objReviewTitle")}</h3>
+            </div>
+            <p className="text-sm text-slate-400 leading-relaxed">{t("quiz.objReviewDesc")}</p>
+          </div>
+          <ul className="space-y-2" id="objective_review_list">
+            {reviewObjectives.map((o) => {
+              const slug = o.code.replace(".", "_");
+              const subtopics = objectiveSubtopics[o.code] ?? [];
+              return (
+                <li key={o.code} className="bg-slate-900 border border-slate-800 rounded p-3 space-y-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span className="text-xs text-slate-300">
+                      <span className="font-mono font-bold text-cyan-400 mr-1.5">{o.code}</span>
+                      {t(`objective.${o.code}` as UIKey)}
+                    </span>
+                    <span className="text-xs font-mono text-slate-400 shrink-0">
+                      {t("quiz.objReviewMeta", { due: o.due, acc: o.accuracy ?? 0 })}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      id={`objective_review_start_${slug}`}
+                      onClick={() => onReviewObjective(o.code)}
+                      className="ds-btn ds-btn-primary ds-btn--sm"
+                    >
+                      {t("quiz.objReviewStart")}
+                    </button>
+                    <button
+                      type="button"
+                      id={`objective_review_reread_${slug}`}
+                      onClick={() =>
+                        onStudyAction({
+                          kind: "guide",
+                          domain: o.domain as 1 | 2 | 3 | 4 | 5,
+                          objective: o.code,
+                        })
+                      }
+                      className="ds-btn ds-btn--sm"
+                    >
+                      {t("quiz.objReviewReread", { code: o.code })}
+                      <ChevronRight className="w-3 h-3" aria-hidden="true" />
+                    </button>
+                  </div>
+                  {subtopics.length > 0 && (
+                    <Disclosure variant="answer" summary={t("quiz.objReviewSubtopics")}>
+                      <ul className="list-disc pl-5 space-y-1 text-sm text-slate-400 leading-relaxed">
+                        {subtopics.map((topic, i) => (
+                          <li key={i}>{topic}</li>
+                        ))}
+                      </ul>
+                    </Disclosure>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {weakTopicSummary.length > 0 && (
+        <section
+          className="bg-slate-950/60 border border-slate-800 p-4 rounded-lg space-y-3"
+          id="weak_topics_summary"
+          aria-labelledby="weak_topics_summary_title"
+        >
+          <div className="space-y-1">
+            <h3 id="weak_topics_summary_title" className="text-xs font-bold text-slate-200">
+              {t("quiz.weakTopicsTitle")}
+            </h3>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              {t("quiz.weakTopicsDesc")}
+            </p>
+          </div>
+          <ul className="space-y-2">
+            {weakTopicSummary.map(item => (
+              <li key={item.topic} className="space-y-1.5">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="text-slate-300 min-w-0 break-words" title={item.topic}>{item.topic}</span>
+                  <span className="font-mono text-slate-400 shrink-0">
+                    {t("quiz.weakTopicsAccuracy", { percent: item.accuracy, n: item.attempts })}
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden" aria-hidden="true">
+                  <div
+                    className={`h-full rounded-full ${item.accuracy >= 80 ? "bg-cyan-500" : item.accuracy >= 60 ? "bg-amber-500" : "bg-rose-500"}`}
+                    style={{ width: `${item.accuracy}%` }}
+                  />
+                </div>
+                {item.due > 0 && (
+                  <span className="block text-xs font-mono text-cyan-400">
+                    {t("quiz.weakTopicsDue", { n: item.due })}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Highlight: Nuove Domande Caricate */}
+      <div className="bg-slate-950/60 border border-cyan-500/20 p-4 rounded-lg space-y-3 shadow-inner" id="new_questions_highlight_box">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-mono font-extrabold text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded uppercase tracking-wider">{t("quiz.newBadge")}</span>
+            </div>
+            <h3 className="text-xs font-bold text-slate-200">{t("quiz.newTitle")}</h3>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              {t("quiz.newDesc")}
+            </p>
+          </div>
+          <div className="flex flex-row sm:flex-col gap-2 shrink-0 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={onStartNewQuestions}
+              className="ds-btn ds-btn-primary flex-1"
+            >
+              {t("quiz.startTest10")}
+            </button>
+            <button
+              type="button"
+              onClick={onShowNewQuestions}
+              className="ds-btn ds-btn--sm flex-1"
+            >
+              {t("quiz.readTexts")}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Preset Configurations */}
       {/* Locally stored history of past runs */}
       <div className="bg-slate-950 p-4 rounded border border-slate-800 max-w-md mx-auto text-left space-y-3" id="quiz_history_box">
         <div className="flex items-center justify-between gap-2">

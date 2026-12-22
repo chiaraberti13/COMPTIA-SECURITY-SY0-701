@@ -734,12 +734,9 @@ export default function App() {
               id="quiz_layout"
             >
               <div
-                className="w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-lg p-4 sm:p-8 relative overflow-hidden shadow-2xl"
+                className="w-full max-w-5xl min-w-0 bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-6 relative"
                 id="quiz_panel_container"
               >
-                {/* Animated subtle backdrop blur blobs */}
-                <div className="absolute -top-16 -left-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl" />
-                <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl" />
 
                 {/* Simulator mode: the timed exam, or the PBQ practice drill
                   (folded in from the former "Pratica" home tab). Shown on the

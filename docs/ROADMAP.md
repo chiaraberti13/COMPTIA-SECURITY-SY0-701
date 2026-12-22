@@ -266,3 +266,10 @@ Su richiesta dell'utente (menu inline uguale in tutte le app: inline da ≥1024p
 - Menu Dashboard / Manuale / Verifica / Glossario. Dashboard con dati reali: 5 domini, 28 obiettivi ufficiali, 864 concetti, 715 domande. Manuale: selettore dei domini, indice espandibile completo e accesso alle esercitazioni del dominio mediante il motore originale (10 domande per sessione). Nessuna sostituzione di guide, concetti, glossario, quiz, simulazioni PBQ, flashcard o dati utente.
 - Nessun trainer persistente o barra laterale fissa; supporto di studio opzionale accessibile su richiesta. Verifica senza layout permanente a tre colonne. Tema Light iniziale con preferenza esplicita conservata; kit v2.1.1.
 - Verifiche: typecheck, DS check, contrasto (110/110), Vitest 1034/1034. Build Vite, compressione e server esbuild riusciti separatamente (invocazione tsx standard bloccata dal sandbox IPC). Smoke Chromium a 390/768/1024/1440: navigazione manuale e avvio verifica del dominio con 10 domande reali. Suite E2E completa e Firefox/WebKit non eseguiti.
+
+
+### DS-ALIGN-2026-12-22-FINAL — Consolidamento della Verifica
+
+**READY_TO_CLOSE — priorità alta.** Configurazione Verifica prima di statistiche, ripasso e storico; contenuti, preset, PBQ, ripasso, domande e modalità preesistenti conservati. Test mirati PASS (9).
+- Build Vite e typecheck PASS. Nessuna modifica agli archivi didattici, identificativi o schema dei progressi.
+- Criterio di chiusura: pubblicazione su main, deploy confermato e audit responsive visuale; quest’ultimo resta da verificare su tutte le larghezze.
