@@ -39,14 +39,22 @@
 @media(max-width:640px){.eco-grid{grid-template-columns:1fr}.eco-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.eco-hero{padding:16px;gap:12px}.eco-tile{width:48px;height:48px}.eco-tile svg{width:24px;height:24px}.eco-controls{padding:12px}}
 @media(prefers-reduced-motion:reduce){.eco-card{transition:none}}
 .eco-dashboard-hero{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
-.eco-flow{min-width:0;background:var(--ds-surface);border:1px solid var(--ds-stroke);border-radius:16px;padding:18px;display:grid;gap:12px}
-.eco-flow-nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.eco-flow-node{min-width:0;display:grid;justify-items:center;gap:6px;color:var(--ds-ink-2);background:transparent;border:0;text-align:center;padding:0;cursor:pointer;font-size:.8rem}
-.eco-flow-node .eco-tile{width:58px;height:58px;border-color:var(--ds-stroke);color:var(--ds-ink-muted);transition:transform .2s,border-color .2s}
-.eco-flow-node:hover .eco-tile,.eco-flow-node[aria-pressed=true] .eco-tile{color:var(--ds-primary);border-color:var(--ds-primary);transform:translateY(-2px)}
-.eco-flow-track{height:5px;border-radius:4px;background:var(--ds-stroke);overflow:hidden}.eco-flow-track span{height:100%;display:block;background:var(--ds-primary);transition:width .25s}
-.eco-flow h3{margin:0;color:var(--ds-ink);font-weight:700;font-size:1rem}
-.eco-flow p{margin:0;color:var(--ds-ink-2);font-size:.85rem;line-height:1.55}
+.eco-flow{min-width:0;background:var(--ds-surface-subtle);border:1px solid var(--ds-stroke);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.eco-flow-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;font-size:13px;font-weight:650;color:var(--ds-ink)}
+.eco-flow-status{display:inline-flex;align-items:center;gap:7px;color:var(--ds-success);font-size:12px;white-space:nowrap}
+.eco-dot{width:7px;height:7px;border-radius:50%;background:var(--ds-success);display:inline-block}
+.eco-flow-nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;position:relative}
+.eco-flow-nodes::before{content:"";position:absolute;top:27px;left:12%;right:12%;height:1px;background:var(--ds-stroke)}
+.eco-flow-node{min-width:0;position:relative;z-index:1;display:grid;justify-items:center;gap:6px;color:var(--ds-ink-muted);background:transparent;border:0;text-align:center;padding:0;cursor:pointer;font-size:12px}
+.eco-flow-node .eco-tile{width:54px;height:54px;border-radius:12px;border-color:var(--ds-stroke);color:var(--ds-accent);transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.eco-flow-node:hover .eco-tile,.eco-flow-node[aria-pressed=true] .eco-tile{color:var(--ds-accent);border-color:var(--ds-accent);background:linear-gradient(var(--ds-accent-soft),var(--ds-accent-soft)),var(--ds-surface);box-shadow:0 0 0 4px var(--ds-accent-soft);transform:translateY(-3px)}
+.eco-flow-node[aria-pressed=true]{color:var(--ds-ink);font-weight:700}
+.eco-flow-track{height:4px;border-radius:999px;background:var(--ds-surface-raised);overflow:hidden;margin:12px 0}.eco-flow-track span{height:100%;display:block;background:var(--ds-accent);transition:width .25s}
+.eco-flow-caption{margin:17px 0 0;border-top:1px solid var(--ds-stroke);padding-top:13px;color:var(--ds-ink-2);font-size:13px;line-height:1.55;min-height:65px}
+.eco-flow-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.eco-flow-bottom .ds-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-size:12px}
+.eco-flow-bottom .ds-btn svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.eco-flow-node .eco-tile,.eco-flow-track span{transition:none}}
 @media(max-width:780px){.eco-dashboard-hero{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.eco-flow-node .eco-tile,.eco-flow-track span{transition:none}}
 .eco-assessment-head{border:1px solid var(--ds-stroke);border-radius:18px;background:linear-gradient(120deg,var(--ds-surface),var(--ds-surface-raised));padding:24px;color:var(--ds-ink)}

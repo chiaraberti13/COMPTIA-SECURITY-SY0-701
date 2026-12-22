@@ -65,7 +65,7 @@ export default function OverviewPanel({
             {t("ov.subtitle")}
           </p>
           <div className="eco-actions"><button className="ds-btn ds-btn-primary" onClick={()=>onNavigate("studio")}>{lang==="it"?"Apri manuale":"Open manual"}</button><button className="ds-btn" onClick={()=>onNavigate("quiz")}>{lang==="it"?"Verifica":"Assessment"}</button></div></div>
-          <EcosystemFlow lang={lang} steps={shortcuts.map(({tab,icon:Icon,title,desc})=>({title:t(title),description:t(desc),icon:<Icon/>,action:<button className="ds-btn" onClick={()=>onNavigate(tab)}>{t("ov.open")}</button>}))}/>
+          <EcosystemFlow lang={lang} steps={shortcuts.map(({icon:Icon,title,desc})=>({title:t(title),description:t(desc),icon:<Icon/>}))}/>
         </header>
 
         <div className="cs-kpis">
