@@ -41,6 +41,8 @@ export default function AppHeader({ activeTab, onTabChange }: {
         title: "CompTIA Security+ SY0-701",
         titleAs: "h1",
         titleId: "header_title",
+        href: "#overview",
+        onClick: () => onTabChange("overview"),
       }}
       items={items}
       navVariant="tabs"
