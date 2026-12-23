@@ -62,7 +62,7 @@
 .eco-assessment-options{gap:12px!important}
 
 /* Assessment: a single readable working column, with persistent exercise navigation. */
-.eco-assessment-shell{display:grid;gap:16px;min-width:0;width:100%;max-width:1000px;margin-inline:auto}
+.eco-assessment-shell{display:grid;gap:16px;min-width:0;width:100%;max-width:none;margin-inline:0}
 .eco-assessment-shell > *, .eco-question-nav > *{min-width:0}
 .eco-question-nav{display:grid;gap:12px;padding:18px;border:1px solid var(--ds-stroke);border-radius:14px;background:var(--ds-surface);color:var(--ds-ink)}
 .eco-question-nav label{display:grid;gap:6px;min-width:0;font-weight:600}
