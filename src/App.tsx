@@ -109,7 +109,28 @@ export default function App() {
 
   // Navigation & General App State
   // Panoramica (Overview) is the home: it orients a beginner before any study.
-  const [activeTab, setActiveTab] = useState<AppTab>("overview");
+  const [activeTab, setActiveTab] = useState<AppTab>(() => {
+    const seg = window.location.hash.replace(/^#/, "").split("/")[0];
+    return (["overview", "studio", "quiz", "glossary"] as const).includes(
+      seg as AppTab,
+    )
+      ? (seg as AppTab)
+      : "overview";
+  });
+  // Keep the active tab in the URL hash so a page refresh restores the section
+  // instead of always returning to the overview. Deeper stable-link anchors
+  // (e.g. "#studio/4/CVE") keep their first segment equal to the tab, so they
+  // are left untouched.
+  useEffect(() => {
+    const seg = window.location.hash.replace(/^#/, "").split("/")[0];
+    if (seg !== activeTab) {
+      try {
+        window.history.replaceState(null, "", "#" + activeTab);
+      } catch {
+        /* history unavailable */
+      }
+    }
+  }, [activeTab]);
   // Inside the Simulator tab: the full timed exam, or the PBQ practice drill
   // (the former standalone "Pratica" tab, folded in here).
   const [simMode, setSimMode] = useState<"exam" | "practice">("exam");
