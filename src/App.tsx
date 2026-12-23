@@ -712,14 +712,16 @@ export default function App() {
               {/* On phones the layout stacks and scrolls: flex-none keeps the panel a
                 full screen tall below the checklist instead of letting flex-1 shrink
                 it to zero height. From md up the two panes sit side by side. */}
-              <StudyContent
-                study={study}
-                domainTopics={STUDY_TOPICS}
-                domainGuide={DOMAIN_GUIDE}
-                glossaryIndex={GLOSSARY_INDEX}
-                isNewLearner={isNewLearner}
-                onStudyAction={runStudyAction}
-              />
+              <div className="cs-manual-shell">
+                <StudyContent
+                  study={study}
+                  domainTopics={STUDY_TOPICS}
+                  domainGuide={DOMAIN_GUIDE}
+                  glossaryIndex={GLOSSARY_INDEX}
+                  isNewLearner={isNewLearner}
+                  onStudyAction={runStudyAction}
+                />
+              </div>
             </div>
           )}
 

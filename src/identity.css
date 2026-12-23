@@ -108,7 +108,7 @@
 }
 
 /* Unified manual layout: no permanent side rail; all original concept content stays mounted in the index. */
-.cs-manual-shell { max-width: 76rem; margin: auto; padding: 1.25rem 1rem 0; }
+.cs-manual-shell { max-width: 80rem; margin-inline: auto; padding: 1.25rem 1.5rem 0; width: 100%; }
 .cs-domain-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .75rem; }
 .cs-domain-card { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:.6rem; padding:1rem; border:1px solid var(--ds-stroke); border-radius:var(--ds-radius-card); color:var(--ds-ink); background:linear-gradient(125deg,var(--ds-accent-soft),transparent 80%),var(--ds-surface); cursor:pointer; }
 .cs-domain-card strong { font-size:1rem; line-height:1.35; }

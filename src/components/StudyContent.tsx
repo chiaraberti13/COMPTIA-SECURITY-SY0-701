@@ -95,7 +95,7 @@ export default function StudyContent({
     >
       <main
         ref={studyPanelRef}
-        className="bg-slate-950 p-4 sm:p-8 pb-24"
+        className="bg-slate-950 py-4 sm:py-8 pb-24"
         id="study_panel"
       >
         <div
