@@ -11,12 +11,10 @@ const TABS: { id: AppTab; label: UIKey; icon: typeof BookOpen }[] = [
   { id: "glossary", label: "tab.glossaryShort", icon: Library },
 ];
 
-/** Studio shell header: brand · tabs · AI trainer · IT|EN · sun|moon · hamburger. */
+/** Studio shell header: brand · tabs · IT|EN · sun|moon · hamburger. */
 export default function AppHeader({ activeTab, onTabChange }: {
   activeTab: AppTab;
   onTabChange: (tab: AppTab) => void;
-  sidebarOpen?: boolean;
-  onToggleSidebar?: () => void;
 }) {
   const { t, lang, setLang, isLoadingLang } = useLang();
   const items: NavItem[] = TABS.map(({ id, label, icon }) => ({

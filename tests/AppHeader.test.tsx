@@ -19,7 +19,7 @@ afterEach(cleanup);
 function renderHeader(onTabChange = vi.fn()) {
   render(
     <LanguageProvider>
-      <AppHeader activeTab="studio" onTabChange={onTabChange} sidebarOpen={false} onToggleSidebar={vi.fn()} />
+      <AppHeader activeTab="studio" onTabChange={onTabChange} />
     </LanguageProvider>
   );
   return { it: screen.getByRole("button", { name: /^IT · Italiano/ }), en: screen.getByRole("button", { name: /^EN · English/ }) };

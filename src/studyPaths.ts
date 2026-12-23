@@ -13,8 +13,7 @@ export type StudyAction =
   | { kind: "quiz"; preset: "mini" | "balanced" }
   | { kind: "exam" }
   | { kind: "review" }
-  | { kind: "objective" }
-  | { kind: "ai" };
+  | { kind: "objective" };
 
 export interface StudyStep {
   text: string;
@@ -76,7 +75,6 @@ const IT: StudyPath[] = [
     steps: [
       { text: "Risolvi gli esercizi guidati delle guide: decidi la tua risposta prima di aprire il ragionamento.", action: { kind: "guide", domain: 1 } },
       { text: "Usa il quiz per obiettivo sugli obiettivi basati su scenari: 2.4, 3.2, 4.1, 4.5, 4.6, 4.9 e 5.6.", action: { kind: "objective" } },
-      { text: "Chiedi al Trainer AI uno scenario aziendale su un argomento e confronta la sua soluzione con la tua. Le risposte AI possono contenere errori.", action: { kind: "ai" } },
       { text: "Dopo un quiz, usa la remediation adattiva per ricevere nuove domande sugli argomenti sbagliati." },
     ],
   },
@@ -153,7 +151,6 @@ const EN: StudyPath[] = [
     steps: [
       { text: "Solve the guided exercises of the guides: decide your answer before opening the reasoning.", action: { kind: "guide", domain: 1 } },
       { text: "Use the objective quiz on the scenario-based objectives: 2.4, 3.2, 4.1, 4.5, 4.6, 4.9 and 5.6.", action: { kind: "objective" } },
-      { text: "Ask the AI Trainer for a business scenario on a topic and compare its solution with yours. AI answers can contain errors.", action: { kind: "ai" } },
       { text: "After a quiz, use the adaptive remediation to get new questions on the topics you got wrong." },
     ],
   },
@@ -207,8 +204,6 @@ export function actionLabel(action: StudyAction, t: (key: UIKey, vars?: Record<s
       return t("paths.actReview");
     case "objective":
       return t("paths.actObjective");
-    case "ai":
-      return t("paths.actAi");
   }
 }
 
@@ -229,7 +224,5 @@ export function actionShortLabel(action: StudyAction, t: (key: UIKey, vars?: Rec
       return t("paths.shortReview");
     case "objective":
       return t("paths.shortChoose");
-    case "ai":
-      return t("paths.shortAi");
   }
 }

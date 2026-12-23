@@ -14,7 +14,7 @@ afterEach(cleanup);
 it("keeps the selected ethical path across languages and opens its objective guides", { timeout: 20000 }, async () => {
   const onAction = vi.fn();
   render(<LanguageProvider>
-    <AppHeader activeTab="studio" onTabChange={vi.fn()} sidebarOpen={false} onToggleSidebar={vi.fn()} />
+    <AppHeader activeTab="studio" onTabChange={vi.fn()} />
     <StudyPathsPanel defaultOpen onAction={onAction} />
   </LanguageProvider>);
   for (const name of ["Blue Team", "Red Team"]) {

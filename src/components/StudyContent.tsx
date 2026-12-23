@@ -42,7 +42,6 @@ export default function StudyContent({
   glossaryIndex,
   isNewLearner,
   onStudyAction,
-  onAskTrainer,
 }: {
   study: StudySession;
   domainTopics: TopicGroup[];
@@ -50,7 +49,6 @@ export default function StudyContent({
   glossaryIndex: GlossaryIndex;
   isNewLearner: boolean;
   onStudyAction: (action: StudyAction) => void;
-  onAskTrainer: (prompt: string) => void;
 }) {
   const { t, lang } = useLang();
   const { activeDomain, selectedSubtopic, checkedItems } = study;
@@ -475,30 +473,6 @@ export default function StudyContent({
                           </Disclosure>
                         );
                       })()}
-
-                      {/* Pre-filled Chat Helper for this sub-concept */}
-                      <div
-                        className="flex items-center justify-between p-3.5 bg-slate-950/60 border border-slate-800 rounded-lg"
-                        id={`concept_chat_trigger_${sub.checklistKey}`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <Info className="w-3.5 h-3.5 text-cyan-400" />
-                          <span className="text-xs text-slate-400">
-                            {t("study.doubtsAbout", { name: sub.name })}
-                          </span>
-                        </div>
-                        <button
-                          onClick={() =>
-                            onAskTrainer(
-                              t("study.askPrompt", { name: sub.name }),
-                            )
-                          }
-                          className="ds-btn ds-btn--sm"
-                        >
-                          {t("study.askExplanation")}
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
                     </div>
                   );
                 })}

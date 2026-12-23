@@ -19,8 +19,7 @@ import { getDomainGuide } from "./domainGuides";
 import { STORAGE_KEYS, readJSON } from "./storage";
 import { sanitizeChecklist } from "./progressBackup";
 import { buildGlossaryIndex } from "./glossaryIndex";
-import AiTrainerPanel from "./components/AiTrainerPanel";
-import { useAiChat } from "./hooks/useAiChat";
+import AiAccessForm from "./components/AiAccessForm";
 import { useOfflineStudy } from "./hooks/useOfflineStudy";
 import { useQuizSession } from "./hooks/useQuizSession";
 import { useRemediation } from "./hooks/useRemediation";
@@ -131,15 +130,10 @@ export default function App() {
     () => getDomainGuide(activeDomain, lang),
     [activeDomain, lang],
   );
-  // The AI panel is 380px wide: opening it by default on a phone would leave
-  // no room for the content it is supposed to comment on.
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // The AI access code still gates adaptive remediation; a 401 opens this modal.
+  const [aiAccessOpen, setAiAccessOpen] = useState(false);
 
-  // The AI Trainer conversation, shared by the panel, the study view and the glossary.
-  const chat = useAiChat();
-
-  // Offline-study lifecycle (service worker). Driven here so it keeps running
-  // regardless of the AI Trainer panel, where its indicator is shown.
+  // Offline-study lifecycle (service worker).
   const offline = useOfflineStudy();
 
   // Performance-based scenarios (ordering / matching), their own in-memory run.
@@ -174,7 +168,7 @@ export default function App() {
   // Objective of the run in progress, when it is an objective quiz.
   const [activeObjective, setActiveObjective] = useState<string | null>(null);
   // The adaptive remediation; a 401 from the server opens the access-code form.
-  const remediation = useRemediation({ onLocked: chat.lock });
+  const remediation = useRemediation({ onLocked: () => setAiAccessOpen(true) });
   const {
     remediationActive,
     remediationQuestions,
@@ -210,7 +204,7 @@ export default function App() {
   const handleNextQuestion = quiz.next;
   const handleClearHistory = quiz.clearHistory;
 
-  // Topics of the domain on screen, and a question for the AI Trainer from anywhere.
+  // Topics of the domain on screen.
   const STUDY_TOPICS = [
     DOMAIN_1_TOPICS,
     DOMAIN_2_TOPICS,
@@ -218,10 +212,6 @@ export default function App() {
     DOMAIN_4_TOPICS,
     DOMAIN_5_TOPICS,
   ][activeDomain - 1];
-  const askTrainer = (prompt: string) => {
-    setSidebarOpen(true);
-    chat.send(prompt);
-  };
 
   // Auto-dismiss the inline notification.
   useEffect(() => {
@@ -606,10 +596,6 @@ export default function App() {
         setActiveTab("quiz");
         revealElement("objective_quiz_box", "objective_select");
         break;
-      case "ai":
-        setSidebarOpen(true);
-        revealElement("chat_text_input");
-        break;
     }
   };
 
@@ -653,8 +639,6 @@ export default function App() {
         <AppHeader
           activeTab={activeTab}
           onTabChange={setActiveTab}
-          sidebarOpen={sidebarOpen}
-          onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
         />
 
         {/* Main Content Area Grid */}
@@ -714,12 +698,7 @@ export default function App() {
                 glossaryIndex={GLOSSARY_INDEX}
                 isNewLearner={isNewLearner}
                 onStudyAction={runStudyAction}
-                onAskTrainer={askTrainer}
               />
-              <details className="cs-manual-shell pb-4" id="optional_study_support">
-                <summary>{lang === "it" ? "Supporto allo studio facoltativo" : "Optional study support"}</summary>
-                <button type="button" className="ds-btn mt-2" id="toggle_sidebar_btn" aria-pressed={sidebarOpen} onClick={() => setSidebarOpen(!sidebarOpen)}>{t("tab.aiTrainer")}</button>
-              </details>
             </div>
           )}
 
@@ -858,10 +837,6 @@ export default function App() {
           {/* TAB 3: GLOSSARIO SY0-701 (+ acronym flashcards) */}
           {activeTab === "glossary" && (
             <GlossarySection
-              onAskAI={(prompt) => {
-                setSidebarOpen(true);
-                chat.send(prompt);
-              }}
               flashcards={flashcards}
               acronymDeck={ACRONYM_DECK}
               onStudyConcept={(card) =>
@@ -874,12 +849,32 @@ export default function App() {
             />
           )}
 
-          {/* PERSISTENT COLLAPSIBLE AI SIDEBAR */}
-          <AiTrainerPanel
-            open={sidebarOpen}
-            onClose={() => setSidebarOpen(false)}
-            chat={chat}
-          />
+          {/* AI access code for adaptive remediation (a 401 opens this). */}
+          {aiAccessOpen && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="ai_access_title"
+              id="ai_access_modal"
+            >
+              <div className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-xl">
+                <div className="mb-3 flex items-start justify-between gap-3">
+                  <h2 id="ai_access_title" className="ds-h3">
+                    {lang === "it" ? "Codice di accesso" : "Access code"}
+                  </h2>
+                  <button
+                    type="button"
+                    className="ds-btn ds-btn--sm"
+                    onClick={() => setAiAccessOpen(false)}
+                  >
+                    {lang === "it" ? "Chiudi" : "Close"}
+                  </button>
+                </div>
+                <AiAccessForm onSaved={() => setAiAccessOpen(false)} />
+              </div>
+            </div>
+          )}
 
           {/* Modal per visualizzare i testi delle nuove domande tradotte */}
           {showNewQuestionsModal && (
