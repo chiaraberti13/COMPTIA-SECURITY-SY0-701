@@ -131,7 +131,7 @@ export default function StudyContent({
 
           return (
             <div
-              className="max-w-5xl mx-auto space-y-8"
+              className="w-full space-y-8"
               id="study_content_container"
             >
               {/* Domain-level learning guide: orientation before individual concepts. */}
