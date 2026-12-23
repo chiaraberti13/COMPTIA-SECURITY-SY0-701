@@ -730,11 +730,11 @@ export default function App() {
             centre when there is room and collapse to 0 when not. */}
           {activeTab === "quiz" && (
             <main
-              className="flex-1 overflow-y-auto bg-slate-950 p-3 sm:p-8 flex items-start justify-center"
+              className="flex-1 overflow-y-auto bg-slate-950 p-3 sm:p-6"
               id="quiz_layout"
             >
               <div
-                className="w-full max-w-5xl min-w-0 bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-6 relative"
+                className="mx-auto w-full max-w-7xl min-w-0 relative"
                 id="quiz_panel_container"
               >
 
