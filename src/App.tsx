@@ -715,7 +715,7 @@ export default function App() {
                     const topics = getDomainTopics(domain, lang).flatMap(group => group.subtopics);
                     const studied = topics.filter(topic => study.checkedItems[topic.checklistKey]).length;
                     return <button key={domain} type="button" className="cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
-                      <span className="cs-domain-weight">{guide.weight}%</span>
+                      <span className="cs-domain-weight">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span>
                       <strong>{domain} · {guide.title}</strong>
                       <span>{studied}/{topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
                     </button>;
