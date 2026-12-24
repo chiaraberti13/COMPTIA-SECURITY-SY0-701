@@ -30,6 +30,7 @@ import QuizResultsScreen from "./components/QuizResultsScreen";
 import RemediationScreen from "./components/RemediationScreen";
 import QuizQuestionScreen from "./components/QuizQuestionScreen";
 import NewQuestionsModal from "./components/NewQuestionsModal";
+import Onboarding from "./components/Onboarding";
 import AppHeader, { type AppTab } from "./components/AppHeader";
 import OfflineStatus from "./components/OfflineStatus";
 import ChecklistSidebar from "./components/ChecklistSidebar";
@@ -204,6 +205,13 @@ export default function App() {
   const handleStartRemediation = () =>
     remediation.start(activeQuestions, wrongQuestions);
   const [showNewQuestionsModal, setShowNewQuestionsModal] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(() => {
+    try { return !localStorage.getItem("comptia-onboarded"); } catch { return false; }
+  });
+  const dismissOnboarding = () => {
+    try { localStorage.setItem("comptia-onboarded", "1"); } catch { /* ignore */ }
+    setShowOnboarding(false);
+  };
 
   // The simulator run and the progress it saves; the timer pauses during the remediation.
   const quiz = useQuizSession({ paused: remediationActive });
@@ -954,6 +962,7 @@ export default function App() {
           </div>
         )}
         <ScrollDock scroller={activeTab === "studio" ? "#studio_layout" : "main"} />
+        {showOnboarding && <Onboarding language={lang} onDone={dismissOnboarding} />}
       </div>
     </MotionConfig>
   );
