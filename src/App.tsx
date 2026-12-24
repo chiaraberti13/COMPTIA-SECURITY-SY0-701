@@ -668,6 +668,7 @@ export default function App() {
         <AppHeader
           activeTab={activeTab}
           onTabChange={setActiveTab}
+          onHelp={() => setShowOnboarding(true)}
         />
 
         {/* Main Content Area Grid */}

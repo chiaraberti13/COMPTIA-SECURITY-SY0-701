@@ -1,4 +1,4 @@
-import { ClipboardCheck, Library, BookOpen, LayoutGrid } from "lucide-react";
+import { ClipboardCheck, Library, BookOpen, LayoutGrid, HelpCircle } from "lucide-react";
 import { AppHeader as ShellHeader, type NavItem } from "../ds";
 import { useLang, type UIKey } from "../i18n";
 
@@ -12,9 +12,10 @@ const TABS: { id: AppTab; label: UIKey; icon: typeof BookOpen }[] = [
 ];
 
 /** Studio shell header: brand · tabs · IT|EN · sun|moon · hamburger. */
-export default function AppHeader({ activeTab, onTabChange }: {
+export default function AppHeader({ activeTab, onTabChange, onHelp }: {
   activeTab: AppTab;
   onTabChange: (tab: AppTab) => void;
+  onHelp?: () => void;
 }) {
   const { t, lang, setLang, isLoadingLang } = useLang();
   const items: NavItem[] = TABS.map(({ id, label, icon }) => ({
@@ -45,6 +46,20 @@ export default function AppHeader({ activeTab, onTabChange }: {
       items={items}
       navVariant="tabs"
       navLabel={t("a11y.mainNavigation")}
+      actions={
+        onHelp ? (
+          <button
+            type="button"
+            className="ds-btn ds-btn-ghost ds-btn--sm"
+            onClick={onHelp}
+            aria-label={lang === "it" ? "Aiuto" : "Help"}
+            title={lang === "it" ? "Aiuto" : "Help"}
+          >
+            <HelpCircle size={16} aria-hidden="true" />
+            <span className="ds-btn-label">{lang === "it" ? "Aiuto" : "Help"}</span>
+          </button>
+        ) : undefined
+      }
     />
   );
 }
