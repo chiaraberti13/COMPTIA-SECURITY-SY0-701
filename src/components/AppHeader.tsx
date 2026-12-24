@@ -50,7 +50,7 @@ export default function AppHeader({ activeTab, onTabChange, onHelp }: {
         onHelp ? (
           <button
             type="button"
-            className="ds-btn ds-btn-ghost ds-btn--sm"
+            className="ds-btn"
             onClick={onHelp}
             aria-label={lang === "it" ? "Aiuto" : "Help"}
             title={lang === "it" ? "Aiuto" : "Help"}
