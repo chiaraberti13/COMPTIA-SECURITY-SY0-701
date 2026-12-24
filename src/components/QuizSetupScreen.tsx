@@ -2,7 +2,7 @@ import '../ecosystem-layout.css';
 import type { QuizSession } from "../hooks/useQuizSession";
 import type { DomainCounts, QuizSetup } from "../hooks/useQuizSetup";
 import React from "react";
-import { TrendingUp, Check, ChevronRight, RefreshCw, Activity, Clock, Layers } from "lucide-react";
+import { TrendingUp, Check, ChevronRight, RefreshCw, Clock, Layers } from "lucide-react";
 import { ALL_OBJECTIVES } from "../questionObjectives";
 import type { Question } from "../types";
 import type { Readiness, ReviewObjective } from "../readiness";
@@ -77,15 +77,11 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
     /* Start Quiz Panel */
     <div className="eco-assessment-shell text-left" id="quiz_start_screen">
       <div className="eco-assessment-head space-y-3">
-        <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-500/30 rounded-full flex items-center justify-center shadow-inner" id="start_icon_box">
-          <Activity className="w-8 h-8 text-cyan-400" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-100" id="start_screen_title">{t("quiz.title")}</h2>
-          <p className="text-sm text-slate-400 leading-relaxed">
-            {t("quiz.subtitle")}
-          </p>
-        </div>
+        <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
+        <h2 className="text-xl font-bold text-slate-100" id="start_screen_title">{t("quiz.title")}</h2>
+        <p className="text-sm text-slate-400 leading-relaxed">
+          {t("quiz.subtitle")}
+        </p>
       </div>
 
       <div className="space-y-2 bg-slate-950/40 border border-slate-800/60 p-4 rounded-md" id="presets_container">
