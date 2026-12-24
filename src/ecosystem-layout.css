@@ -11,7 +11,7 @@
 .eco-tile{width:64px;height:64px;flex:none;display:grid;place-items:center;border:1px solid var(--ds-primary);border-radius:16px;background:var(--ds-surface);color:var(--ds-primary);overflow:hidden}
 .eco-tile svg{width:30px;height:30px}
 .eco-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.eco-stat,.eco-controls,.eco-card,.eco-drill{min-width:0;border:1px solid var(--ds-stroke);border-radius:14px;background:var(--ds-surface);padding:16px}
+.eco-stat,.eco-controls,.eco-card,.eco-drill{min-width:0;border:1px solid var(--ds-stroke);border-radius:12px;background:var(--ds-surface);padding:20px}
 .eco-stat strong{font-size:clamp(1.4rem,2vw,1.9rem);font-weight:750;display:block;font-variant-numeric:tabular-nums;color:var(--ds-ink)}
 .eco-stat span{font-size:.85rem;color:var(--ds-ink-muted)}
 .eco-controls{display:grid;gap:14px}
