@@ -653,6 +653,14 @@ export default function App() {
     };
   }, []);
 
+  // Manual (studio tab) header stats, mirroring the stats band the sibling apps'
+  // manuals carry (domains · concepts · questions · studied).
+  const MANUAL_DOMAINS = [1, 2, 3, 4, 5] as const;
+  const manualTopicsOf = (d: (typeof MANUAL_DOMAINS)[number]) => getDomainTopics(d, lang).flatMap((g) => g.subtopics);
+  const manualConcepts = MANUAL_DOMAINS.reduce((n, d) => n + manualTopicsOf(d).length, 0);
+  const manualStudied = MANUAL_DOMAINS.reduce((n, d) => n + manualTopicsOf(d).filter((tp) => study.checkedItems[tp.checklistKey]).length, 0);
+  const manualQuestions = MANUAL_DOMAINS.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0);
+
   return (
     // reducedMotion="user": animations follow the operating-system setting
     // "reduce motion" (WCAG 2.3.3), transforms are skipped and only opacity fades.
@@ -691,9 +699,16 @@ export default function App() {
             <div className="flex-1 min-w-0 overflow-y-auto" id="studio_layout">
               <div className="cs-manual-shell">
                 <header className="ds-page-head">
+                  <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
                   <h2 className="ds-h1">{lang === "it" ? "Manuale Security+" : "Security+ manual"}</h2>
                   <p className="ds-lead">{lang === "it" ? "Seleziona un dominio, consulta obiettivi e concetti e poi esercitati sulle domande corrispondenti." : "Choose a domain, read objectives and concepts, then practise the corresponding questions."}</p>
                 </header>
+                <div className="cs-kpis">
+                  <div><strong>5</strong><span>{lang === "it" ? "Domini" : "Domains"}</span></div>
+                  <div><strong>{manualConcepts}</strong><span>{lang === "it" ? "Concetti" : "Concepts"}</span></div>
+                  <div><strong>{manualQuestions}</strong><span>{lang === "it" ? "Domande" : "Questions"}</span></div>
+                  <div><strong>{manualStudied}/{manualConcepts}</strong><span>{lang === "it" ? "Studiati" : "Studied"}</span></div>
+                </div>
                 <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="cs-domain-grid">
                   {([1, 2, 3, 4, 5] as const).map(domain => {
                     const guide = getDomainGuide(domain, lang);
