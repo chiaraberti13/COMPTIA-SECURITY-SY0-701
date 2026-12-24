@@ -76,29 +76,31 @@ export default function OverviewPanel({
             [domainMeta.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0), lang === "it" ? "Domande" : "Questions"]
           ].map(([value, name]) => <div key={name}><strong>{value}</strong><span>{name}</span></div>)}
         </div>
-        <div className="eco-grid">{domainMeta.map((domain,i)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{[12,22,18,28,20][i]}%</span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><span>{t("ov.open")} →</span></button>)}</div>
-        {/* Shortcut cards to the other sections */}
-        <nav aria-label={t("ov.sectionsLabel")} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {/* Section catalog — placed right after the KPIs like the OSI curriculum,
+            using the shared eco-card so it matches the domain cards below. */}
+        <nav aria-label={t("ov.sectionsLabel")} className="eco-grid">
           {shortcuts.map(({ tab, icon: Icon, title, desc }) => (
             <button
               key={tab}
               type="button"
               id={`overview_card_${tab}`}
               onClick={() => onNavigate(tab)}
-              className="group flex flex-col items-start gap-2 rounded-lg border border-slate-800 bg-slate-900 p-4 text-left transition-colors hover:border-cyan-500/50 hover:bg-slate-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+              className="eco-card text-left"
             >
-              <span className="flex items-center gap-2 text-cyan-400">
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="text-sm font-bold text-slate-100">{t(title)}</span>
+              <span className="flex items-center gap-2">
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" style={{ color: "var(--ds-accent)" }} />
+                <h3>{t(title)}</h3>
               </span>
-              <span className="text-sm leading-relaxed text-slate-400">{t(desc)}</span>
-              <span className="mt-auto flex items-center gap-1 text-xs font-mono text-cyan-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <p>{t(desc)}</p>
+              <span className="mt-auto inline-flex items-center gap-1">
                 {t("ov.open")}
-                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </button>
           ))}
         </nav>
+
+        <div className="eco-grid">{domainMeta.map((domain,i)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{[12,22,18,28,20][i]}%</span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><span>{t("ov.open")} →</span></button>)}</div>
 
         {/* Where do I start? */}
         <StudyPathsPanel defaultOpen={false} onAction={onStudyAction} />
