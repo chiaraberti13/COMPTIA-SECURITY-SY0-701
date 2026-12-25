@@ -591,6 +591,13 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
             role="tablist"
             aria-label={t("gloss.viewSwitcher")}
             id="glossary_view_switcher"
+            onKeyDown={(e) => {
+              if (!["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+              e.preventDefault();
+              const next = e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "Home" ? "terms" : "acronyms";
+              setView(next);
+              requestAnimationFrame(() => document.getElementById(`glossary_view_${next}`)?.focus());
+            }}
           >
             {(
               [
@@ -604,6 +611,8 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                 role="tab"
                 id={`glossary_view_${id}`}
                 aria-selected={view === id}
+                aria-controls={`glossary_${id}_panel`}
+                tabIndex={view === id ? 0 : -1}
                 onClick={() => setView(id)}
                 className={`min-h-11 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${view === id ? "bg-cyan-700 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-800"}`}
               >
@@ -618,6 +627,9 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
           <div
             className="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-6 relative overflow-hidden shadow-xl"
             id="glossary_acronyms_panel"
+            role="tabpanel"
+            aria-labelledby="glossary_view_acronyms"
+            tabIndex={-1}
           >
             <div className="absolute -top-16 -left-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
             <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
@@ -632,7 +644,13 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
         )}
 
         {(!hasAcronymDrill || view === "terms") && (
-          <>
+          <div
+            className="space-y-6"
+            id="glossary_terms_panel"
+            role={hasAcronymDrill ? "tabpanel" : undefined}
+            aria-labelledby={hasAcronymDrill ? "glossary_view_terms" : undefined}
+            tabIndex={hasAcronymDrill ? -1 : undefined}
+          >
             <header className="eco-hero"><span className="eco-tile"><BookOpen aria-hidden="true"/></span><div><h2>{t("gloss.heroTitle")}</h2><p>{t("gloss.heroSubtitle")}</p></div></header>
             <div className="eco-stats">
               {[[allTerms.length,lang==="it"?"Termini":"Terms"],[allTerms.filter(x=>x.isAcronym).length,lang==="it"?"Acronimi":"Acronyms"],[allTerms.filter(x=>x.examTip).length,lang==="it"?"Suggerimenti esame":"Exam tips"],[bookmarkedIds.length,lang==="it"?"Preferiti":"Bookmarks"]].map(([n,label])=><div key={label} className="eco-stat"><strong>{n}</strong><span>{label}</span></div>)}
@@ -1052,7 +1070,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                 </div>
               )}
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>
