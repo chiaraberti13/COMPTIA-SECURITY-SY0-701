@@ -914,11 +914,11 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                                   ? t("gloss.removeBookmark")
                                   : t("gloss.addBookmark")
                               }
-                              aria-label={
+                              aria-label={`${
                                 isBookmarked
                                   ? t("gloss.removeBookmark")
                                   : t("gloss.addBookmark")
-                              }
+                              }: ${item.term}`}
                             >
                               <Bookmark
                                 className={`w-4 h-4 ${isBookmarked ? "fill-cyan-400" : ""}`}
@@ -954,7 +954,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
                           {/* EXPANDABLE DETAILS */}
                           {isExpanded && (
-                            <div className="mt-3 text-xs text-slate-300 space-y-2 border-t border-slate-800 pt-3 animate-fade-in">
+                            <div id={`gloss-details-${item.id}`} className="mt-3 text-xs text-slate-300 space-y-2 border-t border-slate-800 pt-3 animate-fade-in">
                               <div className="font-semibold text-slate-200 text-xs uppercase tracking-wider text-cyan-400">
                                 {t("gloss.detailsHeading")}
                               </div>
@@ -1002,6 +1002,8 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                               setExpandedTermId(isExpanded ? null : item.id)
                             }
                             className="ds-btn ds-btn-link"
+                            aria-expanded={isExpanded}
+                            aria-controls={`gloss-details-${item.id}`}
                           >
                             {isExpanded ? (
                               <>
