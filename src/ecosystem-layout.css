@@ -19,7 +19,7 @@
 .eco-searchrow label{min-width:0;flex:1 1 200px;display:grid;gap:5px;font-size:.85rem;font-weight:600;color:var(--ds-ink-2)}
 .eco-searchrow input,.eco-searchrow select{min-height:44px;width:100%;border:1px solid var(--ds-stroke-strong);background:var(--ds-canvas);color:var(--ds-ink);padding:9px 12px;border-radius:9px}
 .eco-alpha button{min-width:34px;min-height:34px;padding:4px 8px}
-.eco-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.eco-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .eco-card{display:flex;flex-direction:column;gap:10px;position:relative;overflow-wrap:anywhere;transition:border-color .18s,transform .18s}
 .eco-card>:last-child{margin-top:auto}
 .eco-card:hover{border-color:var(--ds-accent)}
@@ -36,8 +36,9 @@
 .eco-drill h2{font-size:2rem;color:var(--ds-ink)}
 .eco-drill .eco-actions{justify-content:center}
 .eco-count{font-size:.85rem;color:var(--ds-ink-muted);margin:0}
-@media(max-width:1000px){.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.eco-grid{grid-template-columns:1fr}.eco-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.eco-hero{padding:16px;gap:12px}.eco-tile{width:48px;height:48px}.eco-tile svg{width:24px;height:24px}.eco-controls{padding:12px}}
+@media(max-width:1023px){.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.eco-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.eco-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.eco-hero{padding:16px;gap:12px}.eco-tile{width:48px;height:48px}.eco-tile svg{width:24px;height:24px}.eco-controls{padding:12px}}
 @media(prefers-reduced-motion:reduce){.eco-card{transition:none}}
 .eco-dashboard-hero{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
 .eco-flow{min-width:0;background:var(--ds-surface-subtle);border:1px solid var(--ds-stroke);border-radius:12px;padding:20px;position:relative;overflow:hidden}

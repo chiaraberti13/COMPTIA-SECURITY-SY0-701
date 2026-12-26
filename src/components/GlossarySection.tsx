@@ -568,7 +568,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
   return (
     <div
-      className="flex-1 flex flex-col bg-slate-950 custom-scrollbar p-4 md:p-6"
+      className="flex-1 min-w-0 flex flex-col bg-slate-950 custom-scrollbar p-4 md:p-6"
       id="glossary_root"
     >
       <div className="max-w-7xl w-full mx-auto space-y-6">
@@ -906,10 +906,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                   </button>
                 </div>
               ) : (
-                <div
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
-                  id="glossary_grid"
-                >
+                <div className="eco-grid" id="glossary_grid">
                   {filteredTerms.map((item) => {
                     const domStyle = DOMAIN_INFO[item.domainId];
                     const catStyle =
