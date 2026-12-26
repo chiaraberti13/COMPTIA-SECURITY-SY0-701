@@ -634,6 +634,18 @@ export default function App() {
         className="min-h-screen bg-slate-950 flex flex-col font-sans text-slate-100"
         id="app_root"
       >
+        {/* Skip link: focusable, jumps to the main landmark. preventDefault keeps
+          it from writing the hash, which drives tab routing. */}
+        <a
+          href="#main_split_layout"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-[300] focus:top-2 focus:left-2 focus:rounded-md focus:bg-cyan-700 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("main_split_layout")?.focus();
+          }}
+        >
+          {lang === "it" ? "Vai al contenuto" : "Skip to content"}
+        </a>
         {/* Top Professional Header - Sleek Interface Style */}
         {/* Phones and tablets: brand and language on the first row, the four
           sections as equal columns on the second, all visible without
@@ -644,10 +656,12 @@ export default function App() {
           onHelp={() => setShowOnboarding(true)}
         />
 
-        {/* Main Content Area Grid */}
-        <div
+        {/* Main Content Area Grid — single main landmark for every tab. */}
+        <main
           className="flex-1 flex relative"
           id="main_split_layout"
+          tabIndex={-1}
+          aria-label={lang === "it" ? "Contenuto principale" : "Main content"}
         >
           {/* TAB 0: PANORAMICA (home / overview) */}
           {activeTab === "overview" && (
@@ -720,7 +734,7 @@ export default function App() {
             scroll origin), which hid the quiz set-up on phones. Auto margins
             centre when there is room and collapse to 0 when not. */}
           {activeTab === "quiz" && (
-            <main
+            <div
               className="flex-1 bg-slate-950 p-3 sm:p-6"
               id="quiz_layout"
             >
@@ -832,7 +846,7 @@ export default function App() {
                   />
                 )}
               </div>
-            </main>
+            </div>
           )}
 
           {/* TAB 3: GLOSSARIO SY0-701 (+ acronym flashcards) */}
@@ -862,7 +876,7 @@ export default function App() {
               }}
             />
           )}
-        </div>
+        </main>
 
         {/*
         Study-notes disclaimer.

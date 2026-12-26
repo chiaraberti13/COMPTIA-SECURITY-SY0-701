@@ -44,7 +44,7 @@ export default function OverviewPanel({
   const domainMeta = [1, 2, 3, 4, 5] as const;
 
   return (
-    <main
+    <div
       className="flex-1 bg-slate-950 p-3 sm:p-6"
       id="overview_layout"
       aria-labelledby="overview_title"
@@ -162,6 +162,6 @@ export default function OverviewPanel({
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
