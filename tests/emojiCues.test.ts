@@ -17,9 +17,9 @@ import { describe, expect, it } from "vitest";
  *   a sentence.
  */
 
-const PICTOGRAPH = /(?![\u2190-\u21FF])\p{Extended_Pictographic}/u;
+const PICTOGRAPH = /(?![\u2190-\u21FF\u00A9\u00AE\u2122])\p{Extended_Pictographic}/u;
 /** An emoji followed by nothing but a cell border, punctuation or the end of the line. */
-const EMOJI_WITHOUT_WORDS = /(?![\u2190-\u21FF])\p{Extended_Pictographic}\uFE0F?(?=\s*(?:[|.,;:!?)]|$))/u;
+const EMOJI_WITHOUT_WORDS = /(?![\u2190-\u21FF\u00A9\u00AE\u2122])\p{Extended_Pictographic}\uFE0F?(?=\s*(?:[|.,;:!?)]|$))/u;
 
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
@@ -49,6 +49,8 @@ describe("emoji and badges", () => {
   it("are recognised by the checks above", () => {
     expect(PICTOGRAPH.test("⚠️ Errore")).toBe(true);
     expect(PICTOGRAPH.test("A ↔ B")).toBe(false);
+    // Copyright, registered and trademark are typographic/legal marks, not cues.
+    expect(PICTOGRAPH.test("© 2026")).toBe(false);
     expect(EMOJI_WITHOUT_WORDS.test("| Spoofing | Rate limit | ✅ |")).toBe(true);
     expect(EMOJI_WITHOUT_WORDS.test("lo stato è 🟡 e non ✅.")).toBe(true);
     expect(EMOJI_WITHOUT_WORDS.test("| ✅ mitigato |")).toBe(false);

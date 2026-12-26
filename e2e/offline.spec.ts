@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import type { AddressInfo } from "node:net";
 import { offlineFiles } from "../scripts/offline-build";
 import { createApp } from "../server/app";
-import { createDailyBudget } from "../server/aiGuard";
 import { STORAGE_KEYS } from "../src/storage";
 import { openTab } from "./helpers";
 
@@ -75,7 +74,6 @@ for (const initial of ["it", "en"] as const) {
     const progress = await page.evaluate(keys => ({ history: localStorage.getItem(keys.quizHistory), questions: localStorage.getItem(keys.questionProgress) }), STORAGE_KEYS);
     expect(JSON.parse(progress.history ?? "[]").length).toBeGreaterThan(0);
     expect(Object.keys(JSON.parse(progress.questions ?? "{}")).length).toBe(10);
-    if (await page.locator("#trigger_remediation_btn").isVisible()) await expect(page.locator("#trigger_remediation_btn")).toBeDisabled();
 
     // PBQ practice, folded into the Simulator, also runs offline.
     await page.locator("#sim_mode_practice").click();
@@ -83,11 +81,6 @@ for (const initial of ["it", "en"] as const) {
     await expect(page.locator("#pbq_active")).toBeVisible();
     await expect(page.locator("#pbq_prompt")).not.toBeEmpty();
 
-    if (!(await page.locator("#ai_sidebar").isVisible())) { await openTab(page, "studio"); await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
-    await expect(page.locator("#ai_offline_notice")).toContainText(/Internet/);
-    await page.locator("#chat_text_input").fill("Explain SIEM");
-    await expect(page.locator("#chat_submit_btn")).toBeDisabled();
-    await expect(page.locator("#chip_threats")).toBeDisabled();
     expect(apiRequests).toEqual([]);
     expect(await page.evaluate(async () => fetch("/healthz").then(() => true).catch(() => false))).toBe(false);
 
@@ -99,8 +92,6 @@ for (const initial of ["it", "en"] as const) {
     await second.close();
     await context.setOffline(false);
     await ready(page);
-    await expect(page.locator("#chat_submit_btn")).toBeEnabled();
-    expect(await page.locator("#chat_text_input").inputValue()).toBe("Explain SIEM");
   });
 }
 
@@ -112,9 +103,7 @@ test("a completed update waits for the learner and preserves the running quiz un
     mkdirSync(dirname(destination), { recursive: true });
     copyFileSync(join("dist", file), destination);
   }
-  const app = createApp({ isProduction: true, distPath: directory, model: "test", timeoutMs: 1000,
-    budget: createDailyBudget(0), getApiKey: () => undefined,
-    createClient: () => { throw new Error("AI unavailable in offline test"); }, logger: { log: () => {} } });
+  const app = createApp({ isProduction: true, distPath: directory });
   const server = app.listen(0, "127.0.0.1");
   await new Promise(resolve => server.once("listening", resolve));
   try {

@@ -300,16 +300,6 @@ test.describe("your data (export, import, delete)", () => {
   });
 });
 
-test.describe("AI transparency", () => {
-  test("the AI Trainer always shows its limits and a privacy warning", async ({ page }) => {
-    await openApp(page);
-    // The panel starts open on wide screens and closed on phones.
-    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
-    await expect(page.locator("#ai_disclaimer")).toContainText("possono contenere errori");
-    await expect(page.locator("#ai_disclaimer")).toContainText("dati personali");
-  });
-});
-
 test.describe("Content-Security-Policy", () => {
   test("no view breaks the policy or contacts another origin, and the bundled fonts load", async ({ page, baseURL }) => {
     const origin = new URL(baseURL!).origin;
@@ -459,39 +449,6 @@ test.describe("study paths (Where do I start?)", () => {
   });
 });
 
-test.describe("AI access code", () => {
-  test("asks for the code when the server requires it, then sends it with the next question", async ({ page }) => {
-    const sentCodes: (string | undefined)[] = [];
-    await page.route("**/api/chat", async (route) => {
-      const code = route.request().headers()["x-access-token"];
-      sentCodes.push(code);
-      if (code !== "correct-horse-battery-staple") {
-        await route.fulfill({ status: 401, json: { code: "access_token_required", error: "code needed" } });
-      } else {
-        await route.fulfill({ status: 200, json: { reply: "Risposta sbloccata" } });
-      }
-    });
-
-    await openApp(page);
-    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
-    await expect(page.locator("#ai_access_form")).toHaveCount(0);
-
-    await page.locator("#chat_text_input").fill("Che cos'è l'ALE?");
-    await page.locator("#chat_submit_btn").click();
-    await expect(page.locator("#ai_access_form")).toBeVisible();
-    expect(await seriousViolations(page)).toEqual([]);
-
-    await page.locator("#ai_access_input").fill("correct-horse-battery-staple");
-    await page.locator("#ai_access_submit").click();
-    await expect(page.locator("#ai_access_form")).toHaveCount(0);
-
-    await page.locator("#chat_text_input").fill("Che cos'è l'ALE?");
-    await page.locator("#chat_submit_btn").click();
-    await expect(page.locator("#ai_sidebar")).toContainText("Risposta sbloccata");
-    expect(sentCodes).toEqual([undefined, "correct-horse-battery-staple"]);
-  });
-});
-
 test.describe("glossary terms in context", () => {
   test("after an answer, a glossary acronym shows its definition in place", async ({ page }) => {
     test.slow();
@@ -530,37 +487,6 @@ test.describe("glossary terms in context", () => {
   });
 });
 
-test.describe("AI output is untrusted", () => {
-  test("HTML, scripts and javascript: links in an answer are shown as text, never run", async ({ page }) => {
-    const hostile =
-      'Here is **bold**. <img src="x" onerror="window.__pwned = true"> ' +
-      '<script>window.__pwned = true</script> [click me](javascript:window.__pwned=true)';
-    await page.route("**/api/chat", (route) => route.fulfill({ status: 200, json: { reply: hostile } }));
-
-    await openApp(page);
-    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
-    await page.locator("#chat_text_input").fill("Explain XSS");
-    await page.locator("#chat_submit_btn").click();
-
-    const log = page.locator("#chat_messages_area");
-    await expect(log).toContainText("<img");
-    await expect(log.locator("img, script, a[href^='javascript' i], [onerror]")).toHaveCount(0);
-    expect(await page.evaluate(() => (window as unknown as { __pwned?: boolean }).__pwned)).toBeUndefined();
-  });
-
-  test("an answer of the wrong shape is refused with a message, not shown", async ({ page }) => {
-    await page.route("**/api/chat", (route) => route.fulfill({ status: 200, json: { reply: { html: "<b>x</b>" } } }));
-
-    await openApp(page);
-    if (!(await page.locator("#ai_sidebar").isVisible())) { await page.locator("#optional_study_support > summary").click(); await page.locator("#toggle_sidebar_btn").click(); }
-    await page.locator("#chat_text_input").fill("Explain XSS");
-    await page.locator("#chat_submit_btn").click();
-
-    await expect(page.locator("#chat_messages_area")).toContainText("risposta del server non valida");
-    await expect(page.locator("#chat_messages_area")).not.toContainText("[object Object]");
-  });
-});
-
 test.describe("domain routes (before you start, where to go next)", () => {
   test("a next step jumps to the linked objective in another domain's guide", async ({ page }) => {
     await openApp(page);
@@ -582,54 +508,6 @@ test.describe("domain routes (before you start, where to go next)", () => {
     await page.locator("#guide_contents_1").getByRole("link", { name: "Errori comuni" }).click();
     await expect(page.locator("#guide_h_traps_1")).toBeFocused();
     await expect(page.locator("#guide_h_traps_1")).toBeInViewport();
-  });
-});
-
-test.describe("adaptive remediation", () => {
-  const aiQuestion = (i: number) => ({
-    id: 9_000_000 + i,
-    topic: `Topic ${i}`,
-    level: "ANALISI",
-    scenario: `A business scenario number ${i}.`,
-    question: `Which is the BEST option ${i}?`,
-    options: ["A", "B", "C", "D"],
-    answerIndex: 0,
-    explanation: `A is best in scenario ${i}.`,
-  });
-
-  test("after a run, the AI questions can be answered with the keyboard, then the results come back", async ({ page }) => {
-    await page.route("**/api/quiz/remediation", (route) =>
-      route.fulfill({ status: 200, json: { questions: [0, 1, 2].map(aiQuestion) } })
-    );
-    await openApp(page);
-    await openTab(page, "quiz");
-    await page.getByRole("button", { name: /Mini/ }).first().click();
-    await page.locator("#start_quiz_btn").click();
-
-    // Answer every question with the last options: some will be wrong.
-    for (let i = 0; i < 10; i++) {
-      await page.keyboard.press("4");
-      if (await page.locator("#quiz_confirm_btn").isDisabled()) await page.keyboard.press("3");
-      await page.keyboard.press("Enter");
-      await page.keyboard.press("Enter");
-    }
-    await expect(page.locator("#quiz_completed_screen")).toBeVisible();
-
-    await page.locator("#trigger_remediation_btn").click();
-    await expect(page.locator("#remediation_question_screen")).toBeVisible();
-    await expect(page.locator("#remediation_ai_notice")).toBeVisible();
-
-    for (let i = 0; i < 3; i++) {
-      await expect(page.locator("#remediation_q_header")).toContainText(`${i + 1}`);
-      await page.keyboard.press("1");
-      await page.keyboard.press("Enter");
-      await page.keyboard.press("Enter");
-    }
-    await expect(page.locator("#remediation_ended_screen")).toBeVisible();
-    await expect(page.locator("#remediation_score_digits")).toHaveText("3 / 3");
-
-    await page.locator("#remediation_end_btn").click();
-    await expect(page.locator("#quiz_completed_screen")).toBeVisible();
   });
 });
 
@@ -673,23 +551,6 @@ test.describe("stable links", () => {
 
 test.describe("heading structure", () => {
   test("every view has one h1 and never skips a heading level", async ({ page }) => {
-    await page.route("**/api/quiz/remediation", (route) =>
-      route.fulfill({
-        status: 200,
-        json: {
-          questions: [0, 1, 2].map((i) => ({
-            id: 9_100_000 + i,
-            topic: `Topic ${i}`,
-            level: "ANALISI",
-            scenario: `A business scenario number ${i}.`,
-            question: `Which is the BEST option ${i}?`,
-            options: ["A", "B", "C", "D"],
-            answerIndex: 0,
-            explanation: `A is best in scenario ${i}.`,
-          })),
-        },
-      })
-    );
     await openApp(page);
     await page.locator("#domain_guide_1 > summary").click();
     expect(await headingProblems(page), "study").toEqual([]);
@@ -715,16 +576,6 @@ test.describe("heading structure", () => {
     await expect(page.locator("#quiz_completed_screen")).toBeVisible();
     expect(await headingProblems(page), "results").toEqual([]);
 
-    await page.locator("#trigger_remediation_btn").click();
-    await expect(page.locator("#remediation_question_screen")).toBeVisible();
-    expect(await headingProblems(page), "remediation question").toEqual([]);
-    for (let i = 0; i < 3; i++) {
-      await page.keyboard.press("1");
-      await page.keyboard.press("Enter");
-      await page.keyboard.press("Enter");
-    }
-    await expect(page.locator("#remediation_ended_screen")).toBeVisible();
-    expect(await headingProblems(page), "remediation results").toEqual([]);
   });
 });
 

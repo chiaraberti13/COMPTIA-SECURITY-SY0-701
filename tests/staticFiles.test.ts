@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createDailyBudget } from "../server/aiGuard";
 import { acceptsEncoding, createApp } from "../server/app";
 import { precompress } from "../scripts/precompress";
 
@@ -46,12 +45,6 @@ beforeAll(async () => {
   const app = createApp({
     isProduction: true,
     distPath: dist,
-    model: "test-model",
-    timeoutMs: 5_000,
-    budget: createDailyBudget(1),
-    getApiKey: () => undefined,
-    logger: { log: () => {} },
-    createClient: () => ({ models: { generateContent: async () => ({ text: "" }) } }),
   });
   server = app.listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
