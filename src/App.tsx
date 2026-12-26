@@ -3,7 +3,7 @@ import ScrollDock from "./components/ScrollDock";
 import { useExamSession } from "./hooks/useExamSession";
 import { assembleExam, availableExamPbqs } from "./exam";
 import React, { useState, useEffect, useEffectEvent, useMemo } from "react";
-import { X, AlertTriangle, Info, Activity, ClipboardList } from "lucide-react";
+import { X, AlertTriangle, Activity, ClipboardList } from "lucide-react";
 import {
   getDomainTopics,
   getDomainQuestions,
@@ -942,20 +942,18 @@ export default function App() {
         README, so the statement has to live where the study happens.
       */}
         <OfflineStatus offline={offline} />
-        <footer
-          className="shrink-0 border-t border-slate-800 bg-slate-900/50 px-3 sm:px-6 py-1.5 flex items-start gap-2 text-xs leading-snug text-slate-400"
-          id="app_disclaimer"
-        >
-          <Info
-            className="w-3 h-3 shrink-0 mt-[1px] text-slate-600"
-            aria-hidden="true"
-          />
-          <p className="min-w-0">
-            <span className="font-semibold text-slate-400">
-              {t("disclaimer.notOfficial")}
-            </span>{" "}
+        <footer className="eco-footer" id="app_disclaimer">
+          <p className="eco-footer-note">{lang === "it"
+            ? "Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione."
+            : "Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification."}</p>
+          <p className="eco-footer-note">
+            <span className="font-semibold">{t("disclaimer.notOfficial")}</span>{" "}
             {t("disclaimer.verify")}
           </p>
+          <div className="eco-footer-meta">
+            <span>{lang === "it" ? "Costruito da Chiara Berti © 2026 · " : "Built by Chiara Berti © 2026 · "}<a href="https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+            <span>{lang === "it" ? "Licenza GPL-3.0" : "GPL-3.0 license"} · <a href="https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></span>
+          </div>
         </footer>
 
         {/* Inline notification (replaces window.alert) */}
