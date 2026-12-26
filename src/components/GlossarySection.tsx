@@ -12,7 +12,6 @@ import {
   ChevronDown,
   ChevronUp,
   RotateCcw,
-  MessageSquare,
   Tag,
   Layers,
 } from "lucide-react";
@@ -398,7 +397,6 @@ const inDomain = (term: GlossaryTerm, domainId: number) =>
   term.domainId === domainId || term.alsoIn.includes(domainId);
 
 interface GlossarySectionProps {
-  onAskAI?: (prompt: string) => void;
   /**
    * Acronym flashcard drill, relocated here from its former top-level tab.
    * Optional so the glossary can still render terms-only in unit tests; the
@@ -410,7 +408,6 @@ interface GlossarySectionProps {
 }
 
 export const GlossarySection: React.FC<GlossarySectionProps> = ({
-  onAskAI,
   flashcards,
   acronymDeck,
   onStudyConcept,
@@ -483,15 +480,6 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
     void navigator.clipboard?.writeText(textToCopy).catch(() => undefined);
     setCopiedTermId(term.id);
     setTimeout(() => setCopiedTermId(null), 2000);
-  };
-
-  const handleAskAIAboutTerm = (term: GlossaryTerm, e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (onAskAI) {
-      onAskAI(
-        t("gloss.askAIPrompt", { term: term.term, domain: term.domainShort }),
-      );
-    }
   };
 
   // The results sit below the hero and the filter panel, often off-screen.
@@ -1052,16 +1040,6 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                               </span>
                             </button>
 
-                            {onAskAI && (
-                              <button
-                                onClick={(e) => handleAskAIAboutTerm(item, e)}
-                                className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
-                                title={t("gloss.askAITitle")}
-                              >
-                                <MessageSquare className="w-3.5 h-3.5" />
-                                <span>{t("gloss.askAI")}</span>
-                              </button>
-                            )}
                           </div>
                         </div>
                       </div>

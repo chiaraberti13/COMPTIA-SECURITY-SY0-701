@@ -3,7 +3,6 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import QuizResultsScreen from "../src/components/QuizResultsScreen";
 import type { QuizSession } from "../src/hooks/useQuizSession";
-import type { Remediation } from "../src/hooks/useRemediation";
 import type { RunObjectiveResult } from "../src/readiness";
 import { LanguageProvider } from "../src/i18n";
 import type { Question } from "../src/types";
@@ -32,8 +31,6 @@ const quiz = {
   wrongQuestions: [],
 } as unknown as QuizSession;
 
-const remediation = { isGeneratingRemediation: false, remediationError: null } as unknown as Remediation;
-
 const runObjectives: RunObjectiveResult[] = [
   { code: "1.1", total: 2, correct: 1, accuracy: 50 },
   { code: "4.6", total: 1, correct: 1, accuracy: 100 },
@@ -45,12 +42,10 @@ function renderResults(props: Partial<Parameters<typeof QuizResultsScreen>[0]> =
     <LanguageProvider>
       <QuizResultsScreen
         quiz={quiz}
-        remediation={remediation}
         activeObjective={null}
         runObjectives={runObjectives}
         onRestart={() => {}}
         onRetryMistakes={() => {}}
-        onStartRemediation={() => {}}
         onStudyAction={onStudyAction}
         onBackToStudio={() => {}}
         {...props}

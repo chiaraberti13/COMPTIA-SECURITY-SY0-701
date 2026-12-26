@@ -1,37 +1,30 @@
 import type { QuizSession } from "../hooks/useQuizSession";
-import type { Remediation } from "../hooks/useRemediation";
-import { Check, X, ChevronRight, RefreshCw, AlertTriangle, Award, BookOpen, Sparkles } from "lucide-react";
+import { Check, X, ChevronRight, RefreshCw, AlertTriangle, Award, BookOpen } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import MarkdownText, { InlineText } from "./MarkdownText";
 import { hasPassedRun, correctIndexes, isSelectionCorrect } from "../quiz";
 import type { StudyAction } from "../studyPaths";
 import type { RunObjectiveResult } from "../readiness";
-import { useOnline } from "../network";
 
 /**
  * The end of a simulator run: score and pass mark, the per-objective analysis,
  * the objective follow-up, retry and AI remediation, the answer review and the
  * way back.
  */
-export default function QuizResultsScreen({ quiz, remediation, activeObjective, runObjectives, onRestart, onRetryMistakes, onStartRemediation, onStudyAction, onBackToStudio }: {
+export default function QuizResultsScreen({ quiz, activeObjective, runObjectives, onRestart, onRetryMistakes, onStudyAction, onBackToStudio }: {
   quiz: QuizSession;
-  remediation: Remediation;
   activeObjective: string | null;
   /** Per-objective breakdown of this run, weakest first. */
   runObjectives: RunObjectiveResult[];
   onRestart: () => void;
   onRetryMistakes: () => void;
-  onStartRemediation: () => void;
   onStudyAction: (action: StudyAction) => void;
   onBackToStudio: () => void;
 }) {
   const { t } = useLang();
-  const online = useOnline();
   const { activeQuestions, quizAnswers, quizScore, reviewWrongOnly, setReviewWrongOnly, setShowReview, showReview, timeUp, wrongQuestions } = quiz;
-  const { isGeneratingRemediation, remediationError } = remediation;
   const handleStartQuiz = onRestart;
   const handleRetryMistakes = onRetryMistakes;
-  const handleStartRemediation = onStartRemediation;
   const runStudyAction = onStudyAction;
 
   // Single source of truth for "did this run pass?", used by the icon, the
@@ -97,48 +90,17 @@ export default function QuizResultsScreen({ quiz, remediation, activeObjective, 
             ))}
           </div>
 
-          <div className="pt-2 border-t border-slate-800 flex flex-col sm:flex-row justify-between sm:items-center gap-4" id="remediation_actions">
-            <p className="text-sm text-slate-400 max-w-[340px]">
-              {online ? t("quiz.remediationOffer") : t("offline.ai")}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-2 shrink-0">
-              <button
-                type="button"
-                id="retry_mistakes_btn"
-                onClick={handleRetryMistakes}
-                className="ds-btn"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                {t("quiz.retryMistakes")}
-              </button>
-              <button
-                type="button"
-                id="trigger_remediation_btn"
-                disabled={!online || isGeneratingRemediation}
-                onClick={handleStartRemediation}
-                className="ds-btn ds-btn-danger"
-              >
-                {isGeneratingRemediation ? (
-                  <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    {t("quiz.generating")}
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {t("quiz.startAdaptive")}
-                  </>
-                )}
-              </button>
-            </div>
+          <div className="pt-2 border-t border-slate-800 flex justify-end" id="remediation_actions">
+            <button
+              type="button"
+              id="retry_mistakes_btn"
+              onClick={handleRetryMistakes}
+              className="ds-btn ds-btn-primary"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              {t("quiz.retryMistakes")}
+            </button>
           </div>
-
-          {remediationError && (
-            <p className="text-sm text-rose-400 font-mono mt-1 flex items-start gap-1.5" id="remediation_err_text" role="alert">
-              <AlertTriangle className="w-3.5 h-3.5 mt-px flex-shrink-0" aria-hidden="true" />
-              <span>{remediationError}</span>
-            </p>
-          )}
         </div>
       ) : (
         /* Passed Message */

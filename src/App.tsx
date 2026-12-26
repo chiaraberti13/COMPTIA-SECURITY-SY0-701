@@ -19,15 +19,12 @@ import { getDomainGuide } from "./domainGuides";
 import { STORAGE_KEYS, readJSON } from "./storage";
 import { sanitizeChecklist } from "./progressBackup";
 import { buildGlossaryIndex } from "./glossaryIndex";
-import AiAccessForm from "./components/AiAccessForm";
 import { useOfflineStudy } from "./hooks/useOfflineStudy";
 import { useQuizSession } from "./hooks/useQuizSession";
-import { useRemediation } from "./hooks/useRemediation";
 import { useStudySession } from "./hooks/useStudySession";
 import { useQuizSetup, SIMULATION_LENGTHS } from "./hooks/useQuizSetup";
 import QuizSetupScreen from "./components/QuizSetupScreen";
 import QuizResultsScreen from "./components/QuizResultsScreen";
-import RemediationScreen from "./components/RemediationScreen";
 import QuizQuestionScreen from "./components/QuizQuestionScreen";
 import NewQuestionsModal from "./components/NewQuestionsModal";
 import Onboarding from "./components/Onboarding";
@@ -152,9 +149,6 @@ export default function App() {
     () => getDomainGuide(activeDomain, lang),
     [activeDomain, lang],
   );
-  // The AI access code still gates adaptive remediation; a 401 opens this modal.
-  const [aiAccessOpen, setAiAccessOpen] = useState(false);
-
   // Offline-study lifecycle (service worker).
   const offline = useOfflineStudy();
 
@@ -189,21 +183,6 @@ export default function App() {
   // Quiz state
   // Objective of the run in progress, when it is an objective quiz.
   const [activeObjective, setActiveObjective] = useState<string | null>(null);
-  // The adaptive remediation; a 401 from the server opens the access-code form.
-  const remediation = useRemediation({ onLocked: () => setAiAccessOpen(true) });
-  const {
-    remediationActive,
-    remediationQuestions,
-    remediationIndex,
-    remediationSelected,
-    remediationShowFeedback,
-    remediationCompleted,
-  } = remediation;
-  const handleRemediationSelect = remediation.select;
-  const handleRemediationConfirm = remediation.confirm;
-  const handleRemediationNext = remediation.next;
-  const handleStartRemediation = () =>
-    remediation.start(activeQuestions, wrongQuestions);
   const [showNewQuestionsModal, setShowNewQuestionsModal] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(() => {
     try { return !localStorage.getItem("comptia-onboarded"); } catch { return false; }
@@ -213,8 +192,8 @@ export default function App() {
     setShowOnboarding(false);
   };
 
-  // The simulator run and the progress it saves; the timer pauses during the remediation.
-  const quiz = useQuizSession({ paused: remediationActive });
+  // The simulator run and the progress it saves.
+  const quiz = useQuizSession({ paused: false });
   const {
     activeQuestions,
     quizStarted,
@@ -263,12 +242,11 @@ export default function App() {
   /**
    * Starts a simulator run on the given set. Every entry point into a run
    * goes through here, so the session (useQuizSession) and the state kept in
-   * App (objective, remediation) are always reset together.
+   * App (the active objective) are always reset together.
    */
   const beginQuizRun = (questions: Question[]) => {
     quiz.begin(questions);
     setActiveObjective(null);
-    remediation.exit();
   };
 
   const handleStartExam = () => {
@@ -435,12 +413,12 @@ export default function App() {
    * Enter to confirm and to move on. Typing in the chat must not trigger them.
    * ---------------------------------------------------------------- */
   useEffect(() => {
-    // After the run, the keys still drive the remediation questions.
+    // Keyboard shortcuts drive the active quiz question.
     if (
       exam.items.length ||
       activeTab !== "quiz" ||
       !quizStarted ||
-      (quizCompleted && !remediationActive)
+      quizCompleted
     )
       return;
 
@@ -455,10 +433,7 @@ export default function App() {
       )
         return;
 
-      const inRemediation = remediationActive && !remediationCompleted;
-      const current = inRemediation
-        ? remediationQuestions[remediationIndex]
-        : activeQuestions[currentQuestionIndex];
+      const current = activeQuestions[currentQuestionIndex];
       if (!current) return;
 
       const digit = Number(e.key);
@@ -468,17 +443,13 @@ export default function App() {
         digit <= current.options.length
       ) {
         e.preventDefault();
-        if (inRemediation) handleRemediationSelect(digit - 1);
-        else handleSelectOption(digit - 1);
+        handleSelectOption(digit - 1);
         return;
       }
 
       if (e.key === "Enter") {
         e.preventDefault();
-        if (inRemediation) {
-          if (remediationShowFeedback) handleRemediationNext();
-          else handleRemediationConfirm();
-        } else if (showFeedback) {
+        if (showFeedback) {
           handleNextQuestion();
         } else {
           handleConfirmAnswer();
@@ -494,16 +465,10 @@ export default function App() {
     activeTab,
     quizStarted,
     quizCompleted,
-    remediationActive,
-    remediationCompleted,
-    remediationIndex,
-    remediationShowFeedback,
-    remediationSelected,
     currentQuestionIndex,
     showFeedback,
     selectedOptions,
     activeQuestions,
-    remediationQuestions,
   ]);
 
   const maxQuestionsByDomain: Record<number, number> = {
@@ -769,7 +734,7 @@ export default function App() {
                   landing screens only, so it never interrupts an active run. */}
                 {((simMode === "exam" &&
                   exam.items.length === 0 &&
-                  (!quizStarted || (quizCompleted && !remediationActive))) ||
+                  (!quizStarted || quizCompleted)) ||
                   (simMode === "practice" &&
                     (!pbq.started || pbq.finished))) && (
                   <div
@@ -847,27 +812,16 @@ export default function App() {
                     readiness={readiness}
                     onTrainObjective={handleTrainObjective}
                   />
-                ) : quizCompleted && !remediationActive ? (
-                  /* Completed Screen. The remediation starts from here, so while
-                   it runs its questions are shown instead (next branch). */
+                ) : quizCompleted ? (
+                  /* Completed Screen. */
                   <QuizResultsScreen
                     quiz={quiz}
-                    remediation={remediation}
                     activeObjective={activeObjective}
                     runObjectives={runObjectives}
                     onRestart={handleStartQuiz}
                     onRetryMistakes={handleRetryMistakes}
-                    onStartRemediation={handleStartRemediation}
                     onStudyAction={runStudyAction}
                     onBackToStudio={() => setActiveTab("studio")}
-                  />
-                ) : remediationActive ? (
-                  /* REMEDIATION ACTIVE SCREEN */
-                  <RemediationScreen
-                    remediation={remediation}
-                    quiz={quiz}
-                    onRegenerate={handleStartRemediation}
-                    levelLabel={levelLabel}
                   />
                 ) : (
                   /* ACTIVE MAIN QUIZ QUESTION SCREEN */
@@ -896,32 +850,6 @@ export default function App() {
             />
           )}
 
-          {/* AI access code for adaptive remediation (a 401 opens this). */}
-          {aiAccessOpen && (
-            <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="ai_access_title"
-              id="ai_access_modal"
-            >
-              <div className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-xl">
-                <div className="mb-3 flex items-start justify-between gap-3">
-                  <h2 id="ai_access_title" className="ds-h3">
-                    {lang === "it" ? "Codice di accesso" : "Access code"}
-                  </h2>
-                  <button
-                    type="button"
-                    className="ds-btn ds-btn--sm"
-                    onClick={() => setAiAccessOpen(false)}
-                  >
-                    {lang === "it" ? "Chiudi" : "Close"}
-                  </button>
-                </div>
-                <AiAccessForm onSaved={() => setAiAccessOpen(false)} />
-              </div>
-            </div>
-          )}
 
           {/* Modal per visualizzare i testi delle nuove domande tradotte */}
           {showNewQuestionsModal && (
