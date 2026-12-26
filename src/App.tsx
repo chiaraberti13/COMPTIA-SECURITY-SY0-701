@@ -631,7 +631,7 @@ export default function App() {
     // "reduce motion" (WCAG 2.3.3), transforms are skipped and only opacity fades.
     <MotionConfig reducedMotion="user">
       <div
-        className="h-screen overflow-hidden bg-slate-950 flex flex-col font-sans text-slate-100"
+        className="min-h-screen bg-slate-950 flex flex-col font-sans text-slate-100"
         id="app_root"
       >
         {/* Top Professional Header - Sleek Interface Style */}
@@ -646,7 +646,7 @@ export default function App() {
 
         {/* Main Content Area Grid */}
         <div
-          className="flex-1 flex overflow-hidden relative"
+          className="flex-1 flex relative"
           id="main_split_layout"
         >
           {/* TAB 0: PANORAMICA (home / overview) */}
@@ -661,7 +661,7 @@ export default function App() {
 
           {/* TAB 1: STUDIO & CHECKLIST */}
           {activeTab === "studio" && (
-            <div className="flex-1 min-w-0 overflow-y-auto" id="studio_layout">
+            <div className="flex-1 min-w-0" id="studio_layout">
               <div className="cs-manual-shell">
                 <header className="ds-page-head">
                   <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
@@ -721,7 +721,7 @@ export default function App() {
             centre when there is room and collapse to 0 when not. */}
           {activeTab === "quiz" && (
             <main
-              className="flex-1 overflow-y-auto bg-slate-950 p-3 sm:p-6"
+              className="flex-1 bg-slate-950 p-3 sm:p-6"
               id="quiz_layout"
             >
               <div

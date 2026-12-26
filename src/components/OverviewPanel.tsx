@@ -45,7 +45,7 @@ export default function OverviewPanel({
 
   return (
     <main
-      className="flex-1 overflow-y-auto bg-slate-950 p-3 sm:p-6"
+      className="flex-1 bg-slate-950 p-3 sm:p-6"
       id="overview_layout"
       aria-labelledby="overview_title"
     >
