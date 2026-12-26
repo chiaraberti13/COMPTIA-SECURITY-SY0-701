@@ -98,6 +98,26 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
         id="quiz_options_list"
         role={isMultiResponse(activeQuestions[currentQuestionIndex]) ? "group" : "radiogroup"}
         aria-label={isMultiResponse(activeQuestions[currentQuestionIndex]) ? t("a11y.optionsGroupMulti") : t("a11y.optionsGroup")}
+        onKeyDown={(e) => {
+          // APG keyboard model for the options. Arrows move within the group
+          // (and select, for a single-answer radio group); Home/End jump to the
+          // ends. Space/Enter are left to the native button and the global
+          // shortcut handler. Number keys keep working via that handler.
+          if (showFeedback) return;
+          const n = activeQuestions[currentQuestionIndex].options.length;
+          const multi = isMultiResponse(activeQuestions[currentQuestionIndex]);
+          const id = (e.target as HTMLElement).id || "";
+          const cur = id.startsWith("quiz_opt_") ? Number(id.slice(9)) : 0;
+          let next: number | null = null;
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (cur + 1) % n;
+          else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (cur - 1 + n) % n;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = n - 1;
+          if (next === null) return;
+          e.preventDefault();
+          document.getElementById(`quiz_opt_${next}`)?.focus();
+          if (!multi) handleSelectOption(next);
+        }}
       >
         {activeQuestions[currentQuestionIndex].options.map((opt, oIdx) => {
           const isSelected = selectedOptions.includes(oIdx);
@@ -123,8 +143,14 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
               role={isMultiResponse(activeQuestions[currentQuestionIndex]) ? "checkbox" : "radio"}
               aria-checked={isSelected}
               disabled={showFeedback}
+              tabIndex={
+                oIdx ===
+                (selectedOptions.length ? Math.min(...selectedOptions) : 0)
+                  ? 0
+                  : -1
+              }
               onClick={() => handleSelectOption(oIdx)}
-              className={`w-full text-left p-3.5 rounded border text-sm transition-all duration-200 ${optionStyle}`}
+              className={`w-full text-left p-3.5 rounded border text-base transition-all duration-200 ${optionStyle}`}
             >
               <span className="font-mono text-sm text-slate-400 mr-2 select-none">{oIdx + 1}</span>
               <InlineText text={opt} />
