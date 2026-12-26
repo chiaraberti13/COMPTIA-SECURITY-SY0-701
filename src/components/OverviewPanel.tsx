@@ -50,6 +50,9 @@ export default function OverviewPanel({
       aria-labelledby="overview_title"
     >
       <div className="mx-auto w-full max-w-7xl space-y-6">
+        {/* Page-specific h1 (the brand is no longer a heading); the visible hero
+          title stays an h2 so the section hierarchy below it does not skip. */}
+        <h1 className="sr-only">{lang === "it" ? "Panoramica" : "Overview"}</h1>
         {/* Intro */}
         <header className="ds-hero eco-dashboard-hero"><div>
           <div className="flex items-center gap-2 text-cyan-400">

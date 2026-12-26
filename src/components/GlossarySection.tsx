@@ -572,6 +572,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
       id="glossary_root"
     >
       <div className="max-w-7xl w-full mx-auto space-y-6">
+        <h1 className="sr-only">{lang === "it" ? "Glossario" : "Glossary"}</h1>
         {/* VIEW SWITCHER: searchable terms vs acronym flashcards */}
         {hasAcronymDrill && (
           <div

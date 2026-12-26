@@ -676,6 +676,9 @@ export default function App() {
           {/* TAB 1: STUDIO & CHECKLIST */}
           {activeTab === "studio" && (
             <div className="flex-1 min-w-0" id="studio_layout">
+              <h1 className="sr-only">
+                {lang === "it" ? "Manuale" : "Manual"}
+              </h1>
               <div className="cs-manual-shell">
                 <header className="ds-page-head">
                   <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
@@ -738,6 +741,9 @@ export default function App() {
               className="flex-1 bg-slate-950 p-3 sm:p-6"
               id="quiz_layout"
             >
+              <h1 className="sr-only">
+                {lang === "it" ? "Verifica" : "Assessment"}
+              </h1>
               <div
                 className="mx-auto w-full max-w-7xl min-w-0 relative"
                 id="quiz_panel_container"
