@@ -2,6 +2,7 @@ import { EcosystemFlow } from './EcosystemFlow';
 import { BookOpen, Activity, FileText, Compass, ArrowRight, Target } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
+import { getDomainGuide } from "../domainGuides";
 import { OFFICIAL_OBJECTIVES } from "../questionObjectives";
 import type { Readiness } from "../readiness";
 import type { StudyAction } from "../studyPaths";
@@ -103,7 +104,7 @@ export default function OverviewPanel({
           ))}
         </nav>
 
-        <div className="eco-grid">{domainMeta.map((domain,i)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{[12,22,18,28,20][i]}%</span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><span>{t("ov.open")} →</span></button>)}</div>
+        <div className="eco-grid">{domainMeta.map((domain)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{getDomainGuide(domain, lang).weight}% <small>{lang==="it"?"dell'esame":"of the exam"}</small></span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><span>{t("ov.open")} →</span></button>)}</div>
 
         {/* Where do I start? */}
         <StudyPathsPanel defaultOpen={false} onAction={onStudyAction} />
