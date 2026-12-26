@@ -685,19 +685,19 @@ export default function App() {
                   <h2 className="ds-h1">{lang === "it" ? "Manuale Security+" : "Security+ manual"}</h2>
                   <p className="ds-lead">{lang === "it" ? "Seleziona un dominio, consulta obiettivi e concetti e poi esercitati sulle domande corrispondenti." : "Choose a domain, read objectives and concepts, then practise the corresponding questions."}</p>
                 </header>
-                <div className="cs-kpis">
-                  <div><strong>5</strong><span>{lang === "it" ? "Domini" : "Domains"}</span></div>
-                  <div><strong>{manualConcepts}</strong><span>{lang === "it" ? "Concetti" : "Concepts"}</span></div>
-                  <div><strong>{manualQuestions}</strong><span>{lang === "it" ? "Domande" : "Questions"}</span></div>
-                  <div><strong>{manualStudied}/{manualConcepts}</strong><span>{lang === "it" ? "Studiati" : "Studied"}</span></div>
+                <div className="eco-stats">
+                  <div className="eco-stat"><strong>5</strong><span>{lang === "it" ? "Domini" : "Domains"}</span></div>
+                  <div className="eco-stat"><strong>{manualConcepts}</strong><span>{lang === "it" ? "Concetti" : "Concepts"}</span></div>
+                  <div className="eco-stat"><strong>{manualQuestions}</strong><span>{lang === "it" ? "Domande" : "Questions"}</span></div>
+                  <div className="eco-stat"><strong>{manualStudied}/{manualConcepts}</strong><span>{lang === "it" ? "Studiati" : "Studied"}</span></div>
                 </div>
-                <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="cs-domain-grid">
+                <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="eco-grid">
                   {([1, 2, 3, 4, 5] as const).map(domain => {
                     const guide = getDomainGuide(domain, lang);
                     const topics = getDomainTopics(domain, lang).flatMap(group => group.subtopics);
                     const studied = topics.filter(topic => study.checkedItems[topic.checklistKey]).length;
-                    return <button key={domain} type="button" className="cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
-                      <span className="cs-domain-weight">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span>
+                    return <button key={domain} type="button" className="eco-card text-left cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
+                      <span className="eco-tag">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span>
                       <strong>{domain} · {guide.title}</strong>
                       <span>{studied}/{topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
                     </button>;

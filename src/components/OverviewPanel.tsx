@@ -71,13 +71,13 @@ export default function OverviewPanel({
           <EcosystemFlow lang={lang} steps={shortcuts.map(({icon:Icon,title,desc})=>({title:t(title),description:t(desc),icon:<Icon/>}))}/>
         </header>
 
-        <div className="cs-kpis">
+        <div className="eco-stats">
           {[
             [domainMeta.length, lang === "it" ? "Domini" : "Domains"],
             [Object.values(OFFICIAL_OBJECTIVES).flat().length, lang === "it" ? "Obiettivi" : "Objectives"],
             [domainMeta.reduce((n, d) => n + getDomainTopics(d, lang).reduce((a, g) => a + g.subtopics.length, 0), 0), lang === "it" ? "Concetti" : "Concepts"],
             [domainMeta.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0), lang === "it" ? "Domande" : "Questions"]
-          ].map(([value, name]) => <div key={name}><strong>{value}</strong><span>{name}</span></div>)}
+          ].map(([value, name]) => <div className="eco-stat" key={name}><strong>{value}</strong><span>{name}</span></div>)}
         </div>
         {/* Section catalog — placed right after the KPIs like the OSI curriculum,
             using the shared eco-card so it matches the domain cards below. */}
