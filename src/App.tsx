@@ -879,8 +879,8 @@ export default function App() {
             {t("disclaimer.verify")}
           </p>
           <div className="eco-footer-meta">
-            <span>{lang === "it" ? "Costruito da Chiara Berti © 2026 · " : "Built by Chiara Berti © 2026 · "}<a href="https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-            <span>{lang === "it" ? "Licenza GPL-3.0" : "GPL-3.0 license"} · <a href="https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></span>
+            <span>{lang === "it" ? "Costruito da Chiara Berti © 2026" : "Built by Chiara Berti © 2026"} · <a href="https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+            <span><a href="https://github.com/chiaraberti13/COMPTIA-SECURITY-SY0-701/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a> · {lang === "it" ? "Progressi salvati nel browser" : "Progress stays in this browser"}</span>
           </div>
         </footer>
 
