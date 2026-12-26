@@ -462,9 +462,19 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
   const toggleBookmark = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    setBookmarkedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
+    setBookmarkedIds((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : [...prev, id];
+      // Removing the last saved term while the "only bookmarks" filter is on
+      // empties the list and would drop focus; move it to that filter instead.
+      if (onlyBookmarks && next.length === 0) {
+        requestAnimationFrame(() =>
+          document.getElementById("glossary_only_bookmarks")?.focus(),
+        );
+      }
+      return next;
+    });
   };
 
   const handleCopyTerm = (term: GlossaryTerm, e: React.MouseEvent) => {
@@ -573,6 +583,10 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
     >
       <div className="max-w-7xl w-full mx-auto space-y-6">
         <h1 className="sr-only">{lang === "it" ? "Glossario" : "Glossary"}</h1>
+        {/* Persistent live region so copying a definition is announced. */}
+        <span className="sr-only" role="status" aria-live="polite">
+          {copiedTermId ? t("gloss.copied") : ""}
+        </span>
         {/* VIEW SWITCHER: searchable terms vs acronym flashcards */}
         {hasAcronymDrill && (
           <div
@@ -703,6 +717,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                     onChange={(e) => setSearchTerm(e.target.value)}
                     onKeyDown={handleSearchKeyDown}
                     enterKeyHint="search"
+                    aria-label={t("gloss.searchPlaceholder")}
                     placeholder={t("gloss.searchPlaceholder")}
                     className="w-full bg-slate-950/80 border border-slate-700/80 focus:border-cyan-500 text-slate-100 placeholder-slate-500 text-sm pl-11 pr-10 py-3.5 rounded-lg shadow-inner focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-all"
                     id="glossary_search_input"
@@ -719,7 +734,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-slate-400 mt-2 px-1">
-                  <span>
+                  <span role="status" aria-live="polite" aria-atomic="true">
                     {t("gloss.showingOf", {
                       shown: filteredTerms.length,
                       total: allTerms.length,
@@ -872,6 +887,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                   </button>
 
                   <button
+                    id="glossary_only_bookmarks"
                     aria-pressed={onlyBookmarks}
                     onClick={() => setOnlyBookmarks(!onlyBookmarks)}
                     className="ds-btn ds-btn--sm"
@@ -1054,7 +1070,9 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                             }
                             className="ds-btn ds-btn-link"
                             aria-expanded={isExpanded}
-                            aria-controls={`gloss-details-${item.id}`}
+                            aria-controls={
+                              isExpanded ? `gloss-details-${item.id}` : undefined
+                            }
                           >
                             {isExpanded ? (
                               <>
