@@ -903,7 +903,7 @@ export default function App() {
             </button>
           </div>
         )}
-        <ScrollDock scroller={activeTab === "studio" ? "#studio_layout" : "main"} />
+        <ScrollDock />
         {showOnboarding && <Onboarding language={lang} onDone={dismissOnboarding} />}
       </div>
     </MotionConfig>

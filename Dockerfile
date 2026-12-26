@@ -7,7 +7,7 @@
 #
 #   docker build -t comptia-sy0701 .
 #   docker run --rm -p 3000:3000 --read-only --cap-drop=ALL \
-#     --security-opt=no-new-privileges -e GEMINI_API_KEY=... comptia-sy0701
+#     --security-opt=no-new-privileges comptia-sy0701
 #
 # See the "Container" section of README.md for the variables and the hardening
 # flags.

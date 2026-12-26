@@ -101,46 +101,21 @@ const checks: Check[] = [
     },
   },
   {
-    name: "a valid chat request is refused with 503 when the AI budget is 0",
+    name: "the retired AI endpoints answer 404, never a live API or the SPA shell",
     run: async () => {
-      // AI_DAILY_LIMIT=0 below: the request must stop before any Gemini call.
-      const res = await fetch(`${BASE}/api/chat`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ message: "What is ALE?", lang: "en" }),
-      });
-      assert(res.status === 503, `expected 503, got ${res.status}`);
-      assert(String((await res.json()).error).includes("disabled"), "expected the 'AI disabled' message");
-    },
-  },
-  {
-    name: "POST /api/chat without a message is rejected with 400",
-    run: async () => {
-      const res = await fetch(`${BASE}/api/chat`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: "{}",
-      });
-      assert(res.status === 400, `expected 400, got ${res.status}`);
-    },
-  },
-  {
-    name: "POST /api/chat with no body at all is rejected with 400, not 500/502",
-    run: async () => {
-      // Express 5 leaves req.body undefined when no body parser matched.
-      const res = await fetch(`${BASE}/api/chat`, { method: "POST" });
-      assert(res.status === 400, `expected 400, got ${res.status}`);
-    },
-  },
-  {
-    name: "POST /api/quiz/remediation without topics is rejected with 400",
-    run: async () => {
-      const res = await fetch(`${BASE}/api/quiz/remediation`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: "{}",
-      });
-      assert(res.status === 400, `expected 400, got ${res.status}`);
+      // The AI was removed: /api/* must 404 for every method, and a GET must not
+      // fall through to the SPA (HTML 200) and look like a working endpoint.
+      for (const path of ["/api/chat", "/api/quiz/remediation"]) {
+        const post = await fetch(`${BASE}${path}`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ message: "What is ALE?", lang: "en" }),
+        });
+        assert(post.status === 404, `expected 404 for POST ${path}, got ${post.status}`);
+      }
+      const get = await fetch(`${BASE}/api/unknown`);
+      assert(get.status === 404, `expected 404 for GET /api/unknown, got ${get.status}`);
+      assert(!(await get.text()).includes('id="root"'), "a retired /api path served the SPA shell");
     },
   },
 ];

@@ -6,7 +6,7 @@ CompTIA Security+ SY0-701 study notes run in your browser on synthetic study con
 
 - **No personal data is collected.** No accounts, no analytics, no tracking and no advertising cookies.
 - **Local progress.** Your progress and preferences (language, theme) are saved in your browser's local storage.
-- **Optional AI review.** If you start the adaptive review, the topics of the questions you missed are sent to the app's own backend (and its AI provider, gated by an access code) to generate new practice questions. No personal data is required and the feature is optional.
+- **Fully local, no external calls.** The app runs entirely in your browser; it makes no network requests to third parties at runtime and sends nothing about your study to any server. Review of your mistakes is generated locally from the built-in question bank.
 - **Synthetic content.** Study material and examples are for teaching only.
 - **Not official CompTIA material.** Verify exam objectives, pricing and policies against official CompTIA sources.
 
@@ -14,6 +14,6 @@ CompTIA Security+ SY0-701 study notes run in your browser on synthetic study con
 
 - **Nessun dato personale raccolto.** Nessun account, nessuna analitica, nessun tracciamento, nessun cookie pubblicitario.
 - **Progressi locali.** I progressi e le preferenze (lingua, tema) sono salvati nello spazio di archiviazione locale del browser.
-- **Ripasso AI facoltativo.** Se avvii il ripasso adattivo, gli argomenti delle domande sbagliate vengono inviati al backend dell'app (e al suo provider AI, protetto da un codice d'accesso) per generare nuove domande. Nessun dato personale è richiesto e la funzione è facoltativa.
+- **Tutto in locale, nessuna chiamata esterna.** L'app funziona interamente nel browser; non effettua richieste di rete verso terze parti durante l'uso e non invia nulla sul tuo studio ad alcun server. Il ripasso degli errori è generato in locale dal banco domande integrato.
 - **Contenuti sintetici.** Il materiale e gli esempi hanno solo scopo didattico.
 - **Non è materiale ufficiale CompTIA.** Verifica obiettivi d'esame, prezzi e politiche sulle fonti ufficiali CompTIA.

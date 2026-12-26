@@ -7,8 +7,8 @@ import { useLang } from "../i18n";
  * Each button appears only when it would do something — "top" once scrolled a
  * screen or so, "bottom" while a screenful remains below — so a short page shows
  * neither. Works whether the window scrolls or an inner container does: pass the
- * container's selector as `scroller` (the app shell here scrolls inside <main>),
- * otherwise the document is used. Smooth scroll honours prefers-reduced-motion;
+ * container's selector as `scroller`; with none the document is used (the
+ * default here, since the whole page scrolls). Smooth scroll honours prefers-reduced-motion;
  * 44px targets and a safe-area offset keep it usable on phones; hidden when
  * printing. Shared, identical pattern across the ecosystem apps.
  */

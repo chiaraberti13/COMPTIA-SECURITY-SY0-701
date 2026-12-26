@@ -108,6 +108,14 @@ export function createApp(opts: AppOptions): express.Express {
     res.set("Cache-Control", "no-store").json({ status: "ok" });
   });
 
+  // Retired API surface. The AI endpoints were removed; /api/* no longer serves
+  // anything. Answer 404 JSON for every method so a withdrawn endpoint is never
+  // mistaken for a live API and the SPA fallback below never returns the app
+  // shell (HTML 200) for an /api path.
+  app.use("/api", (_req, res) => {
+    res.status(404).set("Cache-Control", "no-store").json({ error: "Not found" });
+  });
+
   if (opts.isProduction && opts.serveStatic !== false) {
     const distPath = opts.distPath ?? path.join(process.cwd(), "dist");
     app.use("/sw.js", (_req, res, next) => {

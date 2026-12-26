@@ -70,19 +70,15 @@ export async function smokeLive(
   uncached(unknownApi, "unknown API");
   assert(!(await unknownApi.text()).includes('id="root"'), "unknown API fell back to HTML");
   for (const path of ["/api/chat", "/api/quiz/remediation"]) {
-    for (const language of ["it", "en"]) {
-      // Deliberately invalid input: validation runs before the provider or budget.
-      const response = await request(path, {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ language }),
-      });
-      status(response, 400, `${path} (${language})`);
-      uncached(response, path);
-      const body = await response.json();
-      assert(typeof body.error === "string" && body.error.length > 0, `${path}: missing validation error`);
-    }
+    const response = await request(path, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: "x" }),
+    });
+    status(response, 404, path);
+    uncached(response, path);
+    assert(!(await response.text()).includes('id="root"'), `${path}: retired endpoint served HTML`);
   }
-  checks.push("API routing and invalid input in IT/EN (no AI calls)");
+  checks.push("retired AI endpoints return 404 (no AI calls)");
   return checks;
 }
 

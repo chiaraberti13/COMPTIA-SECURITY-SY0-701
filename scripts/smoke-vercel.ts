@@ -57,16 +57,14 @@ try {
   for (const path of ["/", "/api/unknown", "/assets/private.js"]) {
     assert.equal((await fetch(`${base}${path}`, { headers: { "X-Access-Token": process.env.AI_ACCESS_TOKEN } })).status, 404);
   }
-  const chat = await fetch(`${base}/api/chat`, {
-    method: "POST", headers: { "content-type": "application/json", "X-Access-Token": process.env.AI_ACCESS_TOKEN },
-    body: JSON.stringify({ message: "Explain Zero Trust", history: [] }),
-  });
-  assert.equal(chat.status, 503, "preview spent the AI quota");
-  const invalid = await fetch(`${base}/api/quiz/remediation`, {
-    method: "POST", headers: { "content-type": "application/json", "X-Access-Token": process.env.AI_ACCESS_TOKEN }, body: "{}",
-  });
-  assert.equal(invalid.status, 400);
-  console.log("Vercel smoke passed: static isolation, secret isolation, routes, compiled API, preview AI off.");
+  for (const path of ["/api/chat", "/api/quiz/remediation"]) {
+    const res = await fetch(`${base}${path}`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: "Explain Zero Trust", history: [] }),
+    });
+    assert.equal(res.status, 404, `retired ${path} should 404`);
+  }
+  console.log("Vercel smoke passed: static isolation, secret isolation, routes, compiled API, AI endpoints retired.");
 } finally {
   server.close();
 }
