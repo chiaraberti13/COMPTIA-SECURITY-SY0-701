@@ -919,7 +919,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                     return (
                       <div
                         key={`${item.domainId}_${item.id}`}
-                        className={`bg-slate-900/70 border hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition-all duration-200 group relative ${
+                        className={`bg-slate-900/70 border hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition-colors duration-200 group relative ${
                           isBookmarked
                             ? "border-cyan-500/40 shadow-lg shadow-cyan-500/5"
                             : "border-slate-800/80"
