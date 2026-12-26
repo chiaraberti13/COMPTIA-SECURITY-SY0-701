@@ -1,4 +1,4 @@
-import '../ecosystem-layout.css';
+import "../ecosystem-layout.css";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   Search,
@@ -580,11 +580,30 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
             aria-label={t("gloss.viewSwitcher")}
             id="glossary_view_switcher"
             onKeyDown={(e) => {
-              if (!["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+              // Horizontal tablist (APG): Left/Right move relative with wrap and
+              // Home/End jump to the ends. Up/Down are left to the page so the
+              // list never traps vertical scrolling.
+              if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key))
+                return;
               e.preventDefault();
-              const next = e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "Home" ? "terms" : "acronyms";
+              const order = ["terms", "acronyms"] as const;
+              const i = Math.max(
+                0,
+                order.indexOf(view as (typeof order)[number]),
+              );
+              const next =
+                (e.key === "Home"
+                  ? order[0]
+                  : e.key === "End"
+                    ? order[order.length - 1]
+                    : e.key === "ArrowRight"
+                      ? order[(i + 1) % order.length]
+                      : order[(i - 1 + order.length) % order.length]) ??
+                "terms";
               setView(next);
-              requestAnimationFrame(() => document.getElementById(`glossary_view_${next}`)?.focus());
+              requestAnimationFrame(() =>
+                document.getElementById(`glossary_view_${next}`)?.focus(),
+              );
             }}
           >
             {(
@@ -636,12 +655,41 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
             className="space-y-6"
             id="glossary_terms_panel"
             role={hasAcronymDrill ? "tabpanel" : undefined}
-            aria-labelledby={hasAcronymDrill ? "glossary_view_terms" : undefined}
+            aria-labelledby={
+              hasAcronymDrill ? "glossary_view_terms" : undefined
+            }
             tabIndex={hasAcronymDrill ? -1 : undefined}
           >
-            <header className="eco-hero"><span className="eco-tile"><BookOpen aria-hidden="true"/></span><div><h2>{t("gloss.heroTitle")}</h2><p>{t("gloss.heroSubtitle")}</p></div></header>
+            <header className="eco-hero">
+              <span className="eco-tile">
+                <BookOpen aria-hidden="true" />
+              </span>
+              <div>
+                <h2>{t("gloss.heroTitle")}</h2>
+                <p>{t("gloss.heroSubtitle")}</p>
+              </div>
+            </header>
             <div className="eco-stats">
-              {[[allTerms.length,lang==="it"?"Termini":"Terms"],[allTerms.filter(x=>x.isAcronym).length,lang==="it"?"Acronimi":"Acronyms"],[allTerms.filter(x=>x.examTip).length,lang==="it"?"Suggerimenti esame":"Exam tips"],[bookmarkedIds.length,lang==="it"?"Preferiti":"Bookmarks"]].map(([n,label])=><div key={label} className="eco-stat"><strong>{n}</strong><span>{label}</span></div>)}
+              {[
+                [allTerms.length, lang === "it" ? "Termini" : "Terms"],
+                [
+                  allTerms.filter((x) => x.isAcronym).length,
+                  lang === "it" ? "Acronimi" : "Acronyms",
+                ],
+                [
+                  allTerms.filter((x) => x.examTip).length,
+                  lang === "it" ? "Suggerimenti esame" : "Exam tips",
+                ],
+                [
+                  bookmarkedIds.length,
+                  lang === "it" ? "Preferiti" : "Bookmarks",
+                ],
+              ].map(([n, label]) => (
+                <div key={label} className="eco-stat">
+                  <strong>{n}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
             </div>
             <div className="eco-controls" id="glossary_hero">
               {/* MAIN SEARCH BAR */}
@@ -733,9 +781,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                         className="ds-btn ds-btn--sm"
                       >
                         <span>{t("sidebar.domShort", { n: domNum })}</span>
-                        <span className="text-xs opacity-75">
-                          ({count})
-                        </span>
+                        <span className="text-xs opacity-75">({count})</span>
                       </button>
                     );
                   })}
@@ -773,9 +819,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                         className="ds-btn ds-btn--sm"
                       >
                         <span>{catLabel(catName)}</span>
-                        <span className="text-xs opacity-75">
-                          ({count})
-                        </span>
+                        <span className="text-xs opacity-75">({count})</span>
                       </button>
                     );
                   })}
@@ -960,7 +1004,10 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
                           {/* EXPANDABLE DETAILS */}
                           {isExpanded && (
-                            <div id={`gloss-details-${item.id}`} className="mt-3 text-xs text-slate-300 space-y-2 border-t border-slate-800 pt-3 animate-fade-in">
+                            <div
+                              id={`gloss-details-${item.id}`}
+                              className="mt-3 text-xs text-slate-300 space-y-2 border-t border-slate-800 pt-3 animate-fade-in"
+                            >
                               <div className="font-semibold text-slate-200 text-xs uppercase tracking-wider text-cyan-400">
                                 {t("gloss.detailsHeading")}
                               </div>
@@ -1039,7 +1086,6 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
                                 {isCopied ? t("gloss.copied") : t("gloss.copy")}
                               </span>
                             </button>
-
                           </div>
                         </div>
                       </div>
