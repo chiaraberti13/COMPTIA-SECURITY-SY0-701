@@ -230,9 +230,9 @@ export default function RemediationScreen({
               aria-checked={isSelected}
               disabled={remediationShowFeedback}
               onClick={() => handleRemediationSelect(oIdx)}
-              className={`w-full text-left p-3.5 rounded border text-xs transition-all duration-200 ${optionStyle}`}
+              className={`w-full text-left p-3.5 rounded border text-sm transition-all duration-200 ${optionStyle}`}
             >
-              <span className="font-mono text-xs text-slate-400 mr-2 select-none">
+              <span className="font-mono text-sm text-slate-400 mr-2 select-none">
                 {oIdx + 1}
               </span>
               <InlineText text={opt} />
