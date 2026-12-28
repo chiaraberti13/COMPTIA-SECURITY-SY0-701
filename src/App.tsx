@@ -892,8 +892,8 @@ export default function App() {
         <OfflineStatus offline={offline} />
         <footer className="eco-footer" id="app_disclaimer">
           <p className="eco-footer-note">{lang === "it"
-            ? "Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione."
-            : "Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification."}</p>
+            ? "Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · Non è una certificazione."
+            : "Educational tool · Synthetic data · No real or network actions · Not a certification."}</p>
           <p className="eco-footer-note">
             <span className="font-semibold">{t("disclaimer.notOfficial")}</span>{" "}
             {t("disclaimer.verify")}
