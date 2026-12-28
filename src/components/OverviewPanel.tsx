@@ -58,7 +58,7 @@ export default function OverviewPanel({
         <header className="ds-hero eco-dashboard-hero"><div>
           <div className="flex items-center gap-2 text-cyan-400">
             <Compass className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider">
+            <span className="text-xs font-sans font-extrabold uppercase tracking-wider">
               {t("ov.eyebrow")}
             </span>
           </div>
