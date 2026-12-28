@@ -34,7 +34,7 @@ export default function StudyPathsPanel({
             <Compass className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-slate-100">{t("paths.title")}</h2>
+            <h2 className="eco-subhead">{t("paths.title")}</h2>
             <p className="text-sm text-slate-400">{t("paths.subtitle")}</p>
           </div>
         </div>

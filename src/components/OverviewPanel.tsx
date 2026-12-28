@@ -113,7 +113,7 @@ export default function OverviewPanel({
         <section aria-labelledby="overview_readiness_title" className="space-y-3">
           <div className="flex items-center gap-2 text-cyan-400">
             <Gauge className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <h3 id="overview_readiness_title" className="text-sm font-bold text-slate-100">
+            <h3 id="overview_readiness_title" className="eco-subhead">
               {t("ov.readinessTitle")}
             </h3>
           </div>
@@ -129,7 +129,7 @@ export default function OverviewPanel({
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-cyan-400">
               <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <h3 id="overview_objectives_title" className="text-sm font-bold text-slate-100">
+              <h3 id="overview_objectives_title" className="eco-subhead">
                 {t("ov.objectivesTitle")}
               </h3>
             </div>
