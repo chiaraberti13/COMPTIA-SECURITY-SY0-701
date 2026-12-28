@@ -1,5 +1,5 @@
 import { EcosystemFlow } from './EcosystemFlow';
-import { BookOpen, Activity, FileText, Compass, ArrowRight, Target } from "lucide-react";
+import { BookOpen, Activity, FileText, Compass, ArrowRight, Target, Gauge } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
 import { getDomainGuide } from "../domainGuides";
@@ -111,9 +111,12 @@ export default function OverviewPanel({
 
         {/* Readiness snapshot from the saved progress */}
         <section aria-labelledby="overview_readiness_title" className="space-y-3">
-          <h3 id="overview_readiness_title" className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-            {t("ov.readinessTitle")}
-          </h3>
+          <div className="flex items-center gap-2 text-cyan-400">
+            <Gauge className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <h3 id="overview_readiness_title" className="text-sm font-bold text-slate-100">
+              {t("ov.readinessTitle")}
+            </h3>
+          </div>
           <ReadinessPanel readiness={readiness} onTrainObjective={onTrainObjective} />
         </section>
 
