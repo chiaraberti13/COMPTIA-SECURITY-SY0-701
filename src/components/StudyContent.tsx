@@ -93,7 +93,9 @@ export default function StudyContent({
       className="min-w-0 relative"
       id="study_panel_wrapper"
     >
-      <main
+      {/* Study panel is a grouping region inside the app's single <main> landmark,
+          not a second main (avoids duplicate/nested landmark). */}
+      <section
         ref={studyPanelRef}
         className="bg-slate-950 py-4 sm:py-8 pb-24"
         id="study_panel"
@@ -489,7 +491,7 @@ export default function StudyContent({
             </div>
           );
         })()}
-      </main>
+      </section>
 
     </div>
   );
