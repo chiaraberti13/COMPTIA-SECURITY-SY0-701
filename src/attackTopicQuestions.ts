@@ -98,7 +98,7 @@ export const DOMAIN_2_ATTACK_QUESTIONS: Question[] = [
       "Quale affermazione descrive correttamente il rischio e una risposta difensiva?",
     options: [
       "È credential stuffing; se le credenziali non sono trapelate, un identificatore di sessione rubato non può essere riusato",
-      "È session hijacking; revocare o ruotare la sessione può invalidare l'identificatore, mentre MFA al solo login non annulla una sessione già rubata",
+      "È session hijacking; la revoca o la rotazione dell'identificatore di sessione lo rende inutilizzabile anche da un altro dispositivo",
       "È un attacco man-in-the-middle; il solo TLS impedisce di riusare il cookie di sessione da un altro dispositivo",
       "È CSRF; l'attributo SameSite blocca l'invio cross-site del cookie, quindi l'identificatore rubato non è riutilizzabile",
     ],
@@ -221,7 +221,7 @@ export const DOMAIN_2_ATTACK_QUESTION_EN: Record<number, QuestionOverride> = {
       "Which statement correctly describes the risk and a defensive response?",
     options: [
       "This is credential stuffing; unless the credentials leaked, a stolen session identifier cannot be reused",
-      "This is session hijacking; revoking or rotating the session can invalidate the identifier, while login-only MFA does not cancel a session already stolen",
+      "This is session hijacking; revoking or rotating the session identifier makes it unusable even from another device",
       "This is a man-in-the-middle attack; TLS alone prevents reusing the session cookie from another device",
       "This is CSRF; the SameSite attribute blocks cross-site cookie sending, so the stolen identifier cannot be reused",
     ],
