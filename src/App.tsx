@@ -184,6 +184,14 @@ export default function App() {
   // Objective of the run in progress, when it is an objective quiz.
   const [activeObjective, setActiveObjective] = useState<string | null>(null);
   const [showNewQuestionsModal, setShowNewQuestionsModal] = useState(false);
+  // Manual (studio) concepts index: a persistent left column on wide desktop
+  // (open by default there), a collapsible disclosure on narrower screens. One
+  // ChecklistSidebar instance either way (its ids are unique in the document).
+  const [indexOpen, setIndexOpen] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(min-width: 1280px)")?.matches,
+  );
   const [showOnboarding, setShowOnboarding] = useState(() => {
     try { return !localStorage.getItem("comptia-onboarded"); } catch { return false; }
   });
@@ -704,29 +712,35 @@ export default function App() {
                   })}
                 </nav>
                 <div className="cs-manual-toolbar">
-                  <details className="cs-manual-index">
-                    <summary>{lang === "it" ? "Obiettivi e concetti · indice" : "Objectives and concepts · index"}</summary>
-                    <ChecklistSidebar study={study} domainTopics={STUDY_TOPICS} />
-                  </details>
                   <button type="button" className="ds-btn ds-btn-primary" onClick={() => openDomainPractice(activeDomain)}>
                     {lang === "it" ? "Esercitazione · Dominio" : "Practice · Domain"} {activeDomain}
                   </button>
                 </div>
               </div>
 
-              {/* Right Pane Study Core - Sleek Interface Style */}
-              {/* On phones the layout stacks and scrolls: flex-none keeps the panel a
-                full screen tall below the checklist instead of letting flex-1 shrink
-                it to zero height. From md up the two panes sit side by side. */}
-              <div className="cs-manual-shell">
-                <StudyContent
-                  study={study}
-                  domainTopics={STUDY_TOPICS}
-                  domainGuide={DOMAIN_GUIDE}
-                  glossaryIndex={GLOSSARY_INDEX}
-                  isNewLearner={isNewLearner}
-                  onStudyAction={runStudyAction}
-                />
+              {/* Consultable reader (PROMPT-CLAUDE-MANUALI §2): on wide desktop the
+                concepts index is a persistent, sticky left column beside the central
+                reading pane; below xl it stacks as a collapsible disclosure (open on
+                desktop, closed on phones). A single ChecklistSidebar instance. */}
+              <div className="cs-reader">
+                <details
+                  className="cs-manual-index cs-reader-index"
+                  open={indexOpen}
+                  onToggle={(e) => setIndexOpen(e.currentTarget.open)}
+                >
+                  <summary>{lang === "it" ? "Obiettivi e concetti · indice" : "Objectives and concepts · index"}</summary>
+                  <ChecklistSidebar study={study} domainTopics={STUDY_TOPICS} />
+                </details>
+                <div className="min-w-0">
+                  <StudyContent
+                    study={study}
+                    domainTopics={STUDY_TOPICS}
+                    domainGuide={DOMAIN_GUIDE}
+                    glossaryIndex={GLOSSARY_INDEX}
+                    isNewLearner={isNewLearner}
+                    onStudyAction={runStudyAction}
+                  />
+                </div>
               </div>
             </div>
           )}

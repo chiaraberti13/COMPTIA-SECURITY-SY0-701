@@ -123,6 +123,15 @@
 .cs-manual-index summary { cursor:pointer; padding:.75rem 1rem; font-weight:600; }
 .cs-manual-index #checklist_sidebar { width:100%; height:auto; border:0; }
 .cs-manual-index #checklist_topics_list { max-height:24rem; overflow:auto; }
+/* Consultable reader: concepts index + central reading pane. On wide desktop they
+   sit side by side (sticky left index), below xl they stack (index first). */
+.cs-reader { max-width:80rem; margin-inline:auto; padding:0 1.5rem; width:100%; min-width:0; }
+@media (max-width: 360px) { .cs-reader { padding-left:0.75rem; padding-right:0.75rem; } }
+@media (min-width: 1280px) {
+  .cs-reader { display:grid; grid-template-columns:20rem minmax(0,1fr); gap:1.5rem; align-items:start; }
+  .cs-reader-index { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; }
+  .cs-reader-index #checklist_topics_list { max-height:calc(100vh - 12rem); }
+}
 
 /* First-visit welcome intro (shared pattern across the ecosystem). */
 .onb{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:min(92vw,520px);border:none;background:transparent;padding:0;color:var(--ds-ink)}

@@ -28,6 +28,17 @@ async function ready(page: Page) {
   }, null, { timeout: 30_000 });
 }
 
+// The concepts index is a <details> — a persistent open left column on wide desktop
+// (open by default), collapsible on phones. Ensure it is open rather than blindly
+// toggling it, so the desktop default-open state is not accidentally closed.
+async function ensureIndexOpen(page: Page) {
+  const details = page.locator(".cs-manual-index");
+  if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open))) {
+    await page.locator(".cs-manual-index > summary").click();
+  }
+  await expect(page.locator("#checklist_sidebar")).toBeVisible();
+}
+
 for (const initial of ["it", "en"] as const) {
   test(`offline reload, language switch, quiz, PBQ and saved progress (${initial})`, async ({ page, context, baseURL }) => {
     test.slow();
@@ -36,7 +47,7 @@ for (const initial of ["it", "en"] as const) {
     await ready(page);
     await expect(page.locator("html")).toHaveAttribute("lang", initial);
     await openTab(page, "studio");
-    await page.locator(".cs-manual-index > summary").click();
+    await ensureIndexOpen(page);
     const checkbox = page.locator("#checklist_sidebar [role=checkbox]").first();
     await checkbox.click();
     await expect(checkbox).toHaveAttribute("aria-checked", "true");
@@ -57,7 +68,7 @@ for (const initial of ["it", "en"] as const) {
     await context.setOffline(true);
     await page.reload({ waitUntil: "domcontentloaded" });
     await openTab(page, "studio");
-    await page.locator(".cs-manual-index > summary").click();
+    await ensureIndexOpen(page);
     await expect(page.locator("#domain_guide_1")).toBeVisible();
     await expectOfflineStatus(page, /Sei offline|You are offline/);
     expect(await page.evaluate(() => localStorage.getItem("comptia_sy0701_checklist"))).toBe(checklist);
