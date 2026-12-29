@@ -1,5 +1,5 @@
 import { EcosystemFlow } from './EcosystemFlow';
-import { BookOpen, Activity, FileText, Compass, ArrowRight, Target, Gauge, ClipboardList } from "lucide-react";
+import { BookOpen, ClipboardCheck, LibraryBig, Compass, ArrowRight, Target, Gauge, FlaskConical } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
 import { getDomainGuide } from "../domainGuides";
@@ -40,9 +40,9 @@ export default function OverviewPanel({
     desc: UIKey;
   }[] = [
     { tab: "studio", icon: BookOpen, title: "ov.cardManualTitle", desc: "ov.cardManualDesc" },
-    { tab: "practice", icon: ClipboardList, title: "ov.cardPracticeTitle", desc: "ov.cardPracticeDesc" },
-    { tab: "glossary", icon: FileText, title: "ov.cardGlossaryTitle", desc: "ov.cardGlossaryDesc" },
-    { tab: "quiz", icon: Activity, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
+    { tab: "practice", icon: FlaskConical, title: "ov.cardPracticeTitle", desc: "ov.cardPracticeDesc" },
+    { tab: "glossary", icon: LibraryBig, title: "ov.cardGlossaryTitle", desc: "ov.cardGlossaryDesc" },
+    { tab: "quiz", icon: ClipboardCheck, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
   ];
 
   const domainMeta = [1, 2, 3, 4, 5] as const;

@@ -199,7 +199,7 @@ const it = {
     "Il tuo punto di partenza per la CompTIA Security+ SY0-701: scegli da dove iniziare, controlla la tua preparazione e apri il manuale direttamente sull'obiettivo che ti interessa.",
   "ov.sectionsLabel": "Sezioni dell'app",
   "ov.open": "Apri",
-  "ov.cardManualTitle": "Manuale di studio",
+  "ov.cardManualTitle": "Manuale",
   "ov.cardManualDesc":
     "Guida ragionata dei cinque domini, obiettivo per obiettivo, con concetti, confronti e trappole d'esame.",
   "ov.cardPracticeTitle": "Pratica",
@@ -823,7 +823,7 @@ const en: Record<UIKey, string> = {
     "Your starting point for CompTIA Security+ SY0-701: choose where to begin, check your readiness, and open the manual straight at the objective you need.",
   "ov.sectionsLabel": "App sections",
   "ov.open": "Open",
-  "ov.cardManualTitle": "Study manual",
+  "ov.cardManualTitle": "Manual",
   "ov.cardManualDesc":
     "A reasoned guide to the five domains, objective by objective, with concepts, comparisons and exam traps.",
   "ov.cardPracticeTitle": "Practice",
