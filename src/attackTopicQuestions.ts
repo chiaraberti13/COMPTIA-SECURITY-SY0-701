@@ -97,14 +97,14 @@ export const DOMAIN_2_ATTACK_QUESTIONS: Question[] = [
     question:
       "Quale affermazione descrive correttamente il rischio e una risposta difensiva?",
     options: [
-      "È solo password spraying; cambiare la password rende sempre inutilizzabile ogni cookie",
+      "È credential stuffing; se le credenziali non sono trapelate, un identificatore di sessione rubato non può essere riusato",
       "È session hijacking; revocare o ruotare la sessione può invalidare l'identificatore, mentre MFA al solo login non annulla una sessione già rubata",
-      "È DNS poisoning; DNSSEC revoca l'identificatore",
-      "È CSRF; SameSite garantisce che una sessione copiata non sia riutilizzabile",
+      "È un attacco man-in-the-middle; il solo TLS impedisce di riusare il cookie di sessione da un altro dispositivo",
+      "È CSRF; l'attributo SameSite blocca l'invio cross-site del cookie, quindi l'identificatore rubato non è riutilizzabile",
     ],
     answerIndex: 1,
     explanation:
-      "Un identificatore di sessione sottratto può consentire di assumere la sessione autenticata. Revoca, scadenza e rotazione dell'identificatore sono pertinenti; MFA al login protegge l'autenticazione iniziale, ma da sola non invalida una sessione già attiva. Le altre opzioni confondono attacchi distinti o danno a DNSSEC/SameSite garanzie che non offrono.",
+      "Un identificatore di sessione sottratto può consentire di assumere la sessione autenticata. Revoca, scadenza e rotazione dell'identificatore sono pertinenti; MFA al login protegge l'autenticazione iniziale, ma da sola non invalida una sessione già attiva. Le altre opzioni confondono attacchi distinti (credential stuffing, MITM, CSRF) o attribuiscono a TLS e a SameSite protezioni che non impediscono il riuso di un identificatore già sottratto da un altro dispositivo.",
   },
   {
     id: 9013,
@@ -220,13 +220,13 @@ export const DOMAIN_2_ATTACK_QUESTION_EN: Record<number, QuestionOverride> = {
     question:
       "Which statement correctly describes the risk and a defensive response?",
     options: [
-      "This is only password spraying; changing the password always makes every cookie unusable",
+      "This is credential stuffing; unless the credentials leaked, a stolen session identifier cannot be reused",
       "This is session hijacking; revoking or rotating the session can invalidate the identifier, while login-only MFA does not cancel a session already stolen",
-      "This is DNS poisoning; DNSSEC revokes the identifier",
-      "This is CSRF; SameSite guarantees that a copied session cannot be reused",
+      "This is a man-in-the-middle attack; TLS alone prevents reusing the session cookie from another device",
+      "This is CSRF; the SameSite attribute blocks cross-site cookie sending, so the stolen identifier cannot be reused",
     ],
     explanation:
-      "A stolen session identifier may let an attacker take over the authenticated session. Revocation, expiration, and identifier rotation are relevant; login MFA protects initial authentication but by itself does not invalidate an active session. The other choices confuse distinct attacks or attribute guarantees to DNSSEC/SameSite that they do not provide.",
+      "A stolen session identifier may let an attacker take over the authenticated session. Revocation, expiration, and identifier rotation are relevant; login MFA protects initial authentication but by itself does not invalidate an active session. The other choices confuse distinct attacks (credential stuffing, MITM, CSRF) or attribute to TLS and SameSite protections that do not prevent reuse of an identifier already stolen and presented from another device.",
   },
   9013: {
     topic: "Threat Vectors & Attack Surfaces",
