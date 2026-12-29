@@ -13,13 +13,13 @@ export const NETWORK_CLOUD_QUESTIONS: Record<number, Question[]> = {
       question: "Quale modifica soddisfa integralmente il requisito?",
       options: [
         "Ri-cifrare dal proxy al backend con TLS e validare il certificato e il nome del backend",
-        "Installare un certificato pubblico più lungo solo sul proxy",
+        "Applicare mTLS solo sul tratto client-proxy, lasciando il backend in chiaro",
         "Abilitare HSTS sul browser senza modificare il tratto interno",
-        "Spostare il backend su una porta TCP diversa",
+        "Isolare il tratto interno su una VLAN dedicata senza cifrarlo",
       ],
       answerIndex: 0,
       explanation:
-        "Il TLS del client termina sul proxy: il segmento successivo è una nuova connessione e deve essere protetto separatamente. Ri-cifrare e validare certificato, catena e identità del backend offre riservatezza e autenticazione anche sul tratto interno. HSTS protegge il collegamento browser-proxy, mentre lunghezza del certificato e cambio di porta non cifrano la VLAN.",
+        "Il TLS del client termina sul proxy: il segmento successivo è una nuova connessione e deve essere protetto separatamente. Ri-cifrare e validare certificato, catena e identità del backend offre riservatezza e autenticazione anche sul tratto interno. HSTS protegge il collegamento browser-proxy, mentre mTLS sul solo tratto client-proxy e l'isolamento su VLAN non cifrano il tratto interno.",
     },
     {
       id: 9016,
@@ -86,13 +86,13 @@ export const NETWORK_CLOUD_QUESTIONS: Record<number, Question[]> = {
       question: "Qual è la diagnosi più corretta?",
       options: [
         "Jamming RF al livello fisico: PMF autentica frame di gestione ma non rende disponibile la portante radio",
-        "PMF è guasto, perché dovrebbe eliminare ogni forma di indisponibilità Wi-Fi",
+        "Attacco di deautenticazione che aggira PMF, da bloccare con una ACL sugli indirizzi MAC",
         "Attacco SAE offline, risolvibile passando a WPA2-Personal",
-        "Errore del server RADIUS, perché il rumore radio dipende da EAP",
+        "Esaurimento del pool DHCP, risolvibile ampliando l'intervallo di indirizzi",
       ],
       answerIndex: 0,
       explanation:
-        "PMF protegge frame robusti di gestione, contrastando spoofing di deautenticazione e disassociazione, ma non può impedire a una sorgente di saturare lo spettro radio. Rumore continuo su più canali indica interferenza o jamming da localizzare con analisi dello spettro. SAE, WPA2 e RADIUS riguardano autenticazione o chiavi e non ripristinano una portante fisica indisponibile.",
+        "PMF protegge frame robusti di gestione, contrastando spoofing di deautenticazione e disassociazione, ma non può impedire a una sorgente di saturare lo spettro radio. Rumore continuo su più canali indica interferenza o jamming da localizzare con analisi dello spettro. Un attacco di deautenticazione è già neutralizzato da PMF e l'esaurimento DHCP non spiega rumore radio continuo su più canali; SAE e WPA2 riguardano chiavi e autenticazione, non la disponibilità della portante fisica.",
     },
     {
       id: 9016,
@@ -163,12 +163,12 @@ export const NETWORK_CLOUD_QUESTION_EN: Record<
       question: "Which change fully meets the requirement?",
       options: [
         "Re-encrypt from the proxy to the backend with TLS and validate the backend certificate and name",
-        "Install a longer public certificate only on the proxy",
+        "Apply mTLS only on the client-to-proxy leg, leaving the backend in cleartext",
         "Enable HSTS in the browser without changing the internal leg",
-        "Move the backend to a different TCP port",
+        "Isolate the internal leg on a dedicated VLAN without encrypting it",
       ],
       explanation:
-        "Client TLS ends at the proxy, so the next leg is a new connection that must be protected separately. Re-encryption plus validation of the backend certificate, chain, and identity provides confidentiality and authentication on the internal leg. HSTS protects browser-to-proxy traffic, while certificate length and a port change do not encrypt the VLAN.",
+        "Client TLS ends at the proxy, so the next leg is a new connection that must be protected separately. Re-encryption plus validation of the backend certificate, chain, and identity provides confidentiality and authentication on the internal leg. HSTS protects browser-to-proxy traffic, while mTLS on only the client-proxy leg and VLAN isolation do not encrypt the internal leg.",
     },
     9016: {
       topic: "Network Security Devices",
@@ -224,12 +224,12 @@ export const NETWORK_CLOUD_QUESTION_EN: Record<
       question: "What is the most accurate diagnosis?",
       options: [
         "Physical-layer RF jamming: PMF authenticates management frames but cannot make the radio carrier available",
-        "PMF is broken because it should eliminate every form of Wi-Fi unavailability",
+        "A deauthentication attack bypassing PMF, to block with a MAC-address ACL",
         "An offline SAE attack, fixed by reverting to WPA2-Personal",
-        "A RADIUS server error, because radio noise depends on EAP",
+        "DHCP pool exhaustion, fixable by enlarging the address range",
       ],
       explanation:
-        "PMF protects robust management frames against forged deauthentication and disassociation, but it cannot stop a source from saturating radio spectrum. Continuous noise across channels indicates interference or jamming to locate with spectrum analysis. SAE, WPA2, and RADIUS concern authentication or keys and cannot restore an unavailable physical carrier.",
+        "PMF protects robust management frames against forged deauthentication and disassociation, but it cannot stop a source from saturating radio spectrum. Continuous noise across channels indicates interference or jamming to locate with spectrum analysis. A deauthentication attack is already neutralized by PMF, and DHCP exhaustion does not explain continuous noise across channels; SAE and WPA2 concern keys and authentication, not physical-carrier availability.",
     },
     9016: {
       topic: "Wireless Security",
