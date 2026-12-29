@@ -1,3 +1,4 @@
+import { useState } from "react";
 import PbqEvidence from "./PbqEvidence";
 import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw } from "lucide-react";
 import { useLang } from "../i18n";
@@ -28,7 +29,7 @@ const KIND_LABEL: Record<PbqKind, UIKey> = {
 };
 
 export default function PbqScreen({ session, scenarios }: { session: PbqSession; scenarios: Pbq[] }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   if (!session.started) {
     return <PbqSetup scenarios={scenarios} onStart={session.begin} />;
@@ -40,6 +41,7 @@ export default function PbqScreen({ session, scenarios }: { session: PbqSession;
 
   return (
     <div className="space-y-6" id="pbq_active">
+      <button type="button" className="ds-btn" onClick={session.exit}>{lang === "it" ? "Abbandona e torna al catalogo" : "Leave and return to catalogue"}</button>
       <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-400" id="pbq_progress">
         <span className="text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-xs uppercase font-bold min-w-0 break-words">
           {t(KIND_LABEL[session.current.kind])}
@@ -102,6 +104,10 @@ export default function PbqScreen({ session, scenarios }: { session: PbqSession;
 
 function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pbq[]) => void }) {
   const { t } = useLang();
+  const [query, setQuery] = useState("");
+  const [domain, setDomain] = useState("all");
+  const normalize = (value: string) => value.toLocaleLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+  const filtered = scenarios.filter((pbq) => (domain === "all" || String(pbq.domain) === domain) && normalize(`${pbq.title} ${pbq.objective} ${t(KIND_LABEL[pbq.kind])} ${pbq.scenario}`).includes(normalize(query.trim())));
   return (
     <div className="space-y-5" id="pbq_setup">
       <div className="flex items-center gap-2">
@@ -114,6 +120,12 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
         {t("pbq.intro")}
       </p>
 
+      <div className="eco-stats">
+        <div className="eco-stat"><strong>{scenarios.length}</strong><span>{t("pbq.title")}</span></div>
+        <div className="eco-stat"><strong>{new Set(scenarios.map(s => s.domain)).size}</strong><span>{t("pbq.allDomains")}</span></div>
+        <div className="eco-stat"><strong>{new Set(scenarios.map(s => s.kind)).size}</strong><span>{t("pbq.types")}</span></div>
+        <div className="eco-stat"><strong>{filtered.length}</strong><span>{t("pbq.results", { n: filtered.length, total: scenarios.length })}</span></div>
+      </div>
       <button
         id="pbq_start_all"
         onClick={() => onStart(scenarios)}
@@ -124,15 +136,24 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
         <ChevronRight className="w-4 h-4 stroke-[3]" />
       </button>
 
-      <ul className="space-y-2.5" id="pbq_list">
-        {scenarios.map((pbq) => (
-          <li key={pbq.id}>
+      <div className="eco-controls space-y-3">
+        <label className="block">{t("pbq.search")}<input type="search" className="ds-input w-full mt-2" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+        <label className="block">{t("pbq.filterDomain")}<select className="ds-input w-full mt-2" value={domain} onChange={(e) => setDomain(e.target.value)}>
+          <option value="all">{t("pbq.allDomains")}</option>
+          {[1, 2, 3, 4, 5].map(d => <option key={d} value={d}>{t(`domainMeta.${d}.name` as UIKey)}</option>)}
+        </select></label>
+        <div className="eco-pills"><button className="ds-btn" type="button" onClick={() => { setQuery(""); setDomain("all"); }}>{t("pbq.resetFilters")}</button><span role="status">{t("pbq.results", { n: filtered.length, total: scenarios.length })}</span></div>
+      </div>
+      {!filtered.length && <p>{t("pbq.noMatches")}</p>}
+      <ul className="eco-grid" id="pbq_list">
+        {filtered.map((pbq) => (
+          <li key={pbq.id} className="flex min-w-0">
             <div
-              className="w-full text-left p-3.5 rounded border border-slate-800 bg-slate-950/40 flex items-start justify-between gap-3"
+              className="eco-card w-full"
               id={`pbq_card_${pbq.id}`}
             >
               <div className="min-w-0 space-y-1">
-                <p className="text-sm font-semibold text-slate-200">{pbq.title}</p>
+                <h3>{pbq.title}</h3>
                 <p className="text-sm font-mono uppercase tracking-wider text-slate-400">
                   {t(KIND_LABEL[pbq.kind])} · {t("pbq.objective", { code: pbq.objective })} ·{" "}
                   {t("pbq.items", { n: pbqItemCount(pbq) })}
@@ -141,7 +162,7 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
               <button
                 id={`pbq_start_${pbq.id}`}
                 onClick={() => onStart([pbq])}
-                className="ds-btn ds-btn--sm shrink-0"
+                className="ds-btn mt-auto"
               >
                 {t("pbq.startOne")}
               </button>

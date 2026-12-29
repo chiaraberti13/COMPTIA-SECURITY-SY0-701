@@ -1,5 +1,5 @@
 import { EcosystemFlow } from './EcosystemFlow';
-import { BookOpen, Activity, FileText, Compass, ArrowRight, Target, Gauge } from "lucide-react";
+import { BookOpen, Activity, FileText, Compass, ArrowRight, Target, Gauge, ClipboardList } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
 import { getDomainGuide } from "../domainGuides";
@@ -23,11 +23,13 @@ export default function OverviewPanel({
   onTrainObjective,
   onStudyAction,
   onNavigate,
+  checkedItems = {},
 }: {
   readiness: Readiness;
   onTrainObjective: (code: string) => void;
   onStudyAction: (action: StudyAction) => void;
   onNavigate: (tab: AppTab) => void;
+  checkedItems?: Record<string, boolean>;
 }) {
   const { t, lang } = useLang();
 
@@ -38,11 +40,14 @@ export default function OverviewPanel({
     desc: UIKey;
   }[] = [
     { tab: "studio", icon: BookOpen, title: "ov.cardManualTitle", desc: "ov.cardManualDesc" },
-    { tab: "quiz", icon: Activity, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
+    { tab: "practice", icon: ClipboardList, title: "ov.cardPracticeTitle", desc: "ov.cardPracticeDesc" },
     { tab: "glossary", icon: FileText, title: "ov.cardGlossaryTitle", desc: "ov.cardGlossaryDesc" },
+    { tab: "quiz", icon: Activity, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
   ];
 
   const domainMeta = [1, 2, 3, 4, 5] as const;
+  const domainTopics = domainMeta.map((domain) => ({ domain, topics: getDomainTopics(domain, lang).flatMap((g) => g.subtopics) }));
+  const resume = domainTopics.map(({ domain, topics }) => ({ domain, topic: topics.find((topic) => !checkedItems[topic.checklistKey]) })).find(({ topic }) => topic);
 
   return (
     <div
@@ -68,7 +73,7 @@ export default function OverviewPanel({
           <p className="ds-hero-lead">
             {t("ov.subtitle")}
           </p>
-          <div className="eco-actions"><button className="ds-btn ds-btn-primary" onClick={()=>onNavigate("studio")}>{lang==="it"?"Apri manuale":"Open manual"}</button><button className="ds-btn" onClick={()=>onNavigate("quiz")}>{lang==="it"?"Verifica":"Assessment"}</button></div></div>
+          <div className="eco-actions"><button className="ds-btn ds-btn-primary" onClick={() => resume?.topic ? onStudyAction({ kind: "concept", domain: resume.domain, checklistKey: resume.topic.checklistKey }) : onNavigate("studio")}>{lang === "it" ? "Continua manuale" : "Continue manual"}</button><button className="ds-btn" onClick={() => onNavigate("practice")}>{t("tab.practiceShort")}</button></div></div>
           <EcosystemFlow lang={lang} steps={shortcuts.map(({icon:Icon,title,desc})=>({title:t(title),description:t(desc),icon:<Icon/>}))}/>
         </header>
 
@@ -82,21 +87,19 @@ export default function OverviewPanel({
         </div>
         {/* Section catalog — placed right after the KPIs like the OSI curriculum,
             using the shared eco-card so it matches the domain cards below. */}
-        <nav aria-label={t("ov.sectionsLabel")} className="eco-grid">
+        <nav aria-label={t("ov.sectionsLabel")} className="eco-dashboard-grid">
           {shortcuts.map(({ tab, icon: Icon, title, desc }) => (
             <button
               key={tab}
               type="button"
               id={`overview_card_${tab}`}
               onClick={() => onNavigate(tab)}
-              className="eco-card text-left"
+              className="eco-card eco-dashboard-card text-left"
             >
-              <span className="flex items-center gap-2">
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" style={{ color: "var(--ds-accent)" }} />
-                <h3>{t(title)}</h3>
-              </span>
+              <span className="eco-tile"><Icon aria-hidden="true" /></span>
+              <h3>{t(title)}</h3>
               <p>{t(desc)}</p>
-              <span className="mt-auto inline-flex items-center gap-1">
+              <span className="eco-actions items-center">
                 {t("ov.open")}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -104,10 +107,7 @@ export default function OverviewPanel({
           ))}
         </nav>
 
-        <div className="eco-grid">{domainMeta.map((domain)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{getDomainGuide(domain, lang).weight}% <small>{lang==="it"?"dell'esame":"of the exam"}</small></span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><span>{t("ov.open")} →</span></button>)}</div>
-
-        {/* Where do I start? */}
-        <StudyPathsPanel defaultOpen={false} onAction={onStudyAction} />
+        <div className="eco-grid">{domainMeta.map((domain)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{getDomainGuide(domain, lang).weight}% <small>{lang==="it"?"dell'esame":"of the exam"}</small></span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><p>{domainTopics.find(d => d.domain === domain)!.topics.filter(topic => checkedItems[topic.checklistKey]).length}/{domainTopics.find(d => d.domain === domain)!.topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</p><span>{t("ov.open")} →</span></button>)}</div>
 
         {/* Readiness snapshot from the saved progress */}
         <section aria-labelledby="overview_readiness_title" className="space-y-3">
@@ -119,6 +119,9 @@ export default function OverviewPanel({
           </div>
           <ReadinessPanel readiness={readiness} onTrainObjective={onTrainObjective} />
         </section>
+
+        {/* Where do I start? */}
+        <StudyPathsPanel defaultOpen={false} onAction={onStudyAction} />
 
         {/* Per-objective manual index: jump straight into the Manual at an objective */}
         <section

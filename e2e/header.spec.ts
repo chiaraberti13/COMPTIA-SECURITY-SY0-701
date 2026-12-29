@@ -8,7 +8,7 @@ import { test, expect } from "@playwright/test";
 const ALWAYS_COMPACT_PX = 768;
 const ALWAYS_INLINE_PX = 1280;
 const always = ["lang_btn_it", "lang_btn_en"];
-const tabs = ["tab_btn_studio", "tab_btn_glossary", "tab_btn_quiz"];
+const tabs = ["tab_btn_overview", "tab_btn_studio", "tab_btn_practice", "tab_btn_quiz", "tab_btn_glossary"];
 
 // Notebook widths straddle the collapse breakpoint, where the header must neither wrap,
 // clip nor push a control outside its border.
@@ -118,7 +118,7 @@ test("below 1024px the tabs live in a hamburger drawer that traps focus and clos
   await menu.click();
   const drawer = page.getByRole("dialog");
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByRole("button", { name: "Studio" })).toBeVisible();
+  await expect(drawer.getByRole("button", { name: "Manuale" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(drawer).toBeHidden();
   await expect(menu).toBeFocused();
@@ -151,12 +151,12 @@ test("header navigation works by keyboard with visible selected state and access
   await page.goto("/");
   await page.locator("#tab_btn_studio").focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#tab_btn_quiz")).toBeFocused();
-  await expect(page.locator("#tab_btn_quiz")).toHaveAttribute(
+  await expect(page.locator("#tab_btn_practice")).toBeFocused();
+  await expect(page.locator("#tab_btn_practice")).toHaveAttribute(
     "aria-selected",
     "true",
   );
-  await expect(page.locator("#quiz_layout")).toBeVisible();
+  await expect(page.locator("#practice_layout")).toBeVisible();
   await page.keyboard.press("End");
   await expect(page.locator("#tab_btn_glossary")).toBeFocused();
   await expect(page.locator("#glossary_root")).toBeVisible();

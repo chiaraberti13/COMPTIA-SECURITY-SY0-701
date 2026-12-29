@@ -9,13 +9,13 @@ type Lang = "it" | "en";
 
 const STEPS: Record<Lang, [string, string][]> = {
   it: [
-    ["Benvenuto in CompTIA Security+ SY0-701", "Studia la certificazione: manuale per obiettivo d’esame, verifiche e glossario, tutto in locale nel browser."],
-    ["Studia, verifica, ripassa", "Apri il Manuale sull’obiettivo che ti serve, allenati con la Verifica (quiz e scenari PBQ) e consulta il Glossario."],
+    ["Benvenuto in CompTIA Security+ SY0-701", "Studia la certificazione: manuale per obiettivo d’esame, pratica, verifiche e glossario, tutto in locale nel browser."],
+    ["Studia, verifica, ripassa", "Apri il Manuale sull’obiettivo che ti serve, allenati con la Pratica (scenari PBQ) e la Verifica (quiz) e consulta il Glossario."],
     ["Nota", "Materiale di studio personale, non ufficiale CompTIA. Verifica sempre obiettivi e policy sulle fonti ufficiali. Nessun dato lascia il dispositivo."],
   ],
   en: [
-    ["Welcome to CompTIA Security+ SY0-701", "Study for the certification: an objective-by-objective manual, assessments and a glossary, all locally in the browser."],
-    ["Study, assess, review", "Open the Manual on the objective you need, train with the Assessment (quiz and PBQ scenarios) and look things up in the Glossary."],
+    ["Welcome to CompTIA Security+ SY0-701", "Study for the certification: an objective-by-objective manual, practice, assessments and a glossary, all locally in the browser."],
+    ["Study, assess, review", "Open the Manual on the objective you need, train with Practice (PBQ scenarios) and Assessment (quizzes) and look things up in the Glossary."],
     ["Note", "Personal study material, not official CompTIA. Always verify objectives and policy against official sources. No data leaves your device."],
   ],
 };

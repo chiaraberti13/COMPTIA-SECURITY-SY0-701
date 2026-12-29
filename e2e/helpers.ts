@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-const TAB_ORDER = ["studio", "glossary", "quiz"] as const;
+const TAB_ORDER = ["overview", "studio", "practice", "quiz", "glossary"] as const;
 export type TabId = (typeof TAB_ORDER)[number];
 
 /**

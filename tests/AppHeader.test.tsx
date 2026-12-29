@@ -62,7 +62,7 @@ describe("AppHeader navigation", () => {
   it("keeps language controls outside the study tabs and removes the persistent AI button", () => {
     renderHeader();
     const tablist = screen.getByRole("tablist");
-    expect(tablist.querySelectorAll('[role="tab"]')).toHaveLength(4);
+    expect(tablist.querySelectorAll('[role="tab"]')).toHaveLength(5);
     expect(tablist.querySelectorAll("button:not([role='tab'])")).toHaveLength(0);
     expect(screen.queryByRole("button", { name: "AI Trainer" })).toBeNull();
     expect(screen.getByRole("group", { name: "Lingua" })).toBeTruthy();
@@ -75,7 +75,7 @@ describe("AppHeader navigation", () => {
   it("moves focus and activates adjacent or endpoint tabs from the keyboard", () => {
     const change = vi.fn();
     renderHeader(change);
-    // Tab order: Dashboard (overview), Manuale (studio), Verifica (quiz), Glossario (glossary).
+    // Tab order: Dashboard (overview), Manuale (studio), Pratica (practice), Verifica (quiz), Glossario (glossary).
     const tabs = screen.getAllByRole("tab");
     const last = tabs.length - 1;
     tabs[0].focus();

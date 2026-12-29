@@ -79,6 +79,17 @@ describe("PbqScreen chooser", () => {
   });
 });
 
+it("filters the catalog, reports an empty result and resets to all scenarios", () => {
+  renderHarness([matching, ordering]);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Matching" } });
+  expect(document.getElementById("pbq_start_301")).toBeTruthy();
+  expect(document.getElementById("pbq_start_101")).toBeNull();
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "unfindable-text" } });
+  expect(screen.getByText("Nessuno scenario corrisponde ai filtri.")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+  expect(document.getElementById("pbq_start_101")).toBeTruthy();
+});
+
 describe("PbqScreen matching", () => {
   it("grades a correct set of matches as all correct", () => {
     renderHarness([matching]);

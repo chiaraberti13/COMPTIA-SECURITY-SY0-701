@@ -1,12 +1,13 @@
-import { ClipboardCheck, Library, BookOpen, LayoutGrid, HelpCircle } from "lucide-react";
+import { ClipboardCheck, Library, BookOpen, LayoutGrid, HelpCircle, ClipboardList } from "lucide-react";
 import { AppHeader as ShellHeader, type NavItem } from "../ds";
 import { useLang, type UIKey } from "../i18n";
 
-export type AppTab = "overview" | "studio" | "quiz" | "glossary";
+export type AppTab = "overview" | "studio" | "practice" | "quiz" | "glossary";
 
 const TABS: { id: AppTab; label: UIKey; icon: typeof BookOpen }[] = [
   { id: "overview", label: "tab.overviewShort", icon: LayoutGrid },
   { id: "studio", label: "tab.studioShort", icon: BookOpen },
+  { id: "practice", label: "tab.practiceShort", icon: ClipboardList },
   { id: "quiz", label: "tab.quizShort", icon: ClipboardCheck },
   { id: "glossary", label: "tab.glossaryShort", icon: Library },
 ];

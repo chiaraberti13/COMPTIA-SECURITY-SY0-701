@@ -109,7 +109,7 @@ export default function App() {
   // Panoramica (Overview) is the home: it orients a beginner before any study.
   const [activeTab, setActiveTab] = useState<AppTab>(() => {
     const seg = window.location.hash.replace(/^#/, "").split("/")[0];
-    return (["overview", "studio", "quiz", "glossary"] as const).includes(
+    return (["overview", "studio", "practice", "quiz", "glossary"] as const).includes(
       seg as AppTab,
     )
       ? (seg as AppTab)
@@ -187,6 +187,7 @@ export default function App() {
   // Manual (studio) concepts index: a persistent left column on wide desktop
   // (open by default there), a collapsible disclosure on narrower screens. One
   // ChecklistSidebar instance either way (its ids are unique in the document).
+  const [manualQuery, setManualQuery] = useState("");
   const [indexOpen, setIndexOpen] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -537,7 +538,7 @@ export default function App() {
     // Never discard a running quiz, exam or PBQ when opening a manual link.
     if ((exam.items.length > 0 && !exam.completed) ||
         (quizStarted && !quizCompleted) ||
-        (simMode === "practice" && pbq.started && !pbq.finished)) {
+        (pbq.started && !pbq.finished)) {
       setToast(lang === "it" ? "Completa la sessione in corso prima di iniziare una nuova esercitazione." : "Finish the current session before starting new practice.");
       return;
     }
@@ -614,6 +615,10 @@ export default function App() {
       (objective) => ALL_OBJECTIVES.includes(objective),
     );
     if (action) runStudyAction(action);
+    else {
+      const tab = window.location.hash.slice(1) as AppTab;
+      if ((["overview", "studio", "practice", "quiz", "glossary"] as const).includes(tab)) setActiveTab(tab);
+    }
   });
   useEffect(() => {
     // The first read waits one frame, so the study area it targets is mounted.
@@ -633,6 +638,8 @@ export default function App() {
   const manualConcepts = MANUAL_DOMAINS.reduce((n, d) => n + manualTopicsOf(d).length, 0);
   const manualStudied = MANUAL_DOMAINS.reduce((n, d) => n + manualTopicsOf(d).filter((tp) => study.checkedItems[tp.checklistKey]).length, 0);
   const manualQuestions = MANUAL_DOMAINS.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0);
+  const normalizeManual = (value: string) => value.toLocaleLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+  const manualMatches = manualQuery.trim() ? MANUAL_DOMAINS.flatMap(domain => manualTopicsOf(domain).filter(topic => normalizeManual([topic.name, topic.definition, topic.details, topic.examTip, topic.checklistKey].join(" ")).includes(normalizeManual(manualQuery.trim()))).map(topic => ({ domain, topic }))) : [];
 
   return (
     // reducedMotion="user": animations follow the operating-system setting
@@ -678,6 +685,7 @@ export default function App() {
               onTrainObjective={handleTrainObjective}
               onStudyAction={runStudyAction}
               onNavigate={setActiveTab}
+              checkedItems={study.checkedItems}
             />
           )}
 
@@ -699,6 +707,17 @@ export default function App() {
                   <div className="eco-stat"><strong>{manualQuestions}</strong><span>{lang === "it" ? "Domande" : "Questions"}</span></div>
                   <div className="eco-stat"><strong>{manualStudied}/{manualConcepts}</strong><span>{lang === "it" ? "Studiati" : "Studied"}</span></div>
                 </div>
+                <section className="eco-controls space-y-3" aria-label={lang === "it" ? "Ricerca nel manuale" : "Search the manual"}>
+                  <label className="block">{lang === "it" ? "Cerca concetti in tutti i domini" : "Search concepts across all domains"}
+                    <input type="search" className="ds-input w-full mt-2" value={manualQuery} onChange={(e) => setManualQuery(e.target.value)} />
+                  </label>
+                  {manualQuery.trim() && <>
+                    <div className="eco-pills"><span role="status">{manualMatches.length} {lang === "it" ? "risultati" : "results"}</span><button type="button" className="ds-btn" onClick={() => setManualQuery("")}>{t("pbq.resetFilters")}</button></div>
+                    {!manualMatches.length && <p>{lang === "it" ? "Nessun concetto trovato." : "No concepts found."}</p>}
+                    {manualMatches.length > 50 && <p>{lang === "it" ? "Primi 50 risultati: affina la ricerca." : "First 50 results: refine your search."}</p>}
+                    <ul className="eco-grid">{manualMatches.slice(0, 50).map(({domain, topic}) => <li key={`${domain}-${topic.checklistKey}`}><button type="button" className="eco-card w-full" onClick={() => { setManualQuery(""); runStudyAction({ kind: "concept", domain, checklistKey: topic.checklistKey }); }}><strong>{topic.name}</strong><span>{lang === "it" ? "Dominio" : "Domain"} {domain}</span></button></li>)}</ul>
+                  </>}
+                </section>
                 <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="eco-grid">
                   {([1, 2, 3, 4, 5] as const).map(domain => {
                     const guide = getDomainGuide(domain, lang);
@@ -741,6 +760,19 @@ export default function App() {
                     onStudyAction={runStudyAction}
                   />
                 </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "practice" && (
+            <div className="flex-1 min-w-0 p-3 sm:p-6" id="practice_layout">
+              <div className="eco-page space-y-6">
+                <header className="ds-page-head">
+                  <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
+                  <h1 className="ds-h1">{t("tab.practiceShort")}</h1>
+                  <p className="ds-lead">{t("ov.cardPracticeDesc")}</p>
+                </header>
+                <PbqScreen session={pbq} scenarios={PBQ_SCENARIOS} />
               </div>
             </div>
           )}
