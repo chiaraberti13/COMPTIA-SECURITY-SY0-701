@@ -41,8 +41,8 @@ export default function OverviewPanel({
   }[] = [
     { tab: "studio", icon: BookOpen, title: "ov.cardManualTitle", desc: "ov.cardManualDesc" },
     { tab: "practice", icon: FlaskConical, title: "ov.cardPracticeTitle", desc: "ov.cardPracticeDesc" },
-    { tab: "glossary", icon: LibraryBig, title: "ov.cardGlossaryTitle", desc: "ov.cardGlossaryDesc" },
     { tab: "quiz", icon: ClipboardCheck, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
+    { tab: "glossary", icon: LibraryBig, title: "ov.cardGlossaryTitle", desc: "ov.cardGlossaryDesc" },
   ];
 
   const domainMeta = [1, 2, 3, 4, 5] as const;
