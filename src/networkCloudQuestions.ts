@@ -30,7 +30,7 @@ export const NETWORK_CLOUD_QUESTIONS: Record<number, Question[]> = {
       question:
         "Quale progetto mantiene sia l'ispezione sia la protezione dei due segmenti?",
       options: [
-        "Usare passthrough e chiedere comunque al WAF sul load balancer di leggere il payload cifrato",
+        "Usare passthrough e inviare una copia del traffico in mirroring a un IDS passivo per l'ispezione",
         "Terminare TLS sul load balancer, proteggervi la chiave e aprire una seconda sessione TLS verificata verso il backend",
         "Terminare TLS e inoltrare HTTP perché la rete è interna",
         "Disabilitare la verifica del certificato backend per evitare errori operativi",
@@ -177,7 +177,7 @@ export const NETWORK_CLOUD_QUESTION_EN: Record<
       question:
         "Which design retains both inspection and protection of the two segments?",
       options: [
-        "Use passthrough and still ask the WAF on the load balancer to read the encrypted payload",
+        "Use passthrough and mirror a copy of the traffic to a passive IDS for inspection",
         "Terminate TLS at the load balancer, protect the key there, and open a second validated TLS session to the backend",
         "Terminate TLS and forward HTTP because the network is internal",
         "Disable backend certificate validation to avoid operational errors",
