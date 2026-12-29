@@ -117,9 +117,9 @@ export const IAM_HARDENING_COMPLIANCE_QUESTIONS: Record<number, Question[]> = {
       question: "Quale associazione riflette meglio l'ambito dei due obblighi?",
       options: [
         "GLBA per i bilanci della società quotata; SOX per ogni dato personale della società di mutui",
-        "HIPAA per entrambe, perché ogni informazione finanziaria è anche sanitaria",
+        "SOX per entrambe, perché qualsiasi azienda che gestisce dati finanziari rientra nel perimetro SEC",
         "SOX per reporting finanziario e controlli interni dell'emittente; GLBA e Safeguards Rule per le informazioni dei clienti dell'istituzione finanziaria soggetta",
-        "PCI DSS per entrambe, perché sostituisce tutte le leggi federali",
+        "GLBA per entrambe, perché anche l'emittente quotato è un'istituzione finanziaria",
       ],
       answerIndex: 2,
       explanation:
@@ -134,8 +134,8 @@ export const IAM_HARDENING_COMPLIANCE_QUESTIONS: Record<number, Question[]> = {
       question:
         "Quale valutazione evita di confondere legge e standard di settore?",
       options: [
-        "Si applica solo HIPAA, perché la presenza di dati sanitari annulla PCI DSS",
-        "Si applica solo PCI DSS, che trasforma il fornitore in covered entity HIPAA",
+        "Si applica solo HIPAA, perché PCI DSS non è una legge e quindi non vincola il fornitore",
+        "Si applica solo PCI DSS, perché il fornitore non è un covered entity e resta fuori dall'ambito HIPAA",
         "Nessuno dei due si applica se la clinica ha esternalizzato l'infrastruttura",
         "HIPAA può applicarsi al fornitore come business associate; PCI DSS può applicarsi al cardholder data environment, ma è uno standard di settore e non una legge",
       ],
@@ -245,9 +245,9 @@ export const IAM_HARDENING_COMPLIANCE_QUESTION_EN: Record<
         "Which association best reflects the scope of the two obligations?",
       options: [
         "GLBA for the listed company's financial statements; SOX for every item of personal data at the mortgage company",
-        "HIPAA for both because every financial record is also health information",
+        "SOX for both because any company handling financial data falls under SEC scope",
         "SOX for the issuer's financial reporting and internal controls; GLBA and the Safeguards Rule for customer information at the covered financial institution",
-        "PCI DSS for both because it replaces all federal laws",
+        "GLBA for both because the listed issuer is also a financial institution",
       ],
       explanation:
         "Applicability depends on the entity, activity, and data. SOX concerns issuers in SEC scope and reliable financial reporting and related internal controls. GLBA and the relevant regulator's rules, including the FTC Safeguards Rule for institutions under its jurisdiction, protect customers' nonpublic financial information. Neither framework automatically applies to every company or replaces the others.",
@@ -259,8 +259,8 @@ export const IAM_HARDENING_COMPLIANCE_QUESTION_EN: Record<
       question:
         "Which assessment avoids confusing law and an industry standard?",
       options: [
-        "Only HIPAA applies because health data cancels PCI DSS",
-        "Only PCI DSS applies, and it turns the provider into a HIPAA covered entity",
+        "Only HIPAA applies because PCI DSS is not a law and therefore does not bind the provider",
+        "Only PCI DSS applies because the provider is not a covered entity and stays outside HIPAA scope",
         "Neither applies once the clinic outsources infrastructure",
         "HIPAA may apply to the provider as a business associate; PCI DSS may apply to the cardholder data environment, but it is an industry standard rather than a law",
       ],
