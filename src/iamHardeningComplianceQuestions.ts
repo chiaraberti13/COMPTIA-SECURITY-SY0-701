@@ -64,8 +64,8 @@ export const IAM_HARDENING_COMPLIANCE_QUESTIONS: Record<number, Question[]> = {
       question: "Quale valutazione è corretta?",
       options: [
         "L'affermazione è vera: UAC è un modello MAC equivalente a SELinux",
-        "L'affermazione è vera: ogni processo elevato perde automaticamente accesso a file e registro",
-        "UAC autentica la firma dell'app e garantisce che il codice non sia malevolo",
+        "L'affermazione è falsa: UAC impedisce del tutto l'esecuzione delle app scaricate da Internet",
+        "L'affermazione è vera: UAC verifica la firma dell'app, quindi un consenso approvato è sicuro",
         "L'affermazione è falsa: UAC separa il token standard dall'elevazione, ma un consenso approvato può far eseguire il codice con privilegi elevati",
       ],
       answerIndex: 3,
@@ -81,7 +81,7 @@ export const IAM_HARDENING_COMPLIANCE_QUESTIONS: Record<number, Question[]> = {
       question: "Quale decisione interpreta correttamente le date?",
       options: [
         "Avviare la migrazione secondo il calendario, ma non dichiarare cessate oggi patch e assistenza: fanno fede le ulteriori scadenze pubblicate",
-        "Considerare EOS sempre sinonimo universale di fine supporto e isolare subito il prodotto come non supportato",
+        "Trattare EOS come fine del supporto e isolare subito il prodotto, ignorando le scadenze pubblicate dal produttore",
         "Ignorare l'avviso EOL finché non compare una vulnerabilità sfruttata",
         "Assumere che EOL garantisca patch illimitate fino a quando il prodotto resta installato",
       ],
@@ -200,8 +200,8 @@ export const IAM_HARDENING_COMPLIANCE_QUESTION_EN: Record<
       question: "Which assessment is correct?",
       options: [
         "The claim is true: UAC is a MAC model equivalent to SELinux",
-        "The claim is true: every elevated process automatically loses access to files and registry",
-        "UAC authenticates the app's signature and guarantees the code is benign",
+        "The claim is false: UAC blocks downloaded apps from running at all",
+        "The claim is true: UAC verifies the app's signature, so an approved consent is safe",
         "The claim is false: UAC separates the standard token from elevation, but approved consent can run the code with elevated privileges",
       ],
       explanation:
@@ -214,7 +214,7 @@ export const IAM_HARDENING_COMPLIANCE_QUESTION_EN: Record<
       question: "Which decision interprets the dates correctly?",
       options: [
         "Begin migration according to the timeline, but do not claim patches and support end today: the additional published milestones control",
-        "Always treat EOS as a universal synonym for end of support and isolate the product immediately as unsupported",
+        "Treat EOS as end of support and isolate the product immediately, ignoring the vendor's published milestones",
         "Ignore the EOL notice until an exploited vulnerability appears",
         "Assume EOL guarantees unlimited patches while the product remains installed",
       ],
