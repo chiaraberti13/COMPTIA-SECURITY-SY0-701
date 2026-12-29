@@ -13,9 +13,19 @@ async function expectOfflineStatus(page: Page, pattern: RegExp, timeout?: number
   await expect(page.locator("#offline_status")).toContainText(pattern, timeout ? { timeout } : undefined);
 }
 
+// Offline readiness is detected by the real signal — an active service-worker
+// controller plus a populated offline cache — not by a visible status bar: the
+// reassuring "ready to study offline" message is intentionally not rendered.
 async function ready(page: Page) {
-  await expectOfflineStatus(page, /Pronto per studiare offline|Ready to study offline/, 30_000);
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await page.waitForFunction(async () => {
+    if (!navigator.serviceWorker.controller) return false;
+    const keys = (await caches.keys()).filter(key => key.startsWith("comptia-sy0701-offline-v1-"));
+    for (const key of keys) {
+      const requests = await (await caches.open(key)).keys();
+      if (requests.some(request => /dataset-(it|en)-/.test(request.url))) return true;
+    }
+    return false;
+  }, null, { timeout: 30_000 });
 }
 
 for (const initial of ["it", "en"] as const) {

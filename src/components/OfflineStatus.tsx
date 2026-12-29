@@ -15,6 +15,11 @@ export default function OfflineStatus({ offline }: { offline: OfflineStudy }) {
   const { state, update } = offline;
 
   if (state.phase === "disabled") return null;
+  // No persistent "ready / preparing to study offline" bar: offline preparation is
+  // owned by useOfflineStudy at the app root and runs regardless of this component.
+  // While online we surface only actionable states — an unavailable browser or a
+  // ready update; the reassuring ready/preparing states render nothing.
+  if (online && (state.phase === "ready" || state.phase === "preparing") && !state.updateAvailable) return null;
   const message = !online ? state.phase === "ready" ? "offline.active" : "offline.notReady"
     : state.phase === "ready" ? "offline.ready" : state.phase === "unavailable" ? "offline.unavailable" : "offline.preparing";
   const Icon = online ? state.phase === "ready" ? CloudCheck : Download : CloudOff;
