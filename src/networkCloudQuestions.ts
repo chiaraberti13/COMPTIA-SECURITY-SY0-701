@@ -124,11 +124,11 @@ export const NETWORK_CLOUD_QUESTIONS: Record<number, Question[]> = {
         "Disabilitare il certificato server, perché PEAP protegge comunque il tunnel",
         "Verificare soltanto che il certificato non sia scaduto, ignorando nome e catena",
         "Distribuire un profilo gestito che validi la CA attendibile e l'identità prevista del server RADIUS prima di inviare credenziali",
-        "Sostituire RADIUS con DHCP, mantenendo il profilo invariato",
+        "Accettare qualsiasi certificato emesso da una CA pubblica, senza verificare l'identità del server RADIUS",
       ],
       answerIndex: 2,
       explanation:
-        "Il client deve verificare sia la catena verso una CA autorizzata sia l'identità attesa del server. Un certificato valido per un altro nome non autentica il RADIUS aziendale. Il tunnel PEAP non è affidabile prima di questa verifica e il certificato server non è facoltativo. Controllare solo la scadenza o cambiare DHCP non corregge la fiducia nell'evil twin.",
+        "Il client deve verificare sia la catena verso una CA autorizzata sia l'identità attesa del server. Un certificato valido per un altro nome non autentica il RADIUS aziendale. Il tunnel PEAP non è affidabile prima di questa verifica e il certificato server non è facoltativo. Controllare solo la scadenza, o fidarsi di qualunque CA pubblica senza verificare l'identità del server, non corregge la fiducia nell'evil twin.",
     },
     {
       id: 9018,
@@ -256,10 +256,10 @@ export const NETWORK_CLOUD_QUESTION_EN: Record<
         "Disable the server certificate because PEAP protects the tunnel anyway",
         "Check only that the certificate is not expired while ignoring name and chain",
         "Deploy a managed profile that validates the trusted CA and expected RADIUS server identity before sending credentials",
-        "Replace RADIUS with DHCP while keeping the profile unchanged",
+        "Accept any certificate issued by a public CA, without verifying the RADIUS server identity",
       ],
       explanation:
-        "The client must verify both the chain to an authorized CA and the expected server identity. A certificate valid for another name does not authenticate the corporate RADIUS server. The PEAP tunnel is not trustworthy before this check, and the server certificate is not optional. Checking only expiry or changing DHCP does not fix trust in an evil twin.",
+        "The client must verify both the chain to an authorized CA and the expected server identity. A certificate valid for another name does not authenticate the corporate RADIUS server. The PEAP tunnel is not trustworthy before this check, and the server certificate is not optional. Checking only expiry, or trusting any public CA without verifying the server identity, does not fix trust in an evil twin.",
     },
     9018: {
       topic: "Wireless Security",

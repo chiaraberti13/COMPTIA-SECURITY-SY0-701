@@ -47,13 +47,13 @@ export const IAM_HARDENING_COMPLIANCE_QUESTIONS: Record<number, Question[]> = {
       question: "Qual è la risposta di hardening corretta?",
       options: [
         "Disabilitare SELinux perché i permessi Unix devono avere sempre priorità",
-        "Attivare UAC per isolare il processo Linux in una sandbox",
+        "Eseguire il processo web come root, perché root non è soggetto ai controlli SELinux",
         "Correggere etichetta o policy SELinux in base al flusso autorizzato, mantenendo la modalità enforcing",
         "Lasciare SELinux permanentemente in permissive, così il MAC continua a bloccare",
       ],
       answerIndex: 2,
       explanation:
-        "SELinux applica Mandatory Access Control sopra i permessi discrezionali Unix: entrambi i controlli devono consentire l'operazione. Un chmod permissivo non supera un diniego di type enforcement. La soluzione è verificare il contesto previsto e correggere etichetta o regola minima necessaria, non spegnere il controllo. Permissive registra ma non blocca; UAC è un meccanismo Windows di elevazione e non una sandbox Linux.",
+        "SELinux applica Mandatory Access Control sopra i permessi discrezionali Unix: entrambi i controlli devono consentire l'operazione. Un chmod permissivo non supera un diniego di type enforcement. La soluzione è verificare il contesto previsto e correggere etichetta o regola minima necessaria, non spegnere il controllo. Permissive registra ma non blocca; eseguire come root non aggira SELinux, perché il type enforcement si applica anche a root.",
     },
     {
       id: 9023,
@@ -186,12 +186,12 @@ export const IAM_HARDENING_COMPLIANCE_QUESTION_EN: Record<
       question: "What is the correct hardening response?",
       options: [
         "Disable SELinux because Unix permissions must always take priority",
-        "Enable UAC to isolate the Linux process in a sandbox",
+        "Run the web process as root, since root is not subject to SELinux controls",
         "Correct the SELinux label or policy for the authorized flow while keeping enforcing mode",
         "Leave SELinux permanently permissive so MAC continues to block",
       ],
       explanation:
-        "SELinux applies Mandatory Access Control on top of discretionary Unix permissions: both checks must allow the operation. A permissive chmod does not override a type-enforcement denial. The fix is to verify the intended context and correct the label or minimum necessary rule, not disable the control. Permissive mode logs but does not block; UAC is a Windows elevation mechanism, not a Linux sandbox.",
+        "SELinux applies Mandatory Access Control on top of discretionary Unix permissions: both checks must allow the operation. A permissive chmod does not override a type-enforcement denial. The fix is to verify the intended context and correct the label or minimum necessary rule, not disable the control. Permissive mode logs but does not block; running as root does not bypass SELinux, because type enforcement applies to root too.",
     },
     9023: {
       topic: "System & Device Hardening",
