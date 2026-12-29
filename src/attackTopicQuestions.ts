@@ -114,10 +114,10 @@ export const DOMAIN_2_ATTACK_QUESTIONS: Question[] = [
       "Un aggressore accede all'account del registrar di un'azienda e modifica i name server del dominio. Le risposte DNS risultano formalmente coerenti con la nuova delega.",
     question: "Qual è la causa primaria e quale limite di DNSSEC è rilevante?",
     options: [
-      "Typosquatting; DNSSEC impedisce qualsiasi modifica del registrar",
+      "Typosquatting; registrare le varianti ortografiche del dominio elimina il rischio",
       "DNS cache poisoning; DNSSEC impedisce la compromissione dell'account",
       "Domain hijacking tramite account registrar compromesso; DNSSEC non impedisce a un account autorizzato compromesso di cambiare la delega",
-      "DDoS; DNSSEC ripristina automaticamente i name server originali",
+      "Errore di configurazione DNS; alla scadenza del TTL la cache tornerà ai name server corretti",
     ],
     answerIndex: 2,
     explanation:
@@ -234,10 +234,10 @@ export const DOMAIN_2_ATTACK_QUESTION_EN: Record<number, QuestionOverride> = {
       "An attacker accesses a company's registrar account and changes the domain's name servers. DNS responses are now consistent with the new delegation.",
     question: "What is the primary cause, and which DNSSEC limitation matters?",
     options: [
-      "Typosquatting; DNSSEC prevents any registrar changes",
+      "Typosquatting; registering the domain's spelling variants removes the risk",
       "DNS cache poisoning; DNSSEC prevents account compromise",
       "Domain hijacking through a compromised registrar account; DNSSEC does not stop an authorized but compromised account from changing delegation",
-      "DDoS; DNSSEC automatically restores the original name servers",
+      "A DNS misconfiguration; once the TTL expires the cache reverts to the correct name servers",
     ],
     explanation:
       "Control of the domain was taken by changing its registrar delegation: this is domain hijacking. DNSSEC authenticates signed DNS data and can detect unauthorized response tampering, but it does not stop an actor controlling the registrar account from legitimately changing delegation or signing data. Typosquatting registers a similar-looking domain.",

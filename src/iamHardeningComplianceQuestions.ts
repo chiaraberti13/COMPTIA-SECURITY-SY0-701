@@ -100,7 +100,7 @@ export const IAM_HARDENING_COMPLIANCE_QUESTIONS: Record<number, Question[]> = {
         "Definire il prodotto pienamente supportato per qualsiasi vulnerabilità finché esiste un contratto",
         "Verificare l'ambito del contratto, pianificare la migrazione prima della scadenza e applicare segmentazione, allowlisting, monitoraggio e virtual patching dove appropriato",
         "Posticipare indefinitamente la migrazione perché il supporto esteso riapre la manutenzione ordinaria",
-        "Collegare il dispositivo direttamente a Internet per ricevere eventuali patch eccezionali",
+        "Ridurre la superficie disattivando logging e monitoraggio sul dispositivo fino alla migrazione",
       ],
       answerIndex: 1,
       explanation:
@@ -230,7 +230,7 @@ export const IAM_HARDENING_COMPLIANCE_QUESTION_EN: Record<
         "Call the product fully supported for every vulnerability as long as any contract exists",
         "Verify contract scope, plan migration before expiry, and apply segmentation, allowlisting, monitoring, and virtual patching where appropriate",
         "Delay migration indefinitely because extended support reopens ordinary maintenance",
-        "Connect the device directly to the Internet to receive any exceptional patches",
+        "Shrink the attack surface by turning off logging and monitoring on the device until migration",
       ],
       explanation:
         "Extended support is only as broad and as long as declared; it does not guarantee every fix or automatically reopen ordinary maintenance. The organization should verify coverage and responsibilities, migrate before expiry, and reduce exposure meanwhile with compensating controls. Segmentation, allowlisting, monitoring, and virtual patching reduce risk but do not make the product supported again.",
