@@ -11,7 +11,7 @@ export const PHYSICAL_VECTOR_QUESTIONS: Record<number, Question[]> = {
       scenario:
         "Un archivio ha una porta laterale buia. Si vuole rilevare l'apertura quando qualcuno attraversa la soglia, anche se il movimento è lento e la vista del sensore può essere coperta.",
       question:
-        "Quale sensore è più adatto a rilevare il peso di una persona che attraversa la soglia?",
+        "Quale sensore rileva in modo affidabile l'attraversamento nonostante il movimento lento e la vista del sensore coperta?",
       options: [
         "Sensore di pressione a pavimento",
         "Sensore a infrarosso passivo (PIR)",
@@ -90,7 +90,7 @@ export const PHYSICAL_VECTOR_QUESTION_EN: Record<
       scenario:
         "An archive has a dark side door. The organization wants to detect someone crossing the threshold, even if movement is slow and the sensor's view may be blocked.",
       question:
-        "Which sensor is best suited to detect a person's weight crossing the threshold?",
+        "Which sensor reliably detects the crossing despite slow movement and a blocked sensor view?",
       options: [
         "Floor pressure sensor",
         "Passive infrared (PIR) sensor",

@@ -12,7 +12,7 @@ export const DOMAIN_1_ATTACK_QUESTIONS: Question[] = [
     question:
       "Quale tecnica corrisponde meglio all'obiettivo, e quale limite va ricordato?",
     options: [
-      "Steganografia: nasconde la presenza del messaggio, ma da sola non ne cifra il contenuto",
+      "Steganografia: nasconde la presenza del messaggio senza cifrarne il contenuto",
       "Hashing: nasconde e permette di recuperare il messaggio originale",
       "Cifratura: rende invisibile il fatto che esista un messaggio",
       "Tokenizzazione: garantisce autenticità dell'immagine",
@@ -150,7 +150,7 @@ export const DOMAIN_1_ATTACK_QUESTION_EN: Record<number, QuestionOverride> = {
     question:
       "Which technique best fits the goal, and what limitation should be remembered?",
     options: [
-      "Steganography: it hides the message's presence but does not encrypt its content by itself",
+      "Steganography: it hides the message's presence without encrypting its content",
       "Hashing: it hides and lets the original message be recovered",
       "Encryption: it makes the existence of a message invisible",
       "Tokenization: it guarantees the image's authenticity",
