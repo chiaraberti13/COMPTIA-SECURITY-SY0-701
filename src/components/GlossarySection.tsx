@@ -578,7 +578,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
   return (
     <div
-      className="flex-1 min-w-0 flex flex-col bg-slate-950 custom-scrollbar p-4 md:p-6"
+      className="flex-1 min-w-0 flex flex-col bg-slate-950 custom-scrollbar p-3 sm:p-4 md:p-6"
       id="glossary_root"
     >
       <div className="max-w-7xl w-full mx-auto space-y-6">

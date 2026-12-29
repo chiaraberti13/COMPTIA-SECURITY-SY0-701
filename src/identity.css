@@ -108,7 +108,11 @@
 }
 
 /* Unified manual layout: no permanent side rail; all original concept content stays mounted in the index. */
-.cs-manual-shell { max-width: 80rem; margin-inline: auto; padding: 1.25rem 1.5rem 0; width: 100%; }
+.cs-manual-shell { max-width: 80rem; margin-inline: auto; padding: 1.25rem 1.5rem 0; width: 100%; min-width: 0; }
+/* Very narrow phones (≤360px): trim the manual shell's side padding so dense content
+   (comparative tables inside their scroll region) cannot bleed past the 320px reflow
+   floor (WCAG 1.4.10). No effect at ≥361px. */
+@media (max-width: 360px) { .cs-manual-shell { padding-left: 0.75rem; padding-right: 0.75rem; } }
 /* Manual domain cards use the canonical .eco-card; only the toggle active state
    and the studied-count line need an override. */
 .cs-domain-card strong { font-size:1rem; line-height:1.35; }
