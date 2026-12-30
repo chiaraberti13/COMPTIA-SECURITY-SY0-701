@@ -1,4 +1,3 @@
-import { EcosystemFlow } from './EcosystemFlow';
 import { BookOpen, ClipboardCheck, LibraryBig, Compass, ArrowRight, Target, Gauge, FlaskConical } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
@@ -48,6 +47,7 @@ export default function OverviewPanel({
   const domainMeta = [1, 2, 3, 4, 5] as const;
   const domainTopics = domainMeta.map((domain) => ({ domain, topics: getDomainTopics(domain, lang).flatMap((g) => g.subtopics) }));
   const resume = domainTopics.map(({ domain, topics }) => ({ domain, topic: topics.find((topic) => !checkedItems[topic.checklistKey]) })).find(({ topic }) => topic);
+  const recQuestions = resume ? getDomainQuestions(resume.domain, lang).length : 0;
 
   return (
     <div
@@ -74,7 +74,28 @@ export default function OverviewPanel({
             {t("ov.subtitle")}
           </p>
           <div className="eco-actions"><button className="ds-btn ds-btn-primary" onClick={() => resume?.topic ? onStudyAction({ kind: "concept", domain: resume.domain, checklistKey: resume.topic.checklistKey }) : onNavigate("studio")}>{lang === "it" ? "Continua manuale" : "Continue manual"}</button><button className="ds-btn" onClick={() => onNavigate("practice")}>{t("tab.practiceShort")}</button></div></div>
-          <EcosystemFlow lang={lang} steps={shortcuts.map(({icon:Icon,title,desc})=>({title:t(title),description:t(desc),icon:<Icon/>}))}/>
+          <div className="eco-flow prac-preview">
+            <div className="eco-flow-top">
+              <span>{lang === "it" ? "Anteprima pratica" : "Practice preview"}</span>
+              <span className="prac-tag">{lang === "it" ? "Scenario sintetico" : "Synthetic scenario"}</span>
+            </div>
+            <div className="prac-tiles">
+              <div className="prac-tile active">
+                <span>{lang === "it" ? "Dominio" : "Domain"}</span>
+                <strong>{resume ? `D${resume.domain}` : "—"}</strong>
+              </div>
+              <div className="prac-tile">
+                <span>{lang === "it" ? "Concetto" : "Concept"}</span>
+                <strong>{resume?.topic ? resume.topic.name : "—"}</strong>
+              </div>
+              <div className="prac-tile">
+                <span>{lang === "it" ? "Domande" : "Questions"}</span>
+                <strong>{String(recQuestions)}</strong>
+              </div>
+            </div>
+            <p className="prac-cap">{lang === "it" ? "Leggi gli obiettivi, esercitati e verifica le risposte con spiegazione." : "Read the objectives, practice and check answers with explanations."}</p>
+            <button type="button" className="ds-btn ds-btn-primary prac-cta" onClick={() => onNavigate("practice")}>{lang === "it" ? "Prova lo scenario" : "Try the scenario"}<ArrowRight aria-hidden="true" /></button>
+          </div>
         </header>
 
         <div className="eco-stats">
