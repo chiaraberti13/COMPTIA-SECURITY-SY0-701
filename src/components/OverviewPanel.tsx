@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardCheck, LibraryBig, Compass, ArrowRight, Target, Gauge, FlaskConical } from "lucide-react";
+import { BookOpen, ClipboardCheck, LibraryBig, ArrowRight, Target, Gauge, FlaskConical } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
 import { getDomainGuide } from "../domainGuides";
@@ -40,8 +40,8 @@ export default function OverviewPanel({
   }[] = [
     { tab: "studio", icon: BookOpen, title: "ov.cardManualTitle", desc: "ov.cardManualDesc" },
     { tab: "practice", icon: FlaskConical, title: "ov.cardPracticeTitle", desc: "ov.cardPracticeDesc" },
-    { tab: "quiz", icon: ClipboardCheck, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
     { tab: "glossary", icon: LibraryBig, title: "ov.cardGlossaryTitle", desc: "ov.cardGlossaryDesc" },
+    { tab: "quiz", icon: ClipboardCheck, title: "ov.cardExamTitle", desc: "ov.cardExamDesc" },
   ];
 
   const domainMeta = [1, 2, 3, 4, 5] as const;
@@ -61,12 +61,7 @@ export default function OverviewPanel({
         <h1 className="sr-only">{lang === "it" ? "Panoramica" : "Overview"}</h1>
         {/* Intro */}
         <header className="ds-hero eco-dashboard-hero"><div>
-          <div className="flex items-center gap-2 text-cyan-400">
-            <Compass className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span className="text-xs font-sans font-extrabold uppercase tracking-wider">
-              {t("ov.eyebrow")}
-            </span>
-          </div>
+          <p className="ds-eyebrow">{t("ov.eyebrow")}</p>
           <h2 id="overview_title" className="ds-hero-title">
             {t("ov.title")}
           </h2>
@@ -108,25 +103,28 @@ export default function OverviewPanel({
         </div>
         {/* Section catalog — placed right after the KPIs like the OSI curriculum,
             using the shared eco-card so it matches the domain cards below. */}
-        <nav aria-label={t("ov.sectionsLabel")} className="eco-dashboard-grid">
-          {shortcuts.map(({ tab, icon: Icon, title, desc }) => (
-            <button
-              key={tab}
-              type="button"
-              id={`overview_card_${tab}`}
-              onClick={() => onNavigate(tab)}
-              className="eco-card eco-dashboard-card text-left"
-            >
-              <span className="eco-tile"><Icon aria-hidden="true" /></span>
-              <h3>{t(title)}</h3>
-              <p>{t(desc)}</p>
-              <span className="eco-actions items-center">
-                {t("ov.open")}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-            </button>
-          ))}
-        </nav>
+        <section className="space-y-3" aria-labelledby="overview_sections_title">
+          <h2 className="eco-subhead" id="overview_sections_title">{lang === "it" ? "Scegli cosa fare" : "Choose an activity"}</h2>
+          <nav aria-labelledby="overview_sections_title" className="eco-dashboard-grid">
+            {shortcuts.map(({ tab, icon: Icon, title, desc }) => (
+              <button
+                key={tab}
+                type="button"
+                id={`overview_card_${tab}`}
+                onClick={() => onNavigate(tab)}
+                className="eco-card eco-dashboard-card text-left"
+              >
+                <span className="eco-tile"><Icon aria-hidden="true" /></span>
+                <h3>{t(title)}</h3>
+                <p>{t(desc)}</p>
+                <span className="eco-actions items-center">
+                  {t("ov.open")}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </button>
+            ))}
+          </nav>
+        </section>
 
         <div className="eco-grid">{domainMeta.map((domain)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{getDomainGuide(domain, lang).weight}% <small>{lang==="it"?"dell'esame":"of the exam"}</small></span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><p>{domainTopics.find(d => d.domain === domain)!.topics.filter(topic => checkedItems[topic.checklistKey]).length}/{domainTopics.find(d => d.domain === domain)!.topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</p><span>{t("ov.open")} →</span></button>)}</div>
 
