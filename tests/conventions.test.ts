@@ -69,10 +69,12 @@ describe("naming conventions", () => {
   it("names documents in kebab-case, ADRs with their number", () => {
     // The agent-protocol documents are named by CLAUDE.md / AGENTS.md
     // (`docs/COMPETENZE.md`, `docs/ROADMAP.md`) and the ecosystem design standard is
-    // `docs/DESIGN_SYSTEM.md`: their upper-case names are fixed outside this
+    // `docs/DESIGN_SYSTEM.md`, with its approved prototype mandate
+    // `docs/DESIGN_SYSTEM_CANONICO.md` (same name in all six ecosystem repos, imported by
+    // CLAUDE.md): their upper-case names are fixed outside this
     // repository's convention and are exempt from the kebab-case rule
     // (documented in CONTRIBUTING.md).
-    const PROTOCOL_DOCS = new Set(["COMPETENZE", "ROADMAP", "DESIGN_SYSTEM"]);
+    const PROTOCOL_DOCS = new Set(["COMPETENZE", "ROADMAP", "DESIGN_SYSTEM", "DESIGN_SYSTEM_CANONICO"]);
     const docs = files("docs", /\.md$/).map((f) => basename(f, ".md")).filter((name) => !PROTOCOL_DOCS.has(name));
     for (const name of docs) expect(name, name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     const adrs = files("docs/adr", /\.md$/).filter((f) => f !== "README.md");

@@ -19,6 +19,9 @@ const OWN_DETAILS: Record<string, number> = {
   "ReadinessPanel.tsx": 1,
   "StudyPathsPanel.tsx": 1,
   "PortfolioPanel.tsx": 1,
+  // The canonical glossary tile (approved ecosystem prototype) folds its own
+  // "deepen" body; it is a first-level tile, shared in markup with the other apps.
+  "GlossarySection.tsx": 1,
 };
 
 describe("Disclosure", () => {

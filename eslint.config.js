@@ -12,6 +12,12 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.serviceworker, __OFFLINE_REVISION__: "readonly", __OFFLINE_FILES__: "readonly" } },
   },
   {
+    // CommonJS browser-test harnesses: Node at the top level, page code inside evaluate().
+    files: ["scripts/**/*.cjs"],
+    languageOptions: { ecmaVersion: 2022, sourceType: "commonjs", globals: { ...globals.node, ...globals.browser } },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
     files: ["scripts/**/*.mjs"],
     languageOptions: { ecmaVersion: 2022, globals: { ...globals.node } },
   },

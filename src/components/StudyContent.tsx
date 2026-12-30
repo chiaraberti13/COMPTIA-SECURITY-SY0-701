@@ -8,8 +8,6 @@ import {
   Check,
   BookOpen,
   HelpCircle,
-  ArrowRight,
-  Info,
   Link2,
 } from "lucide-react";
 import type { Subtopic } from "../types";
