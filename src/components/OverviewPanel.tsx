@@ -89,8 +89,8 @@ export default function OverviewPanel({
                 <strong>{resume?.topic ? resume.topic.name : "—"}</strong>
               </div>
               <div className="prac-tile">
-                <span>{lang === "it" ? "Domande" : "Questions"}</span>
-                <strong>{String(recQuestions)}</strong>
+                <span>{lang === "it" ? "Domande del dominio" : "Domain questions"}</span>
+                <strong>{resume ? String(recQuestions) : "—"}</strong>
               </div>
             </div>
             <p className="prac-cap">{lang === "it" ? "Leggi gli obiettivi, esercitati e verifica le risposte con spiegazione." : "Read the objectives, practice and check answers with explanations."}</p>
