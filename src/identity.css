@@ -107,30 +107,16 @@
   .ds-header-utilities .ds-btn-label{ display: none; }
 }
 
-/* Unified manual layout: no permanent side rail; all original concept content stays mounted in the index. */
-.cs-manual-shell { max-width: 80rem; margin-inline: auto; padding: 1.25rem 1.5rem 0; width: 100%; min-width: 0; }
-/* Very narrow phones (≤360px): trim the manual shell's side padding so dense content
-   (comparative tables inside their scroll region) cannot bleed past the 320px reflow
-   floor (WCAG 1.4.10). No effect at ≥361px. */
-@media (max-width: 360px) { .cs-manual-shell { padding-left: 0.75rem; padding-right: 0.75rem; } }
-/* Manual domain cards use the canonical .eco-card; only the toggle active state
-   and the studied-count line need an override. */
-.cs-domain-card strong { font-size:1rem; line-height:1.35; }
-.cs-domain-card > span:last-child { color:var(--ds-ink-muted); font-size:.8rem; }
+/* Product frame and selected domain state. The reader grid, index panel and
+   catalog card geometry are defined only by ecosystem-layout.css. */
+.cs-manual-shell { padding:1.25rem 1.5rem 0; }
 .cs-domain-card[aria-pressed=true] { border-color:var(--ds-accent); outline:2px solid var(--ds-accent); outline-offset:-2px; }
-.cs-manual-toolbar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-start; margin-top:1rem; }
-.cs-manual-index { flex:1 1 16rem; background:var(--ds-surface); border:1px solid var(--ds-stroke); border-radius:var(--ds-radius-card); min-width:0; }
-.cs-manual-index summary { cursor:pointer; padding:.75rem 1rem; font-weight:600; }
-.cs-manual-index #checklist_sidebar { width:100%; height:auto; border:0; }
+.cs-manual-toolbar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-start; }
+.cs-reader { max-width:80rem; margin:18px auto 0; padding:0 1.5rem; width:100%; min-width:0; }
+.cs-manual-index summary { cursor:pointer; font-weight:600; }
 .cs-manual-index #checklist_topics_list { max-height:24rem; overflow:auto; }
-/* Consultable reader: concepts index + central reading pane. On wide desktop they
-   sit side by side (sticky left index), below xl they stack (index first). */
-.cs-reader { max-width:80rem; margin-inline:auto; padding:0 1.5rem; width:100%; min-width:0; }
-@media (max-width: 360px) { .cs-reader { padding-left:0.75rem; padding-right:0.75rem; } }
-@media (min-width: 1280px) {
-  .cs-reader { display:grid; grid-template-columns:20rem minmax(0,1fr); gap:1.5rem; align-items:start; }
-  .cs-reader-index { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; }
-  .cs-reader-index #checklist_topics_list { max-height:calc(100vh - 12rem); }
+@media (max-width:360px) {
+  .cs-manual-shell,.cs-reader { padding-left:.75rem; padding-right:.75rem; }
 }
 
 /* First-visit welcome intro (shared pattern across the ecosystem). */

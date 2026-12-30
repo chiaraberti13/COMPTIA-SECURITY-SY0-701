@@ -191,7 +191,7 @@ export default function App() {
   const [indexOpen, setIndexOpen] = useState(
     () =>
       typeof window !== "undefined" &&
-      !!window.matchMedia?.("(min-width: 1280px)")?.matches,
+      !!window.matchMedia?.("(min-width: 1024px)")?.matches,
   );
   const [showOnboarding, setShowOnboarding] = useState(() => {
     try { return !localStorage.getItem("comptia-onboarded"); } catch { return false; }
@@ -695,7 +695,7 @@ export default function App() {
               <h1 className="sr-only">
                 {lang === "it" ? "Manuale" : "Manual"}
               </h1>
-              <div className="cs-manual-shell">
+              <div className="cs-manual-shell eco-page grid gap-[18px]">
                 <header className="ds-page-head">
                   <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
                   <h2 className="ds-h1">{lang === "it" ? "Manuale Security+" : "Security+ manual"}</h2>
@@ -707,26 +707,32 @@ export default function App() {
                   <div className="eco-stat"><strong>{manualQuestions}</strong><span>{lang === "it" ? "Domande" : "Questions"}</span></div>
                   <div className="eco-stat"><strong>{manualStudied}/{manualConcepts}</strong><span>{lang === "it" ? "Studiati" : "Studied"}</span></div>
                 </div>
-                <section className="eco-controls space-y-3" aria-label={lang === "it" ? "Ricerca nel manuale" : "Search the manual"}>
-                  <label className="block">{lang === "it" ? "Cerca concetti in tutti i domini" : "Search concepts across all domains"}
-                    <input type="search" className="ds-input w-full mt-2" value={manualQuery} onChange={(e) => setManualQuery(e.target.value)} />
-                  </label>
+                <section className="eco-controls" aria-label={lang === "it" ? "Ricerca nel manuale" : "Search the manual"}>
+                  <div className="eco-searchrow">
+                    <label htmlFor="manual-content-search">{lang === "it" ? "Cerca concetti in tutti i domini" : "Search concepts across all domains"}
+                      <input id="manual-content-search" type="search" value={manualQuery} onChange={(e) => setManualQuery(e.target.value)} />
+                    </label>
+                    {manualQuery.trim() && <button type="button" className="ds-btn ds-btn--sm" onClick={() => {
+                      setManualQuery("");
+                      document.getElementById("manual-content-search")?.focus();
+                    }}>{t("pbq.resetFilters")}</button>}
+                  </div>
                   {manualQuery.trim() && <>
-                    <div className="eco-pills"><span role="status">{manualMatches.length} {lang === "it" ? "risultati" : "results"}</span><button type="button" className="ds-btn" onClick={() => setManualQuery("")}>{t("pbq.resetFilters")}</button></div>
+                    <p className="eco-count" role="status">{manualMatches.length} {lang === "it" ? "risultati" : "results"}</p>
                     {!manualMatches.length && <p>{lang === "it" ? "Nessun concetto trovato." : "No concepts found."}</p>}
                     {manualMatches.length > 50 && <p>{lang === "it" ? "Primi 50 risultati: affina la ricerca." : "First 50 results: refine your search."}</p>}
-                    <ul className="eco-grid">{manualMatches.slice(0, 50).map(({domain, topic}) => <li key={`${domain}-${topic.checklistKey}`}><button type="button" className="eco-card w-full" onClick={() => { setManualQuery(""); runStudyAction({ kind: "concept", domain, checklistKey: topic.checklistKey }); }}><strong>{topic.name}</strong><span>{lang === "it" ? "Dominio" : "Domain"} {domain}</span></button></li>)}</ul>
+                    <ul className="eco-manual-grid">{manualMatches.slice(0, 50).map(({domain, topic}) => <li key={`${domain}-${topic.checklistKey}`}><button type="button" className="eco-manual-card h-full w-full" onClick={() => { setManualQuery(""); runStudyAction({ kind: "concept", domain, checklistKey: topic.checklistKey }); }}><span className="eco-card-title">{topic.name}</span><span className="eco-count">{lang === "it" ? "Dominio" : "Domain"} {domain}</span></button></li>)}</ul>
                   </>}
                 </section>
-                <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="eco-grid">
+                <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="eco-manual-grid">
                   {([1, 2, 3, 4, 5] as const).map(domain => {
                     const guide = getDomainGuide(domain, lang);
                     const topics = getDomainTopics(domain, lang).flatMap(group => group.subtopics);
                     const studied = topics.filter(topic => study.checkedItems[topic.checklistKey]).length;
-                    return <button key={domain} type="button" className="eco-card text-left cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
+                    return <button key={domain} type="button" className="eco-manual-card cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
                       <span className="eco-tag">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span>
-                      <strong>{domain} · {guide.title}</strong>
-                      <span>{studied}/{topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
+                      <span className="eco-card-title">{domain} · {guide.title}</span>
+                      <span className="eco-count">{studied}/{topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
                     </button>;
                   })}
                 </nav>
@@ -737,20 +743,18 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Consultable reader (PROMPT-CLAUDE-MANUALI §2): on wide desktop the
-                concepts index is a persistent, sticky left column beside the central
-                reading pane; below xl it stacks as a collapsible disclosure (open on
-                desktop, closed on phones). A single ChecklistSidebar instance. */}
-              <div className="cs-reader">
+              {/* Canonical reader with the concept index first in DOM and on desktop.
+                  On narrow viewports it stacks as a collapsible disclosure. */}
+              <div className="cs-reader eco-manual-reader eco-manual-reader-indexed">
                 <details
-                  className="cs-manual-index cs-reader-index"
+                  className="eco-manual-index cs-manual-index"
                   open={indexOpen}
                   onToggle={(e) => setIndexOpen(e.currentTarget.open)}
                 >
                   <summary>{lang === "it" ? "Obiettivi e concetti · indice" : "Objectives and concepts · index"}</summary>
                   <ChecklistSidebar study={study} domainTopics={STUDY_TOPICS} />
                 </details>
-                <div className="min-w-0">
+                <div className="eco-manual-body">
                   <StudyContent
                     study={study}
                     domainTopics={STUDY_TOPICS}

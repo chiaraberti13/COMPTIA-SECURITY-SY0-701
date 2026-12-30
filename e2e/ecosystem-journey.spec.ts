@@ -24,7 +24,20 @@ for (const width of [390, 1440]) {
     await search.fill("CVE");
     await page.locator(".eco-controls ul button").first().click();
     await expect(search).toHaveValue("");
-    await expect(page.locator("#topic_hero_card")).toBeVisible();
+    const panel = page.locator("#topic_hero_card");
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveCSS("border-radius", "14px");
+    await expect(panel).toHaveCSS("padding-top", width < 768 ? "17px" : "22px");
+    await expect(page.locator(".eco-manual-index")).toHaveCSS("position", width < 1024 ? "static" : "sticky");
+    await page.goto("/#glossary");
+    await page.locator("#glossary_search_input").fill("RTO");
+    const tile = page.locator("#glossary_grid .eco-card").first();
+    await expect(tile).toBeVisible();
+    await expect(tile).toHaveCSS("border-radius", "14px");
+    await expect(tile.locator(".eco-def")).toBeVisible();
+    const details = tile.locator("details");
+    await details.locator("summary").click();
+    await expect(details).toHaveAttribute("open", "");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }

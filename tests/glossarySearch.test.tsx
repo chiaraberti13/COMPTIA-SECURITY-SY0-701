@@ -36,6 +36,28 @@ const search = (input: HTMLInputElement, value: string) =>
   fireEvent.change(input, { target: { value } });
 
 describe("glossary search", () => {
+  it("renders a canonical glossary tile and keeps details and bookmark controls usable", async () => {
+    const input = await renderGlossary();
+    search(input, "RTO");
+    const card = document.querySelector<HTMLElement>('[id^="glossary_card_"]');
+    expect(card?.matches("article.eco-card")).toBe(true);
+    expect(card?.querySelector(".eco-cardhead .eco-tag--area")).not.toBeNull();
+    expect(card?.querySelector(".eco-def")?.textContent?.trim().length).toBeGreaterThan(0);
+    expect(card?.querySelector(".eco-actions button")).not.toBeNull();
+    const details = card!.querySelector("details")!;
+    expect(details.open).toBe(false);
+    fireEvent.click(details.querySelector("summary")!);
+    expect(details.open).toBe(true);
+    expect(details.querySelector('[id^="gloss-details-"]')?.textContent?.trim().length).toBeGreaterThan(0);
+    fireEvent.click(details.querySelector("summary")!);
+    expect(details.open).toBe(false);
+    const bookmark = card!.querySelector<HTMLButtonElement>(".eco-cardhead button")!;
+    const pressed = bookmark.getAttribute("aria-pressed");
+    fireEvent.click(bookmark);
+    expect(bookmark.getAttribute("aria-pressed")).not.toBe(pressed);
+    fireEvent.click(bookmark);
+  });
+
   it("finds an accented term typed without its accent", async () => {
     const input = await renderGlossary();
 

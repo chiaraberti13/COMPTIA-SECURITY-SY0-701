@@ -49,11 +49,11 @@ export default function ChecklistSidebar({ study, domainTopics }: {
   };
 
   return (
-    <aside className="w-full md:w-80 md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/30 p-4 flex flex-col shrink-0" id="checklist_sidebar">
+    <aside className="min-w-0 flex flex-col" id="checklist_sidebar">
       <div className="mb-4 pb-2 border-b border-slate-800/60" id="checklist_header">
         <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t("sidebar.browseChecklist")}</h2>
         <p className="text-sm text-slate-400 mt-1 mb-3">{t("sidebar.selectAndCheck")}</p>
-        <div className="grid grid-cols-5 gap-1 p-1 bg-slate-950 rounded-lg border border-slate-800/80">
+        <div className="eco-pills">
           <button
             aria-pressed={activeDomain === 1}
             onClick={() => handleSwitchDomain(1)}
@@ -144,7 +144,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
                         <div 
                           key={unit.key} 
                           id={`unit_${groupIdx}_${unitIdx}`}
-                          className={`group flex items-center gap-1 p-1 rounded border border-transparent transition-all ${isSelected ? "bg-cyan-500/10 border-l-2 border-l-cyan-500 text-cyan-50 font-medium" : "text-xs text-slate-400 hover:text-slate-300 hover:bg-slate-900/30"}`}
+                          className="flex items-center gap-1 min-w-0"
                         >
                           {/* Checklist checkbox for bulk selection of all subtopics in subgroup.
                               The button is 44px (touch target); the visible box stays 16px. */}
@@ -171,14 +171,14 @@ export default function ChecklistSidebar({ study, domainTopics }: {
                             id={`unit_label_${groupIdx}_${unit.key}`}
                             aria-current={isSelected}
                             onClick={() => setSelectedSubtopic(unit.subtopics[0])}
-                            className="flex items-center justify-between gap-2 min-w-0 min-h-11 flex-1 px-2 py-1 text-left rounded cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                            className="eco-manual-jump flex-1"
                           >
                             <span className="flex flex-col min-w-0" id={`unit_text_${unit.key}`}>
-                              <span className="break-words text-sm text-slate-300 group-hover:text-cyan-200 transition-colors font-medium leading-tight">
+                              <span className="break-words leading-tight">
                                 {unit.name}
                               </span>
                               {totalCount > 1 && (
-                                <span className="text-xs font-mono text-slate-400 group-hover:text-slate-300 transition-colors leading-none mt-0.5">
+                                <span className="text-xs font-mono text-slate-400 leading-none mt-0.5">
                                   {t("common.completedOf", { done: completedCount, total: totalCount })}
                                 </span>
                               )}

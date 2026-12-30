@@ -97,7 +97,7 @@ export default function StudyContent({
           not a second main (avoids duplicate/nested landmark). */}
       <section
         ref={studyPanelRef}
-        className="bg-slate-950 py-4 sm:py-8 pb-24"
+        className="min-w-0 pb-24"
         id="study_panel"
       >
         <div
@@ -133,7 +133,7 @@ export default function StudyContent({
 
           return (
             <div
-              className="w-full space-y-8"
+              className="w-full grid gap-[18px] min-w-0"
               id="study_content_container"
             >
               {/* Domain-level learning guide: orientation before individual concepts. */}
@@ -146,10 +146,9 @@ export default function StudyContent({
 
               {/* Topic Header Card */}
               <div
-                className="bg-slate-900 border border-slate-800 p-6 rounded-lg relative overflow-hidden"
+                className="eco-manual-panel"
                 id="topic_hero_card"
               >
-                <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl" />
 
                 <div
                   className="flex flex-wrap items-center gap-2 text-xs font-mono text-cyan-400 font-semibold uppercase tracking-widest mb-3"
@@ -220,13 +219,13 @@ export default function StudyContent({
               </div>
 
               {/* Render each subtopic of this category/subgroup as a beautiful structured card */}
-              <div className="space-y-8" id="concepts_cards_list">
+              <div className="grid gap-[18px] min-w-0" id="concepts_cards_list">
                 {currentSubgroupSubtopics.map((sub, idx) => {
                   const isChecked = !!checkedItems[sub.checklistKey];
                   return (
                     <div
                       key={sub.checklistKey}
-                      className="bg-slate-900 border border-slate-800/80 rounded-lg p-6 space-y-6 relative shadow-lg hover:border-slate-700/65 transition-all"
+                      className="eco-manual-panel space-y-6"
                       id={`concept_card_${sub.checklistKey}`}
                     >
                       {/* Card Header with Name and its own checkbox */}
