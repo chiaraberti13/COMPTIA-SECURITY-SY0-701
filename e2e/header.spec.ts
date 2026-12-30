@@ -8,7 +8,7 @@ import { test, expect } from "@playwright/test";
 const ALWAYS_COMPACT_PX = 768;
 const ALWAYS_INLINE_PX = 1280;
 const always = ["lang_btn_it", "lang_btn_en"];
-const tabs = ["tab_btn_overview", "tab_btn_studio", "tab_btn_practice", "tab_btn_quiz", "tab_btn_glossary"];
+const tabs = ["tab_btn_overview", "tab_btn_studio", "tab_btn_practice", "tab_btn_glossary", "tab_btn_quiz"];
 
 // Notebook widths straddle the collapse breakpoint, where the header must neither wrap,
 // clip nor push a control outside its border.
@@ -29,6 +29,7 @@ for (const width of [320, 390, 768, 1023, 1024, 1280, 1366, 1440, 1536, 1920]) {
       if (width <= ALWAYS_COMPACT_PX) expect(fit).toBe("compact");
       if (width >= ALWAYS_INLINE_PX) expect(fit).toBe("inline");
       const controls = wide ? [...tabs, ...always] : always;
+      if (wide) expect(await page.getByRole("tab").evaluateAll((els) => els.map(el => el.id))).toEqual(tabs);
       const geometry = await page.evaluate(
         ({ ids, wide: isWide }) => {
           const header = document
@@ -118,7 +119,7 @@ test("below 1024px the tabs live in a hamburger drawer that traps focus and clos
   await menu.click();
   const drawer = page.getByRole("dialog");
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByRole("button", { name: "Manuale" })).toBeVisible();
+  await expect(drawer.locator(".ds-drawer-nav .ds-drawer-link")).toHaveText(["Dashboard", "Manuale", "Pratica", "Glossario", "Verifica"]);
   await page.keyboard.press("Escape");
   await expect(drawer).toBeHidden();
   await expect(menu).toBeFocused();
@@ -158,8 +159,8 @@ test("header navigation works by keyboard with visible selected state and access
   );
   await expect(page.locator("#practice_layout")).toBeVisible();
   await page.keyboard.press("End");
-  await expect(page.locator("#tab_btn_glossary")).toBeFocused();
-  await expect(page.locator("#glossary_root")).toBeVisible();
+  await expect(page.locator("#tab_btn_quiz")).toBeFocused();
+  await expect(page.locator("#quiz_layout")).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.locator("#lang_btn_it")).toBeFocused();
   const { violations } = await new AxeBuilder({ page })

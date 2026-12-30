@@ -4,6 +4,7 @@ import App from './App.tsx';
 import {LanguageProvider} from './i18n';
 import './index.css';
 import './identity.css';
+import './ecosystem-layout.css';
 import {migrateStorage} from './storage';
 import {initTheme} from './ds';
 

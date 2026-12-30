@@ -8,8 +8,8 @@ const TABS: { id: AppTab; label: UIKey; icon: typeof BookOpen }[] = [
   { id: "overview", label: "tab.overviewShort", icon: LayoutGrid },
   { id: "studio", label: "tab.studioShort", icon: BookOpen },
   { id: "practice", label: "tab.practiceShort", icon: ClipboardList },
-  { id: "quiz", label: "tab.quizShort", icon: ClipboardCheck },
   { id: "glossary", label: "tab.glossaryShort", icon: Library },
+  { id: "quiz", label: "tab.quizShort", icon: ClipboardCheck },
 ];
 
 /** Studio shell header: brand · tabs · IT|EN · sun|moon · hamburger. */

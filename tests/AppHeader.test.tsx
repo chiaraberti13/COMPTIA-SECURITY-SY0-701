@@ -54,7 +54,7 @@ describe("AppHeader language switch", () => {
     fireEvent.click(en);
     await waitFor(() => expect(en.getAttribute("aria-pressed")).toBe("true"));
     expect(tabs()).not.toEqual(italian);
-    expect(tabs()).toContain("Assessment");
+    expect(tabs()).toEqual(["Dashboard", "Manual", "Practice", "Glossary", "Assessment"]);
   });
 });
 
@@ -63,6 +63,7 @@ describe("AppHeader navigation", () => {
     renderHeader();
     const tablist = screen.getByRole("tablist");
     expect(tablist.querySelectorAll('[role="tab"]')).toHaveLength(5);
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent?.trim())).toEqual(["Dashboard", "Manuale", "Pratica", "Glossario", "Verifica"]);
     expect(tablist.querySelectorAll("button:not([role='tab'])")).toHaveLength(0);
     expect(screen.queryByRole("button", { name: "AI Trainer" })).toBeNull();
     expect(screen.getByRole("group", { name: "Lingua" })).toBeTruthy();
@@ -75,18 +76,19 @@ describe("AppHeader navigation", () => {
   it("moves focus and activates adjacent or endpoint tabs from the keyboard", () => {
     const change = vi.fn();
     renderHeader(change);
-    // Tab order: Dashboard (overview), Manuale (studio), Pratica (practice), Verifica (quiz), Glossario (glossary).
+    // Tab order: Dashboard (overview), Manuale (studio), Pratica (practice), Glossario (glossary), Verifica (quiz).
     const tabs = screen.getAllByRole("tab");
     const last = tabs.length - 1;
     tabs[0].focus();
     fireEvent.keyDown(tabs[0], { key: "ArrowLeft" });
     expect(document.activeElement).toBe(tabs[last]);
-    expect(change).toHaveBeenLastCalledWith("glossary");
+    expect(change).toHaveBeenLastCalledWith("quiz");
     fireEvent.keyDown(tabs[last], { key: "ArrowRight" });
     expect(document.activeElement).toBe(tabs[0]);
     expect(change).toHaveBeenLastCalledWith("overview");
     fireEvent.keyDown(tabs[0], { key: "End" });
     expect(document.activeElement).toBe(tabs[last]);
+    expect(change).toHaveBeenLastCalledWith("quiz");
     fireEvent.keyDown(tabs[last], { key: "Home" });
     expect(document.activeElement).toBe(tabs[0]);
     fireEvent.click(tabs[1]);
