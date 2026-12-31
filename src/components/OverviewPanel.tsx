@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardCheck, LibraryBig, ArrowRight, Target, Gauge, FlaskConical } from "lucide-react";
+import { BookOpen, ClipboardCheck, LibraryBig, ArrowRight, Target, Gauge, FlaskConical, Layers } from "lucide-react";
 import { useLang, type UIKey } from "../i18n";
 import { getDomainTopics, getDomainQuestions } from "../localizedData";
 import { getDomainGuide } from "../domainGuides";
@@ -94,12 +94,12 @@ export default function OverviewPanel({
         </header>
 
         <div className="eco-stats">
-          {[
-            [domainMeta.length, lang === "it" ? "Domini" : "Domains"],
-            [Object.values(OFFICIAL_OBJECTIVES).flat().length, lang === "it" ? "Obiettivi" : "Objectives"],
-            [domainMeta.reduce((n, d) => n + getDomainTopics(d, lang).reduce((a, g) => a + g.subtopics.length, 0), 0), lang === "it" ? "Concetti" : "Concepts"],
-            [domainMeta.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0), lang === "it" ? "Domande" : "Questions"]
-          ].map(([value, name]) => <div className="eco-stat" key={name}><strong>{value}</strong><span>{name}</span></div>)}
+          {([
+            [domainMeta.length, lang === "it" ? "Domini" : "Domains", Layers],
+            [Object.values(OFFICIAL_OBJECTIVES).flat().length, lang === "it" ? "Obiettivi" : "Objectives", Target],
+            [domainMeta.reduce((n, d) => n + getDomainTopics(d, lang).reduce((a, g) => a + g.subtopics.length, 0), 0), lang === "it" ? "Concetti" : "Concepts", BookOpen],
+            [domainMeta.reduce((n, d) => n + getDomainQuestions(d, lang).length, 0), lang === "it" ? "Domande" : "Questions", ClipboardCheck]
+          ] as const).map(([value, name, Icon]) => <div className="eco-stat" key={name}><div className="eco-stat-top"><strong>{value}</strong><Icon className="eco-stat-icon" aria-hidden="true" /></div><span>{name}</span></div>)}
         </div>
         {/* Section catalog — placed right after the KPIs like the OSI curriculum,
             using the shared eco-card so it matches the domain cards below. */}
