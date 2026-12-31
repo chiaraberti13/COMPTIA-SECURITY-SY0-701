@@ -109,15 +109,11 @@
 
 /* Product frame and selected domain state. The reader grid, index panel and
    catalog card geometry are defined only by ecosystem-layout.css. */
-.cs-manual-shell { padding:1.25rem 1.5rem 0; }
 .cs-domain-card[aria-pressed=true] { border-color:var(--ds-accent); outline:2px solid var(--ds-accent); outline-offset:-2px; }
 .cs-manual-toolbar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-start; }
-.cs-reader { max-width:80rem; margin:18px auto 0; padding:0 1.5rem; width:100%; min-width:0; }
+.cs-reader { max-width:var(--eco-content-width); margin:var(--eco-section-gap) auto 0; width:100%; min-width:0; }
 .cs-manual-index summary { cursor:pointer; font-weight:600; }
 .cs-manual-index #checklist_topics_list { max-height:24rem; overflow:auto; }
-@media (max-width:639px) {
-  .cs-manual-shell,.cs-reader { padding-left:1rem; padding-right:1rem; }
-}
 
 /* First-visit welcome intro (shared pattern across the ecosystem). */
 .onb{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:min(92vw,520px);border:none;background:transparent;padding:0;color:var(--ds-ink)}

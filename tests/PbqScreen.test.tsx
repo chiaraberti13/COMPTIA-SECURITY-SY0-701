@@ -76,6 +76,12 @@ describe("PbqScreen chooser", () => {
     expect(document.getElementById("pbq_start_all")).toBeTruthy();
     expect(document.getElementById("pbq_start_301")).toBeTruthy();
     expect(document.getElementById("pbq_start_101")).toBeTruthy();
+    const card = document.getElementById("pbq_start_301")!;
+    expect(card.tagName).toBe("BUTTON");
+    expect(card.classList.contains("eco-card")).toBe(true);
+    expect(card.querySelectorAll("button,a,input")).toHaveLength(0);
+    expect(card.querySelector(".eco-tile svg")).toBeTruthy();
+    expect(card.querySelector(".eco-actions svg")).toBeTruthy();
   });
 });
 

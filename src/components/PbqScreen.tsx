@@ -149,31 +149,25 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
         <div className="eco-searchmeta"><span className="eco-count" role="status">{t("pbq.results", { n: filtered.length, total: scenarios.length })}</span><button className="ds-btn" type="button" onClick={() => { setQuery(""); setDomain("all"); }}>{t("pbq.resetFilters")}</button></div>
       </div>
       {!filtered.length && <p>{t("pbq.noMatches")}</p>}
-      <ul className="eco-grid" id="pbq_list">
+      <ul className="eco-grid eco-practice-grid" id="pbq_list">
         {filtered.map((pbq) => (
-          <li key={pbq.id} className="flex min-w-0">
-            <div
-              className="eco-card w-full"
-              id={`pbq_card_${pbq.id}`}
+          <li key={pbq.id} id={`pbq_card_${pbq.id}`}>
+            <button
+              type="button"
+              className="eco-card"
+              id={`pbq_start_${pbq.id}`}
+              onClick={() => onStart([pbq])}
             >
               <span className="eco-tile"><ClipboardList aria-hidden="true" /></span>
-              <div className="min-w-0 space-y-1">
-                <h3>{pbq.title}</h3>
-                <p className="text-sm font-mono uppercase tracking-wider text-slate-400">
-                  {t(KIND_LABEL[pbq.kind])} · {t("pbq.objective", { code: pbq.objective })} ·{" "}
-                  {t("pbq.items", { n: pbqItemCount(pbq) })}
-                </p>
-              </div>
-              <div className="eco-actions">
-                <button
-                  id={`pbq_start_${pbq.id}`}
-                  onClick={() => onStart([pbq])}
-                  className="ds-btn ds-btn-primary"
-                >
-                  {t("pbq.startOne")} <ArrowRight aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+              <span className="eco-card-title">{pbq.title}</span>
+              <span className="eco-card-desc">
+                {t(KIND_LABEL[pbq.kind])} · {t("pbq.objective", { code: pbq.objective })} ·{" "}
+                {t("pbq.items", { n: pbqItemCount(pbq) })}
+              </span>
+              <span className="eco-actions">
+                {t("pbq.startOne")} <ArrowRight aria-hidden="true" />
+              </span>
+            </button>
           </li>
         ))}
       </ul>

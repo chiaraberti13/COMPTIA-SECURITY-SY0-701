@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { assertCatalogCards, assertDashboardRhythm, assertStats } from "../scripts/eco-rendered";
 
-for (const width of [390, 1440]) {
+for (const width of [390, 768, 1440]) {
   test(`dashboard, manual search and PBQ practice at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(() => {
@@ -9,10 +10,18 @@ for (const width of [390, 1440]) {
     });
     await page.goto("/#overview");
     await expect(page.locator(".eco-dashboard-card")).toHaveCount(4);
+    await assertDashboardRhythm(page, width);
     await page.locator("#overview_card_practice").click();
     await expect(page.locator("#practice_layout")).toBeVisible();
     await expect(page.locator("#pbq_setup .eco-stat-top .eco-stat-icon")).toHaveCount(4);
     await expect(page.locator("#pbq_list .eco-tile").first()).toHaveCSS("width", "46px");
+    await assertCatalogCards(page, "#pbq_list .eco-card", width);
+    await assertStats(page, width);
+    const pbqCard = page.locator("#pbq_list button.eco-card").first();
+    await expect(pbqCard.locator(".eco-actions")).toHaveCSS("border-top-width", "1px");
+    await expect(pbqCard.locator(".eco-actions")).toHaveCSS("justify-content", "space-between");
+    await expect(pbqCard.locator("button,a,input")).toHaveCount(0);
+    const practiceCardWidth = await pbqCard.evaluate(card => card.getBoundingClientRect().width);
     const search = page.getByRole("searchbox");
     await search.fill("unfindable-text");
     await expect(page.getByText("Nessuno scenario corrisponde ai filtri.")).toBeVisible();
@@ -23,8 +32,11 @@ for (const width of [390, 1440]) {
     await expect(page.locator("#pbq_setup")).toBeVisible();
     await page.goto("/#studio");
     await expect(page.locator("#studio_layout")).toBeVisible();
+    await assertCatalogCards(page, ".eco-manual-card", width);
+    await assertStats(page, width);
     await expect(page.locator(".cs-manual-shell .eco-stat-top .eco-stat-icon")).toHaveCount(4);
     await expect(page.locator(".cs-domain-card .eco-tile").first()).toHaveCSS("width", "46px");
+    expect(await page.locator(".cs-domain-card").first().evaluate(card => card.getBoundingClientRect().width)).toBeCloseTo(practiceCardWidth, 0);
     await expect(page.locator(".cs-domain-card .eco-actions").first()).toHaveCSS("justify-content", "space-between");
     await expect(page.locator(".cs-domain-card .eco-actions").first()).toHaveCSS("border-top-width", "1px");
     await search.fill("CVE");
@@ -36,6 +48,7 @@ for (const width of [390, 1440]) {
     await expect(panel).toHaveCSS("padding-top", width < 768 ? "17px" : "22px");
     await expect(page.locator(".eco-manual-index")).toHaveCSS("position", width < 1024 ? "static" : "sticky");
     await page.goto("/#glossary");
+    await assertStats(page, width);
     await expect(page.locator(".eco-glossary .eco-stat-top .eco-stat-icon")).toHaveCount(4);
     await page.locator("#glossary_search_input").fill("RTO");
     const tile = page.locator("#glossary_grid .eco-card").first();

@@ -691,7 +691,7 @@ export default function App() {
 
           {/* TAB 1: STUDIO & CHECKLIST */}
           {activeTab === "studio" && (
-            <div className="flex-1 min-w-0" id="studio_layout">
+            <div className="flex-1 min-w-0 p-4 sm:p-6" id="studio_layout">
               <h1 className="sr-only">
                 {lang === "it" ? "Manuale" : "Manual"}
               </h1>

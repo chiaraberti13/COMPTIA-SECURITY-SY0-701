@@ -214,14 +214,21 @@ test.describe("keyboard", () => {
     await expect(page.locator("#quiz_options_list")).toBeVisible();
     const options = page.locator("#quiz_options_list [role=radio], #quiz_options_list [role=checkbox]");
     await expect(options.first()).toBeVisible();
+    await expect(options.first()).toHaveClass(/eco-assessment-option/);
+    await expect(options.first()).toHaveCSS("border-radius", "14px");
+    const idleBackground = await options.first().evaluate(option => getComputedStyle(option).backgroundColor);
 
     // Digits select options; a "choose TWO" question needs a second one.
     await page.keyboard.press("1");
     if (await page.locator("#quiz_confirm_btn").isDisabled()) await page.keyboard.press("2");
     await expect(options.first()).toHaveAttribute("aria-checked", "true");
+    await expect(options.first()).not.toHaveCSS("background-color", idleBackground);
 
     await page.keyboard.press("Enter");
     await expect(page.locator("#quiz_feedback_box")).toBeVisible();
+    await expect(page.locator("#quiz_feedback_details")).toHaveClass(/eco-assessment-feedback/);
+    await expect(page.locator("#quiz_feedback_details")).toHaveCSS("border-radius", "14px");
+    await expect(options.first()).toHaveAttribute("data-verdict", /^(correct|incorrect|muted)$/);
     await expect(page.locator("#quiz_feedback_announcer")).not.toBeEmpty();
     await expect(page.locator("#quiz_feedback_announcer")).toHaveAttribute("role", "status");
     // Colour is never the only cue: the right option says so in words (WCAG 1.4.1).

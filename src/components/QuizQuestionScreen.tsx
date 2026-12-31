@@ -31,7 +31,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
   const handleNextQuestion = quiz.next;
   const GLOSSARY_INDEX = glossaryIndex;
   return (
-    <div className="space-y-6" id="main_quiz_question_screen">
+    <div className="eco-assessment-shell" id="main_quiz_question_screen">
 
       {/* Progress Header */}
       <div className="space-y-2" id="quiz_progress_container">
@@ -94,7 +94,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
 
       {/* Options buttons */}
       <div
-        className="space-y-2.5"
+        className="eco-assessment-options"
         id="quiz_options_list"
         role={isMultiResponse(activeQuestions[currentQuestionIndex]) ? "group" : "radiogroup"}
         aria-label={isMultiResponse(activeQuestions[currentQuestionIndex]) ? t("a11y.optionsGroupMulti") : t("a11y.optionsGroup")}
@@ -122,19 +122,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
         {activeQuestions[currentQuestionIndex].options.map((opt, oIdx) => {
           const isSelected = selectedOptions.includes(oIdx);
           const isCorrect = correctIndexes(activeQuestions[currentQuestionIndex]).includes(oIdx);
-          let optionStyle = "border-slate-800 hover:border-slate-700 bg-slate-950/40 hover:bg-slate-900/40 text-slate-400";
-
-          if (showFeedback) {
-            if (isCorrect) {
-              optionStyle = "border-emerald-500 bg-emerald-500/10 text-emerald-400 font-semibold shadow-emerald-500/5 shadow-sm";
-            } else if (isSelected) {
-              optionStyle = "border-rose-500 bg-rose-500/10 text-rose-400";
-            } else {
-              optionStyle = "border-slate-800/50 bg-slate-950/10 text-slate-400 opacity-60";
-            }
-          } else if (isSelected) {
-            optionStyle = "border-cyan-400 bg-cyan-500/5 text-cyan-300 font-medium shadow-cyan-500/5 shadow-sm";
-          }
+          const verdict = !showFeedback ? undefined : isCorrect ? "correct" : isSelected ? "incorrect" : "muted";
 
           return (
             <button
@@ -142,6 +130,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
               id={`quiz_opt_${oIdx}`}
               role={isMultiResponse(activeQuestions[currentQuestionIndex]) ? "checkbox" : "radio"}
               aria-checked={isSelected}
+              data-verdict={verdict}
               disabled={showFeedback}
               tabIndex={
                 oIdx ===
@@ -150,11 +139,13 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
                   : -1
               }
               onClick={() => handleSelectOption(oIdx)}
-              className={`w-full text-left p-3.5 rounded border text-base transition-all duration-200 ${optionStyle}`}
+              className="eco-assessment-option w-full text-left"
             >
-              <span className="font-mono text-sm text-slate-400 mr-2 select-none">{oIdx + 1}</span>
-              <InlineText text={opt} />
-              {showFeedback && <OptionVerdict isCorrect={isCorrect} isSelected={isSelected} />}
+              <span className="eco-tag shrink-0 select-none">{oIdx + 1}</span>
+              <span className="min-w-0 flex-1">
+                <InlineText text={opt} />
+                {showFeedback && <OptionVerdict isCorrect={isCorrect} isSelected={isSelected} />}
+              </span>
             </button>
           );
         })}
@@ -173,7 +164,7 @@ export default function QuizQuestionScreen({ quiz, glossaryIndex, levelLabel }: 
       {/* Feedback Box & Next Actions */}
       {showFeedback ? (
         <div className="space-y-4 cs-reveal" id="quiz_feedback_box">
-          <div className={`p-4 rounded border ${isSelectionCorrect(activeQuestions[currentQuestionIndex], selectedOptions) ? "bg-emerald-500/[0.02] border-emerald-500/20 text-slate-300" : "bg-rose-500/[0.02] border-rose-500/20 text-slate-300"}`} id="quiz_feedback_details">
+          <div className="eco-assessment-feedback" data-correct={isSelectionCorrect(activeQuestions[currentQuestionIndex], selectedOptions)} id="quiz_feedback_details">
             <h3 className="text-xs font-mono font-bold uppercase mb-2 tracking-wider flex items-center gap-1.5 text-slate-200">
               {isSelectionCorrect(activeQuestions[currentQuestionIndex], selectedOptions) ? (
                 <><Check className="w-4 h-4 text-emerald-400" aria-hidden="true" /> <span className="text-emerald-400">{t("quiz.bestChoice")}</span></>

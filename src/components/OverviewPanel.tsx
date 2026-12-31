@@ -126,7 +126,25 @@ export default function OverviewPanel({
           </nav>
         </section>
 
-        <div className="eco-grid">{domainMeta.map((domain)=><button key={domain} className="eco-card text-left" onClick={()=>onStudyAction({kind:"guide",domain,objective:OFFICIAL_OBJECTIVES[domain][0]})}><span className="eco-tag">{getDomainGuide(domain, lang).weight}% <small>{lang==="it"?"dell'esame":"of the exam"}</small></span><h3>{t(`domainMeta.${domain}.name` as UIKey)}</h3><p>{OFFICIAL_OBJECTIVES[domain].length} {lang==="it"?"obiettivi":"objectives"}</p><p>{domainTopics.find(d => d.domain === domain)!.topics.filter(topic => checkedItems[topic.checklistKey]).length}/{domainTopics.find(d => d.domain === domain)!.topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</p><span>{t("ov.open")} →</span></button>)}</div>
+        <div className="eco-grid">
+          {domainMeta.map(domain => (
+            <button
+              key={domain}
+              type="button"
+              className="eco-card"
+              onClick={() => onStudyAction({ kind: "guide", domain, objective: OFFICIAL_OBJECTIVES[domain][0] })}
+            >
+              <span className="eco-cardhead">
+                <span className="eco-tile"><BookOpen aria-hidden="true" /></span>
+                <span className="eco-tag">{getDomainGuide(domain, lang).weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span>
+              </span>
+              <span className="eco-card-title">{t(`domainMeta.${domain}.name` as UIKey)}</span>
+              <span className="eco-card-desc">{OFFICIAL_OBJECTIVES[domain].length} {lang === "it" ? "obiettivi" : "objectives"}</span>
+              <span className="eco-count">{domainTopics.find(d => d.domain === domain)!.topics.filter(topic => checkedItems[topic.checklistKey]).length}/{domainTopics.find(d => d.domain === domain)!.topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
+              <span className="eco-actions">{t("ov.open")} <ArrowRight aria-hidden="true" /></span>
+            </button>
+          ))}
+        </div>
 
         {/* Readiness snapshot from the saved progress */}
         <section aria-labelledby="overview_readiness_title" className="space-y-3">
