@@ -35,11 +35,11 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
 
   return (
     <details
-      className="group bg-slate-950/60 border border-slate-800 rounded-lg overflow-hidden"
+      className="group eco-controls eco-progress-panel overflow-hidden"
       id="readiness_panel"
       open={practisedQuestions > 0}
     >
-      <summary className="cursor-pointer list-none p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-900/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500">
+      <summary className="cursor-pointer list-none flex flex-wrap items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-accent)]">
         <span className="flex items-center gap-2 min-w-0">
           <Gauge className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
           <span className="min-w-0">
@@ -47,18 +47,18 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
             <span className="block text-xs text-slate-400">{t("ready.subtitle")}</span>
           </span>
         </span>
-        <span className="flex items-center gap-2 text-xs font-mono">
-          <span className="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-200" id="readiness_accuracy">
+        <span className="eco-pills">
+          <span className="eco-tag" id="readiness_accuracy">
             {t("ready.accuracy")}: <strong>{pct(weightedAccuracy)}</strong>
           </span>
-          <span className="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-200" id="readiness_coverage">
+          <span className="eco-tag" id="readiness_coverage">
             {t("ready.coverage")}: <strong>{weightedCoverage}%</strong>
           </span>
           <ChevronRight className="w-4 h-4 text-slate-400 transition-transform group-open:rotate-90" aria-hidden="true" />
         </span>
       </summary>
 
-      <div className="border-t border-slate-800 p-4 space-y-5">
+      <div className="border-t border-[var(--ds-stroke)] pt-4 space-y-5">
         <p className="text-sm text-slate-400 leading-relaxed">{t("ready.explain", { pass: Math.round(PASS_RATIO * 100) })}</p>
 
         {practisedQuestions === 0 && (

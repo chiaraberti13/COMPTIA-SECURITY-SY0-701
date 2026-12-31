@@ -115,8 +115,8 @@
 .cs-reader { max-width:80rem; margin:18px auto 0; padding:0 1.5rem; width:100%; min-width:0; }
 .cs-manual-index summary { cursor:pointer; font-weight:600; }
 .cs-manual-index #checklist_topics_list { max-height:24rem; overflow:auto; }
-@media (max-width:360px) {
-  .cs-manual-shell,.cs-reader { padding-left:.75rem; padding-right:.75rem; }
+@media (max-width:639px) {
+  .cs-manual-shell,.cs-reader { padding-left:1rem; padding-right:1rem; }
 }
 
 /* First-visit welcome intro (shared pattern across the ecosystem). */

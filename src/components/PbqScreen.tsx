@@ -1,6 +1,6 @@
 import { useState } from "react";
 import PbqEvidence from "./PbqEvidence";
-import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw } from "lucide-react";
+import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw, FlaskConical, Layers, ListChecks, Search, ArrowRight } from "lucide-react";
 import { useLang } from "../i18n";
 import { InlineText } from "./MarkdownText";
 import type { PbqSession } from "../hooks/usePbqSession";
@@ -109,7 +109,7 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
   const normalize = (value: string) => value.toLocaleLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
   const filtered = scenarios.filter((pbq) => (domain === "all" || String(pbq.domain) === domain) && normalize(`${pbq.title} ${pbq.objective} ${t(KIND_LABEL[pbq.kind])} ${pbq.scenario}`).includes(normalize(query.trim())));
   return (
-    <div className="space-y-5" id="pbq_setup">
+    <div className="eco-catalog-stack" id="pbq_setup">
       <div className="flex items-center gap-2">
         <ClipboardList className="w-5 h-5 text-cyan-400" aria-hidden="true" />
         <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200" id="pbq_setup_title">
@@ -121,28 +121,32 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
       </p>
 
       <div className="eco-stats">
-        <div className="eco-stat"><strong>{scenarios.length}</strong><span>{t("pbq.title")}</span></div>
-        <div className="eco-stat"><strong>{new Set(scenarios.map(s => s.domain)).size}</strong><span>{t("pbq.allDomains")}</span></div>
-        <div className="eco-stat"><strong>{new Set(scenarios.map(s => s.kind)).size}</strong><span>{t("pbq.types")}</span></div>
-        <div className="eco-stat"><strong>{filtered.length}</strong><span>{t("pbq.results", { n: filtered.length, total: scenarios.length })}</span></div>
+        <div className="eco-stat"><div className="eco-stat-top"><strong>{scenarios.length}</strong><FlaskConical className="eco-stat-icon" aria-hidden="true" /></div><span>{t("pbq.title")}</span></div>
+        <div className="eco-stat"><div className="eco-stat-top"><strong>{new Set(scenarios.map(s => s.domain)).size}</strong><Layers className="eco-stat-icon" aria-hidden="true" /></div><span>{t("pbq.allDomains")}</span></div>
+        <div className="eco-stat"><div className="eco-stat-top"><strong>{new Set(scenarios.map(s => s.kind)).size}</strong><ListChecks className="eco-stat-icon" aria-hidden="true" /></div><span>{t("pbq.types")}</span></div>
+        <div className="eco-stat"><div className="eco-stat-top"><strong>{filtered.length}</strong><Search className="eco-stat-icon" aria-hidden="true" /></div><span>{t("pbq.results", { n: filtered.length, total: scenarios.length })}</span></div>
       </div>
-      <button
-        id="pbq_start_all"
-        onClick={() => onStart(scenarios)}
-        disabled={scenarios.length === 0}
-        className="ds-btn ds-btn-primary w-full"
-      >
-        <span>{t("pbq.startAll", { n: scenarios.length })}</span>
-        <ChevronRight className="w-4 h-4 stroke-[3]" />
-      </button>
+      <div className="eco-actions">
+        <button
+          id="pbq_start_all"
+          onClick={() => onStart(scenarios)}
+          disabled={scenarios.length === 0}
+          className="ds-btn ds-btn-primary"
+        >
+          <span>{t("pbq.startAll", { n: scenarios.length })}</span>
+          <ArrowRight aria-hidden="true" />
+        </button>
+      </div>
 
-      <div className="eco-controls space-y-3">
-        <label className="block">{t("pbq.search")}<input type="search" className="ds-input w-full mt-2" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
-        <label className="block">{t("pbq.filterDomain")}<select className="ds-input w-full mt-2" value={domain} onChange={(e) => setDomain(e.target.value)}>
-          <option value="all">{t("pbq.allDomains")}</option>
-          {[1, 2, 3, 4, 5].map(d => <option key={d} value={d}>{t(`domainMeta.${d}.name` as UIKey)}</option>)}
-        </select></label>
-        <div className="eco-pills"><button className="ds-btn" type="button" onClick={() => { setQuery(""); setDomain("all"); }}>{t("pbq.resetFilters")}</button><span role="status">{t("pbq.results", { n: filtered.length, total: scenarios.length })}</span></div>
+      <div className="eco-controls">
+        <div className="eco-searchrow">
+          <label>{t("pbq.search")}<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+          <label>{t("pbq.filterDomain")}<select value={domain} onChange={(e) => setDomain(e.target.value)}>
+            <option value="all">{t("pbq.allDomains")}</option>
+            {[1, 2, 3, 4, 5].map(d => <option key={d} value={d}>{t(`domainMeta.${d}.name` as UIKey)}</option>)}
+          </select></label>
+        </div>
+        <div className="eco-searchmeta"><span className="eco-count" role="status">{t("pbq.results", { n: filtered.length, total: scenarios.length })}</span><button className="ds-btn" type="button" onClick={() => { setQuery(""); setDomain("all"); }}>{t("pbq.resetFilters")}</button></div>
       </div>
       {!filtered.length && <p>{t("pbq.noMatches")}</p>}
       <ul className="eco-grid" id="pbq_list">
@@ -152,6 +156,7 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
               className="eco-card w-full"
               id={`pbq_card_${pbq.id}`}
             >
+              <span className="eco-tile"><ClipboardList aria-hidden="true" /></span>
               <div className="min-w-0 space-y-1">
                 <h3>{pbq.title}</h3>
                 <p className="text-sm font-mono uppercase tracking-wider text-slate-400">
@@ -159,13 +164,15 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
                   {t("pbq.items", { n: pbqItemCount(pbq) })}
                 </p>
               </div>
-              <button
-                id={`pbq_start_${pbq.id}`}
-                onClick={() => onStart([pbq])}
-                className="ds-btn mt-auto"
-              >
-                {t("pbq.startOne")}
-              </button>
+              <div className="eco-actions">
+                <button
+                  id={`pbq_start_${pbq.id}`}
+                  onClick={() => onStart([pbq])}
+                  className="ds-btn ds-btn-primary"
+                >
+                  {t("pbq.startOne")} <ArrowRight aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </li>
         ))}

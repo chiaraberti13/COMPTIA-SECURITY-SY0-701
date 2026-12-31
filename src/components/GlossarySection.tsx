@@ -1,6 +1,6 @@
 import "../ecosystem-layout.css";
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { Search, X, BookOpen, Bookmark, GraduationCap } from "lucide-react";
+import { Search, X, BookOpen, Bookmark, GraduationCap, LibraryBig, TextCursorInput } from "lucide-react";
 import { getDomainTopics } from "../localizedData";
 import { TopicGroup, Subtopic } from "../types";
 import { useLang, translate, type Lang, type UIKey } from "../i18n";
@@ -512,7 +512,7 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
 
   return (
     <div
-      className="flex-1 min-w-0 flex flex-col bg-slate-950 custom-scrollbar p-3 sm:p-4 md:p-6"
+      className="flex-1 min-w-0 flex flex-col bg-slate-950 custom-scrollbar p-4 sm:p-6"
       id="glossary_root"
     >
       <div className="eco-page eco-glossary">
@@ -588,20 +588,22 @@ export const GlossarySection: React.FC<GlossarySectionProps> = ({
           </div>
         </header>
         <div className="eco-stats">
-          {[
-            [allTerms.length, lang === "it" ? "Termini" : "Terms"],
+          {([
+            [allTerms.length, lang === "it" ? "Termini" : "Terms", LibraryBig],
             [
               allTerms.filter((x) => x.isAcronym).length,
               lang === "it" ? "Acronimi" : "Acronyms",
+              TextCursorInput,
             ],
             [
               allTerms.filter((x) => x.examTip).length,
               lang === "it" ? "Suggerimenti esame" : "Exam tips",
+              GraduationCap,
             ],
-            [bookmarkedIds.length, lang === "it" ? "Preferiti" : "Bookmarks"],
-          ].map(([n, label]) => (
+            [bookmarkedIds.length, lang === "it" ? "Preferiti" : "Bookmarks", Bookmark],
+          ] as const).map(([n, label, Icon]) => (
             <div key={label} className="eco-stat">
-              <strong>{n}</strong>
+              <div className="eco-stat-top"><strong>{n}</strong><Icon className="eco-stat-icon" aria-hidden="true" /></div>
               <span>{label}</span>
             </div>
           ))}

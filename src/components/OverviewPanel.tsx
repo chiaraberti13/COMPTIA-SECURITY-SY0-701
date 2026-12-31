@@ -51,11 +51,11 @@ export default function OverviewPanel({
 
   return (
     <div
-      className="flex-1 bg-slate-950 p-3 sm:p-6"
+      className="flex-1 bg-slate-950 p-4 sm:p-6"
       id="overview_layout"
       aria-labelledby="overview_title"
     >
-      <div className="mx-auto w-full max-w-7xl space-y-6">
+      <div className="mx-auto w-full max-w-7xl eco-dashboard-stack">
         {/* Page-specific h1 (the brand is no longer a heading); the visible hero
           title stays an h2 so the section hierarchy below it does not skip. */}
         <h1 className="sr-only">{lang === "it" ? "Panoramica" : "Overview"}</h1>
@@ -103,7 +103,7 @@ export default function OverviewPanel({
         </div>
         {/* Section catalog — placed right after the KPIs like the OSI curriculum,
             using the shared eco-card so it matches the domain cards below. */}
-        <section className="space-y-3" aria-labelledby="overview_sections_title">
+        <section className="eco-dashboard-section" aria-labelledby="overview_sections_title">
           <h2 className="eco-subhead" id="overview_sections_title">{lang === "it" ? "Scegli cosa fare" : "Choose an activity"}</h2>
           <nav aria-labelledby="overview_sections_title" className="eco-dashboard-grid">
             {shortcuts.map(({ tab, icon: Icon, title, desc }) => (

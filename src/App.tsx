@@ -3,7 +3,7 @@ import ScrollDock from "./components/ScrollDock";
 import { useExamSession } from "./hooks/useExamSession";
 import { assembleExam, availableExamPbqs } from "./exam";
 import React, { useState, useEffect, useEffectEvent, useMemo } from "react";
-import { X, AlertTriangle, Activity, ClipboardList } from "lucide-react";
+import { X, AlertTriangle, Activity, ClipboardList, Layers, BookOpen, ClipboardCheck, CircleCheck, ArrowRight } from "lucide-react";
 import {
   getDomainTopics,
   getDomainQuestions,
@@ -695,17 +695,17 @@ export default function App() {
               <h1 className="sr-only">
                 {lang === "it" ? "Manuale" : "Manual"}
               </h1>
-              <div className="cs-manual-shell eco-page grid gap-[18px]">
+              <div className="cs-manual-shell eco-page eco-catalog-stack">
                 <header className="ds-page-head">
                   <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
                   <h2 className="ds-h1">{lang === "it" ? "Manuale Security+" : "Security+ manual"}</h2>
                   <p className="ds-lead">{lang === "it" ? "Seleziona un dominio, consulta obiettivi e concetti e poi esercitati sulle domande corrispondenti." : "Choose a domain, read objectives and concepts, then practise the corresponding questions."}</p>
                 </header>
                 <div className="eco-stats">
-                  <div className="eco-stat"><strong>5</strong><span>{lang === "it" ? "Domini" : "Domains"}</span></div>
-                  <div className="eco-stat"><strong>{manualConcepts}</strong><span>{lang === "it" ? "Concetti" : "Concepts"}</span></div>
-                  <div className="eco-stat"><strong>{manualQuestions}</strong><span>{lang === "it" ? "Domande" : "Questions"}</span></div>
-                  <div className="eco-stat"><strong>{manualStudied}/{manualConcepts}</strong><span>{lang === "it" ? "Studiati" : "Studied"}</span></div>
+                  <div className="eco-stat"><div className="eco-stat-top"><strong>5</strong><Layers className="eco-stat-icon" aria-hidden="true" /></div><span>{lang === "it" ? "Domini" : "Domains"}</span></div>
+                  <div className="eco-stat"><div className="eco-stat-top"><strong>{manualConcepts}</strong><BookOpen className="eco-stat-icon" aria-hidden="true" /></div><span>{lang === "it" ? "Concetti" : "Concepts"}</span></div>
+                  <div className="eco-stat"><div className="eco-stat-top"><strong>{manualQuestions}</strong><ClipboardCheck className="eco-stat-icon" aria-hidden="true" /></div><span>{lang === "it" ? "Domande" : "Questions"}</span></div>
+                  <div className="eco-stat"><div className="eco-stat-top"><strong>{manualStudied}/{manualConcepts}</strong><CircleCheck className="eco-stat-icon" aria-hidden="true" /></div><span>{lang === "it" ? "Studiati" : "Studied"}</span></div>
                 </div>
                 <section className="eco-controls" aria-label={lang === "it" ? "Ricerca nel manuale" : "Search the manual"}>
                   <div className="eco-searchrow">
@@ -721,7 +721,7 @@ export default function App() {
                     <p className="eco-count" role="status">{manualMatches.length} {lang === "it" ? "risultati" : "results"}</p>
                     {!manualMatches.length && <p>{lang === "it" ? "Nessun concetto trovato." : "No concepts found."}</p>}
                     {manualMatches.length > 50 && <p>{lang === "it" ? "Primi 50 risultati: affina la ricerca." : "First 50 results: refine your search."}</p>}
-                    <ul className="eco-manual-grid">{manualMatches.slice(0, 50).map(({domain, topic}) => <li key={`${domain}-${topic.checklistKey}`}><button type="button" className="eco-manual-card h-full w-full" onClick={() => { setManualQuery(""); runStudyAction({ kind: "concept", domain, checklistKey: topic.checklistKey }); }}><span className="eco-card-title">{topic.name}</span><span className="eco-count">{lang === "it" ? "Dominio" : "Domain"} {domain}</span></button></li>)}</ul>
+                    <ul className="eco-manual-grid">{manualMatches.slice(0, 50).map(({domain, topic}) => <li key={`${domain}-${topic.checklistKey}`}><button type="button" className="eco-manual-card h-full w-full" onClick={() => { setManualQuery(""); runStudyAction({ kind: "concept", domain, checklistKey: topic.checklistKey }); }}><span className="eco-tile"><BookOpen aria-hidden="true" /></span><span className="eco-card-title">{topic.name}</span><span className="eco-count">{lang === "it" ? "Dominio" : "Domain"} {domain}</span><span className="eco-actions" aria-hidden="true">{lang === "it" ? "Leggi argomento" : "Read topic"}<ArrowRight /></span></button></li>)}</ul>
                   </>}
                 </section>
                 <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="eco-manual-grid">
@@ -730,9 +730,10 @@ export default function App() {
                     const topics = getDomainTopics(domain, lang).flatMap(group => group.subtopics);
                     const studied = topics.filter(topic => study.checkedItems[topic.checklistKey]).length;
                     return <button key={domain} type="button" className="eco-manual-card cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
-                      <span className="eco-tag">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span>
+                      <span className="eco-cardhead"><span className="eco-tile"><BookOpen aria-hidden="true" /></span><span className="eco-tag">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span></span>
                       <span className="eco-card-title">{domain} · {guide.title}</span>
                       <span className="eco-count">{studied}/{topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
+                      <span className="eco-actions" aria-hidden="true">{lang === "it" ? "Leggi dominio" : "Read domain"}<ArrowRight /></span>
                     </button>;
                   })}
                 </nav>
@@ -769,7 +770,7 @@ export default function App() {
           )}
 
           {activeTab === "practice" && (
-            <div className="flex-1 min-w-0 p-3 sm:p-6" id="practice_layout">
+            <div className="flex-1 min-w-0 p-4 sm:p-6" id="practice_layout">
               <div className="eco-page space-y-6">
                 <header className="ds-page-head">
                   <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
@@ -788,7 +789,7 @@ export default function App() {
             centre when there is room and collapse to 0 when not. */}
           {activeTab === "quiz" && (
             <div
-              className="flex-1 bg-slate-950 p-3 sm:p-6"
+              className="flex-1 bg-slate-950 p-4 sm:p-6"
               id="quiz_layout"
             >
               <h1 className="sr-only">
