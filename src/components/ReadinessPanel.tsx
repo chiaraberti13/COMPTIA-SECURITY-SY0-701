@@ -73,11 +73,11 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
               <p className="text-sm text-slate-400">
                 {t("ready.colWeight")}: <span className="font-mono">{d.weight}%</span> · {t("ready.colDue")}: <span className="font-mono">{d.due}</span>
               </p>
-              <div className="space-y-1 text-xs text-slate-300">
+              <div className="space-y-2 text-xs text-slate-300">
                 <p>{t("ready.colSeen")}: {seenOf(d)}</p>
                 <Bar value={d.coverage} tone="cyan" />
               </div>
-              <div className="space-y-1 text-xs text-slate-300">
+              <div className="space-y-2 text-xs text-slate-300">
                 <p>{t("ready.colAccuracy")}: <span className="font-mono">{pct(d.accuracy)}</span></p>
                 <Bar value={d.accuracy ?? 0} tone={toneOf(d.accuracy)} />
               </div>
@@ -102,8 +102,8 @@ export default function ReadinessPanel({ readiness, onTrainObjective }: {
                 <tr key={d.domain} className="border-t border-slate-800 align-top">
                   <th scope="row" className="px-3 py-2 font-semibold text-slate-200">{t(`domainMeta.${d.domain}.name` as UIKey)}</th>
                   <td className="px-3 py-2 font-mono text-slate-400">{d.weight}%</td>
-                  <td className="px-3 py-2 space-y-1 text-slate-300"><span className="block">{seenOf(d)}</span><Bar value={d.coverage} tone="cyan" /></td>
-                  <td className="px-3 py-2 space-y-1 text-slate-300"><span className="block font-mono">{pct(d.accuracy)}</span><Bar value={d.accuracy ?? 0} tone={toneOf(d.accuracy)} /></td>
+                  <td className="px-3 py-2 space-y-2 text-slate-300"><span className="block">{seenOf(d)}</span><Bar value={d.coverage} tone="cyan" /></td>
+                  <td className="px-3 py-2 space-y-2 text-slate-300"><span className="block font-mono">{pct(d.accuracy)}</span><Bar value={d.accuracy ?? 0} tone={toneOf(d.accuracy)} /></td>
                   <td className="px-3 py-2 font-mono text-slate-400">{d.due}</td>
                 </tr>
               ))}

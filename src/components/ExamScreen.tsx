@@ -84,7 +84,7 @@ export default function ExamScreen({ session, onConfigure, onRepeat, onStudyActi
           <p id="exam_unanswered" className="text-sm text-slate-300">{t("exam.unanswered", { n: report.unanswered })}</p>
         </>
       )}
-      <nav aria-label={t("exam.navigation")} className="flex flex-wrap gap-1.5" id="exam_navigation">
+      <nav aria-label={t("exam.navigation")} className="flex flex-wrap gap-2" id="exam_navigation">
         {session.items.map((item, i) => (
           <button
             type="button"

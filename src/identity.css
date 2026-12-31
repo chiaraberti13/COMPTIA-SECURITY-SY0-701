@@ -124,3 +124,16 @@
 .onb-body{margin:0 0 20px;color:var(--ds-ink-muted);line-height:1.6}
 .onb-actions{display:flex;align-items:center;gap:8px}
 .onb-spacer{flex:1}
+
+/* Page rhythm shared by the suite (prototype .wrap): content starts 32px below the header
+   on desktop and 20px on phones, with 48/32px before the footer. Each tab owns its wrapper. */
+#main_split_layout > :not(aside) {
+  padding-top: var(--ds-space-5);
+  padding-bottom: var(--ds-space-8);
+}
+@media (min-width: 768px) {
+  #main_split_layout > :not(aside) {
+    padding-top: var(--ds-space-8);
+    padding-bottom: var(--ds-space-12);
+  }
+}

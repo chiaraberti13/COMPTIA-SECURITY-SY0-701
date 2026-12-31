@@ -288,7 +288,7 @@ export default function DomainGuidePanel({
                 <div className="min-w-0 space-y-2">
                   <p className="text-sm text-slate-300 leading-relaxed">{objective.outcome}</p>
                   {objective.keyTopics && objective.keyTopics.length > 0 && (
-                    <ul className="flex flex-wrap gap-1.5" aria-label={t("study.keyTopics", { code: objective.code })}>
+                    <ul className="flex flex-wrap gap-2" aria-label={t("study.keyTopics", { code: objective.code })}>
                       {objective.keyTopics.map((topic) => (
                         <li key={topic} className="text-sm text-slate-400 bg-slate-900 border border-slate-800 rounded px-2 py-0.5 leading-snug">{topic}</li>
                       ))}
