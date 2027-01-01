@@ -99,6 +99,9 @@ function renderSetup(props: Partial<Parameters<typeof QuizSetupScreen>[0]> = {})
 describe("QuizSetupScreen review by objective", () => {
   it("lists the due objectives, weakest first, with the counts stated in words", () => {
     renderSetup();
+    const heading = document.getElementById("start_screen_title");
+    expect(heading?.tagName).toBe("H2");
+    expect(heading?.classList.contains("eco-assessment-title")).toBe(true);
     const region = screen.getByRole("region", { name: /Ripasso per obiettivo/ });
     const rows = Array.from(region.querySelectorAll<HTMLLIElement>("#objective_review_list > li"));
     // 4.3 (25%) before 1.1 (67%): the order it is given in, weakest first.

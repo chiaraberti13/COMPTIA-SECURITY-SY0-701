@@ -78,7 +78,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
     <div className="eco-assessment-shell text-left" id="quiz_start_screen">
       <div className="eco-assessment-head space-y-3">
         <p className="ds-eyebrow">CompTIA Security+ SY0-701</p>
-        <h2 className="text-xl font-bold text-slate-100" id="start_screen_title">{t("quiz.title")}</h2>
+        <h2 className="eco-assessment-title text-xl font-bold text-slate-100" id="start_screen_title">{t("quiz.title")}</h2>
         <p className="text-sm text-slate-400 leading-relaxed">
           {t("quiz.subtitle")}
         </p>
