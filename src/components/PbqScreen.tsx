@@ -1,7 +1,8 @@
 import { useState } from "react";
 import PbqEvidence from "./PbqEvidence";
-import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw, FlaskConical, Layers, ListChecks, Search, ArrowRight, ListOrdered, Siren, Link2, ScrollText, ShieldCheck, KeyRound, Bug, Network, Activity, Scale } from "lucide-react";
+import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw, FlaskConical, Layers, ListChecks, Search, ArrowRight, ListOrdered, Siren, Link2, ScrollText, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { DOMAIN_ICON } from "../domainIcons";
 import { useLang } from "../i18n";
 import { InlineText } from "./MarkdownText";
 import type { PbqSession } from "../hooks/usePbqSession";
@@ -38,7 +39,6 @@ const KIND_ICON: Record<PbqKind, LucideIcon> = {
   control: ShieldCheck,
 };
 // Matching is the most common kind: those cards take the glyph of their exam domain instead.
-const DOMAIN_ICON: Record<number, LucideIcon> = { 1: KeyRound, 2: Bug, 3: Network, 4: Activity, 5: Scale };
 const pbqIcon = (pbq: Pbq): LucideIcon =>
   pbq.kind === "matching" ? (DOMAIN_ICON[Number(pbq.domain)] ?? Link2) : KIND_ICON[pbq.kind];
 

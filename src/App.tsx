@@ -4,6 +4,7 @@ import { useExamSession } from "./hooks/useExamSession";
 import { assembleExam, availableExamPbqs } from "./exam";
 import React, { useState, useEffect, useEffectEvent, useMemo } from "react";
 import { X, AlertTriangle, Activity, ClipboardList, Layers, BookOpen, ClipboardCheck, CircleCheck, ArrowRight } from "lucide-react";
+import { domainIcon } from "./domainIcons";
 import {
   getDomainTopics,
   getDomainQuestions,
@@ -721,7 +722,7 @@ export default function App() {
                     <p className="eco-count" role="status">{manualMatches.length} {lang === "it" ? "risultati" : "results"}</p>
                     {!manualMatches.length && <p>{lang === "it" ? "Nessun concetto trovato." : "No concepts found."}</p>}
                     {manualMatches.length > 50 && <p>{lang === "it" ? "Primi 50 risultati: affina la ricerca." : "First 50 results: refine your search."}</p>}
-                    <ul className="eco-manual-grid">{manualMatches.slice(0, 50).map(({domain, topic}) => <li key={`${domain}-${topic.checklistKey}`}><button type="button" className="eco-manual-card h-full w-full" onClick={() => { setManualQuery(""); runStudyAction({ kind: "concept", domain, checklistKey: topic.checklistKey }); }}><span className="eco-tile"><BookOpen aria-hidden="true" /></span><span className="eco-card-title">{topic.name}</span><span className="eco-count">{lang === "it" ? "Dominio" : "Domain"} {domain}</span><span className="eco-actions" aria-hidden="true">{lang === "it" ? "Leggi argomento" : "Read topic"}<ArrowRight /></span></button></li>)}</ul>
+                    <ul className="eco-manual-grid">{manualMatches.slice(0, 50).map(({domain, topic}) => <li key={`${domain}-${topic.checklistKey}`}><button type="button" className="eco-manual-card h-full w-full" onClick={() => { setManualQuery(""); runStudyAction({ kind: "concept", domain, checklistKey: topic.checklistKey }); }}><span className="eco-tile">{(() => { const Icon = domainIcon(domain); return <Icon aria-hidden="true" />; })()}</span><span className="eco-card-title">{topic.name}</span><span className="eco-count">{lang === "it" ? "Dominio" : "Domain"} {domain}</span><span className="eco-actions" aria-hidden="true">{lang === "it" ? "Leggi argomento" : "Read topic"}<ArrowRight /></span></button></li>)}</ul>
                   </>}
                 </section>
                 <nav aria-label={lang === "it" ? "Domini del manuale" : "Manual domains"} className="eco-manual-grid">
@@ -730,7 +731,7 @@ export default function App() {
                     const topics = getDomainTopics(domain, lang).flatMap(group => group.subtopics);
                     const studied = topics.filter(topic => study.checkedItems[topic.checklistKey]).length;
                     return <button key={domain} type="button" className="eco-manual-card cs-domain-card" aria-pressed={activeDomain === domain} onClick={() => handleSwitchDomain(domain)}>
-                      <span className="eco-cardhead"><span className="eco-tile"><BookOpen aria-hidden="true" /></span><span className="eco-tag">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span></span>
+                      <span className="eco-cardhead"><span className="eco-tile">{(() => { const Icon = domainIcon(domain); return <Icon aria-hidden="true" />; })()}</span><span className="eco-tag">{guide.weight}% <small>{lang === "it" ? "dell'esame" : "of the exam"}</small></span></span>
                       <span className="eco-card-title">{domain} · {guide.title}</span>
                       <span className="eco-count">{studied}/{topics.length} {lang === "it" ? "concetti studiati" : "concepts studied"}</span>
                       <span className="eco-actions" aria-hidden="true">{lang === "it" ? "Leggi dominio" : "Read domain"}<ArrowRight /></span>
