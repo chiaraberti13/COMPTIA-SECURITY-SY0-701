@@ -1,6 +1,6 @@
 import { useState } from "react";
 import PbqEvidence from "./PbqEvidence";
-import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw, FlaskConical, Layers, ListChecks, Search, ArrowRight, ListOrdered, Siren, Link2, ScrollText, ShieldCheck } from "lucide-react";
+import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw, FlaskConical, Layers, ListChecks, Search, ArrowRight, ListOrdered, Siren, Link2, ScrollText, ShieldCheck, Bug, Building, Calculator, ClipboardCheck, FileBadge, FileLock, GitPullRequest, Handshake, HardDrive, KeyRound, Library, Lock, LogIn, Megaphone, Package, Radar, Scale, Shield, ShieldEllipsis, Smartphone, UserRoundSearch, UserRoundX, Workflow, HeartPulse, DoorOpen, Target, MailCheck, Wifi, Waypoints, BrickWall, Shapes, FileSearch } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { DOMAIN_ICON } from "../domainIcons";
 import { useLang } from "../i18n";
@@ -39,8 +39,46 @@ const KIND_ICON: Record<PbqKind, LucideIcon> = {
   control: ShieldCheck,
 };
 // Matching is the most common kind: those cards take the glyph of their exam domain instead.
+/** Topic icon for each exercise; the kind (or the domain) stays the fallback. */
+const PBQ_ICON: Readonly<Record<number, LucideIcon>> = {
+  308: Calculator,
+  101: FileBadge,
+  102: GitPullRequest,
+  201: Siren,
+  202: HardDrive,
+  301: UserRoundX,
+  302: Scale,
+  401: FileSearch,
+  402: LogIn,
+  501: Shapes,
+  502: Lock,
+  309: ShieldEllipsis,
+  310: UserRoundSearch,
+  311: Bug,
+  312: Shield,
+  313: Building,
+  103: Package,
+  314: Radar,
+  315: Smartphone,
+  104: Workflow,
+  105: Megaphone,
+  316: Library,
+  317: Handshake,
+  318: FileLock,
+  319: ClipboardCheck,
+  504: KeyRound,
+  307: HeartPulse,
+  503: DoorOpen,
+  306: Target,
+  403: MailCheck,
+  305: Wifi,
+  304: Waypoints,
+  303: BrickWall,
+};
+
 const pbqIcon = (pbq: Pbq): LucideIcon =>
-  pbq.kind === "matching" ? (DOMAIN_ICON[Number(pbq.domain)] ?? Link2) : KIND_ICON[pbq.kind];
+  PBQ_ICON[pbq.id] ??
+  (pbq.kind === "matching" ? (DOMAIN_ICON[Number(pbq.domain)] ?? Link2) : KIND_ICON[pbq.kind]);
 
 export default function PbqScreen({ session, scenarios }: { session: PbqSession; scenarios: Pbq[] }) {
   const { t, lang } = useLang();
