@@ -17,7 +17,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..");
 
 const ECOSYSTEM_LAYOUT_SHA256 =
-  "f0effea463781462edaf2414ccbe9fe0f30ee4c0b47c1cf51a48164debeaed1f";
+  "495051ee06543e368520d94bcf03957399abf1d462a326579626659fe2e46d93";
 
 function sha256(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
