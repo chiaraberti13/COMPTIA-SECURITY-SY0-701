@@ -344,7 +344,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         </button>
       </div>
 
-      <div className="eco-assessment-review max-w-md mx-auto text-left space-y-2 text-xs font-mono" id="quiz_rules_box">
+      <div className="eco-assessment-review text-left space-y-2 text-xs font-mono" id="quiz_rules_box">
         <div className="flex items-center gap-2 text-cyan-400 font-bold">
           <Check className="w-4 h-4" />
           <span>{t("quiz.rulesTitle")}</span>
@@ -530,7 +530,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
 
       {/* Preset Configurations */}
       {/* Locally stored history of past runs */}
-      <div className="eco-assessment-review max-w-md mx-auto text-left space-y-3" id="quiz_history_box">
+      <div className="eco-assessment-review text-left space-y-3" id="quiz_history_box">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs font-mono uppercase tracking-wider">
             <TrendingUp className="w-4 h-4" />

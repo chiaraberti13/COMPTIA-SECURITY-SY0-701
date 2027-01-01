@@ -1,6 +1,7 @@
 import { useState } from "react";
 import PbqEvidence from "./PbqEvidence";
-import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw, FlaskConical, Layers, ListChecks, Search, ArrowRight } from "lucide-react";
+import { ArrowUp, ArrowDown, Check, X, ChevronRight, ClipboardList, RotateCcw, FlaskConical, Layers, ListChecks, Search, ArrowRight, ListOrdered, Siren, Link2, ScrollText, ShieldCheck, KeyRound, Bug, Network, Activity, Scale } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useLang } from "../i18n";
 import { InlineText } from "./MarkdownText";
 import type { PbqSession } from "../hooks/usePbqSession";
@@ -27,6 +28,19 @@ const KIND_LABEL: Record<PbqKind, UIKey> = {
   log: "pbq.kind.log",
   control: "pbq.kind.control",
 };
+
+// One glyph per exercise kind, so the catalogue reads at a glance.
+const KIND_ICON: Record<PbqKind, LucideIcon> = {
+  ordering: ListOrdered,
+  incident: Siren,
+  matching: Link2,
+  log: ScrollText,
+  control: ShieldCheck,
+};
+// Matching is the most common kind: those cards take the glyph of their exam domain instead.
+const DOMAIN_ICON: Record<number, LucideIcon> = { 1: KeyRound, 2: Bug, 3: Network, 4: Activity, 5: Scale };
+const pbqIcon = (pbq: Pbq): LucideIcon =>
+  pbq.kind === "matching" ? (DOMAIN_ICON[Number(pbq.domain)] ?? Link2) : KIND_ICON[pbq.kind];
 
 export default function PbqScreen({ session, scenarios }: { session: PbqSession; scenarios: Pbq[] }) {
   const { t, lang } = useLang();
@@ -158,7 +172,7 @@ function PbqSetup({ scenarios, onStart }: { scenarios: Pbq[]; onStart: (list: Pb
               id={`pbq_start_${pbq.id}`}
               onClick={() => onStart([pbq])}
             >
-              <span className="eco-tile"><ClipboardList aria-hidden="true" /></span>
+              <span className="eco-tile">{(() => { const Icon = pbqIcon(pbq); return <Icon aria-hidden="true" />; })()}</span>
               <span className="eco-card-title">{pbq.title}</span>
               <span className="eco-card-desc">
                 {t(KIND_LABEL[pbq.kind])} · {t("pbq.objective", { code: pbq.objective })} ·{" "}

@@ -328,3 +328,15 @@ Contratto comune: tile 23 × 23 px, azioni 18 × 18 px, icone di suggerimento 16
 Titolo preparazione quiz esplicito; regressione del componente reale.
 
 Shared CSS SHA-256: `988ccbc03942b679f49a5f08bb50e5bdf5c0216ab4da6ca1c9e37b995690c25c`.
+
+### Rifiniture richieste dalla proprietaria — Pratica e Verifica (2027-01-01)
+- **Pratica, schede degli scenari:** prima tutte avevano la stessa icona. Ora l'icona cambia con il tipo di esercizio:
+  - ordinamento: elenco numerato;
+  - incidente: sirena;
+  - log: pergamena;
+  - scelta del controllo: scudo.
+
+  Gli abbinamenti, che sono metà del catalogo, usano l'icona del dominio d'esame: chiave, insetto, rete, attività, bilancia. In tutto 9 icone diverse su 33 schede.
+- **Verifica:** «Regole di idoneità», «I tuoi risultati precedenti» e «I tuoi dati» erano stretti e centrati (`max-w-md`). Ora sono larghi quanto la colonna (1280 px) e hanno lo stesso stile degli altri riquadri.
+
+Verifiche: `tsc`, eslint e 932 test superati, build riuscita. Controllate in Chromium le larghezze e le icone, 0 errori di pagina.

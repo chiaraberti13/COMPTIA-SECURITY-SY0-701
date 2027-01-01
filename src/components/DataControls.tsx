@@ -90,7 +90,7 @@ export default function DataControls() {
   const buttonClass = "ds-btn ds-btn--sm";
 
   return (
-    <section className="bg-slate-950 p-4 rounded border border-slate-800 max-w-md mx-auto text-left space-y-3" id="data_controls" aria-labelledby="data_controls_title">
+    <section className="eco-assessment-review text-left space-y-3" id="data_controls" aria-labelledby="data_controls_title">
       <h3 id="data_controls_title" className="flex items-center gap-2 text-cyan-400 font-bold text-xs font-mono uppercase tracking-wider">
         <HardDrive className="w-4 h-4" aria-hidden="true" />
         {t("data.title")}
