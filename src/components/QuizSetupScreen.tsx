@@ -302,7 +302,7 @@ export default function QuizSetupScreen({ quiz, setup, maxQuestionsByDomain, due
         <p className="text-sm text-slate-400">{t("exam.description")}</p>
         <label htmlFor="exam_pbq_count" className="block text-xs text-slate-200">{t("exam.pbqCount")}</label>
         <select id="exam_pbq_count" value={Math.min(setup.examPbqCount, examPbqAvailable)} onChange={e => setup.setExamPbqCount(Number(e.target.value))}
-          aria-describedby="exam_pbq_available" className="min-h-11 w-full rounded bg-slate-900 border border-slate-700 text-slate-200 px-3 text-sm">
+          aria-describedby="exam_pbq_available" className="min-h-[var(--ds-control-min)] w-full rounded bg-slate-900 border border-slate-700 text-slate-200 px-3 text-sm">
           {Array.from({ length: examPbqAvailable + 1 }, (_, n) => <option key={n} value={n}>{n}</option>)}
         </select>
         <p id="exam_pbq_available" className="text-sm text-slate-400">{t("exam.availability", { n: examPbqAvailable })}</p>

@@ -155,7 +155,7 @@ export default function ChecklistSidebar({ study, domainTopics }: {
                             aria-checked={isAllChecked ? true : isSomeChecked ? "mixed" : false}
                             aria-label={t("a11y.toggleCheck", { name: unit.name })}
                             onClick={() => handleToggleGroupCheck(unit.subtopics.map(s => s.checklistKey))}
-                            className="w-11 h-11 flex items-center justify-center shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                            className="w-[var(--ds-control-min)] h-[var(--ds-control-min)] flex items-center justify-center shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                           >
                             <span className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${isAllChecked ? "bg-cyan-500 border-cyan-500 text-(color:--on-accent)" : isSomeChecked ? "border-cyan-600 bg-cyan-950/40 text-cyan-400" : "border-slate-700 hover:border-slate-500 bg-slate-950"}`}>
                               {isAllChecked ? (

@@ -13,7 +13,7 @@ import type { StudyAction } from "../studyPaths";
 const button = "ds-btn";
 // Answer rows are selection cards (same look as the quiz answers), not action buttons.
 const optionRow =
-  "min-h-11 px-3 py-2 rounded border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 disabled:opacity-40";
+  "min-h-[var(--ds-control-min)] px-3 py-2 rounded border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 disabled:opacity-40";
 
 export default function ExamScreen({ session, onConfigure, onRepeat, onStudyAction }: {
   session: ExamSession; onConfigure: () => void; onRepeat: () => void; onStudyAction: (action: StudyAction) => void;

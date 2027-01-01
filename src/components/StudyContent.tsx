@@ -275,7 +275,7 @@ export default function StudyContent({
                               name: sub.name,
                             })}
                             onClick={() => handleToggleCheck(sub.checklistKey)}
-                            className="group/check w-11 h-11 flex items-center justify-center shrink-0 rounded focus-visible:outline-2 focus-visible:outline-cyan-500"
+                            className="group/check w-[var(--ds-control-min)] h-[var(--ds-control-min)] flex items-center justify-center shrink-0 rounded focus-visible:outline-2 focus-visible:outline-cyan-500"
                           >
                             <span
                               className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${isChecked ? "bg-cyan-500 border-cyan-500 text-(color:--on-accent)" : "border-slate-700 group-hover/check:border-slate-500 bg-slate-950"}`}
